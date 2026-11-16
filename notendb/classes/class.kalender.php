@@ -272,9 +272,8 @@ class SchuelerKalender extends Kalender {
     $query="DELETE schueler_kalender 
 			    -- SELECT * 
             FROM schueler_kalender 
-            INNER JOIN 
-            schuljahr 
-            ON schueler_kalender.Datum  BETWEEN schuljahr.Datum_Start   AND schuljahr.Datum_Ende  
+            INNER JOIN schuljahr ON schueler_kalender.Datum  BETWEEN schuljahr.Datum_Start   AND schuljahr.Datum_Ende
+            INNER JOIN kalender ON schueler_kalender.Datum = kalender.Datum 
             LEFT JOIN 
               ( 
               SELECT schueler_kalender.SchuelerID, schueler_kalender.Datum, 'mit Uebung' AS Info 
@@ -294,6 +293,7 @@ class SchuelerKalender extends Kalender {
             WHERE  1=1 
             AND schueler_kalender_exclude.Datum IS NULL 
             AND COALESCE(schueler_kalender.Bemerkung, '')='' 
+            AND kalender.Unterricht_Protokolliert = 0 
             AND schuljahr.ID = :SchuljahrID
             "; 
 
