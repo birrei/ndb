@@ -9,6 +9,27 @@
 
 <div class="doc-body"> 
 
+<h1 class="chapter-title chapter-title-h1" id="uebunstage">Übungstage und Übungen: Fallbeispiele </h1>
+    <p> * Verwendung und Auswirkungen der Eigenschaften "Protokolliert" (Kalenderdatum) und "Berechnen" (Übungstag) 
+        * Verwendung "Übungstag" > Übung ohne Doku
+    </p>
+    <h2 class="chapter-title chapter-title-h2" id="uebunstage">Geplanter Unterricht fällt aus, weil Schüler absagt</h2> 
+
+    <h2 class="chapter-title chapter-title-h2" id="uebunstage">Geplanter Unterricht wird auf einen anderen Tag verschoben</h2> 
+    <h2 class="chapter-title chapter-title-h2" id="uebunstage">Schüler soll eine zusätzliche Stunde erhalten</h2> 
+    <h2 class="chapter-title chapter-title-h2" id="uebunstage">Schüler soll eine zusätzliche Stunde erhalten</h2> 
+              <p class="doc-p-draft">z.B. weil ein Übungstag als Vorspiel absolviert wird </p> 
+        <!-- 
+        <table>
+            <tr>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+        </table> 
+        -->
+
+
 
 <h1 class="chapter-title chapter-title-h1" id="suche">Suche</h1>
 <!-- <h1 class="chapter-title chapter-title-h1" id="suche_beispiele">Übungs-Beispiele zur Suche</h1> -->

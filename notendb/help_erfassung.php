@@ -274,8 +274,30 @@ include_once('head.php');
                     <li> Screen "Schüler bearbeiten" über den Button "Übungstag hinzufügen"</li>
                 </ul>
             </p>
-        <h3 class="chapter-title chapter-title-h3" id="erfassung_schueler_kalender_update">Übungstag bearbeiten</h3>
-          <p>XXX </p>
+            
+        <h3 class="chapter-title chapter-title-h3" id="erfassung_uebungstag_schueler">Übungstag: Schüler</h3>
+          <p>Der Name des Schülers wird angezeigt. Die Schüler-Verknüpfung ist festgelegt und kann daher nicht geändert werden.</p>
+        <h3 class="chapter-title chapter-title-h3" id="erfassung_uebungstag_berechnen">Übungstag: Berechnen</h3>
+            <p>Legt fest, ob der Übungstag berechnet werden soll (Standard: aktiviert). Das wirkt sich auf folgende Werte aus: 
+                <ul>
+                    <li> Screen "Übersicht Übungstage": Spalte "Stunden berechnet" </li>
+                    <li> Screen "Schüler bearbeiten": Untertabelle "Übungtage", Spalte  "Stunden berechnet" </li>
+                    <li> Screen "Schüler bearbeiten": Untertabelle "Auswertung Schuljahr Übungstage", Spalte  "Stunden berechnet" </li>
+                </ul>
+            </p>
+        
+            
+        <h3 class="chapter-title chapter-title-h3" id="erfassung_uebungstag_datum">Übungstag: Datum</h3>
+          <p>Das Datum kann bei Bedarf. angepasst werden. 
+            Wird eine Datums-Änderungen gespeichert, wird das Datum evt. vorhandener Übungen ebenfalls geändert. 
+          </p>
+          <p> Falls ein geändertes Datum nicht mehr dem Regelwerk entspricht, welches beim Einlesen verwendet wurde 
+           wird die Eigenschaft "Enstehung" von "Eingelesen" auf "manuell angelegt" geändert
+          </p>
+           
+            <p class="doc-p-draft">XXX noch: Hinweis auf Hilfe-Kapitel zum Einlesen </p> 
+            <p class="doc-p-draft">XXX Noch: Hinweise, was bei Fehlern passiert (leeres Datum, doppeltes Datum) </p> 
+
             <!-- XXXX 
                 
                ... wenn das Datum eines eingelesenen Übungstages geändert wird, muss sich der Hinweis unter "Entstehung" anpassen
@@ -299,28 +321,37 @@ include_once('head.php');
 
                     3) Wenn bereits Übungen zum Übungstag existieren 
                     In diesem Fall werden alle Übungen automatisch an das geänderte Datum angepasst. 
-            -->
+            -->            
+            
+        <h3 class="chapter-title chapter-title-h3" id="erfassung_uebungstag_bemerkung">Übungstag: Bemerkung</h3>
+                <p class="doc-p-draft">XXX Hinweis auf maximale Zeichenzahl</p> 
 
 
-        <h3 class="chapter-title chapter-title-h3" id="erfassung_schueler_kalender_datum">Übungstag: Datum</h3>
-            <p>XXX </p>
-        <h3 class="chapter-title chapter-title-h3" id="erfassung_schueler_kalender_bemerkung">Übungstag: Bemerkung</h3>
-            <p>XXX </p>
-        <h3 class="chapter-title chapter-title-h3" id="erfassung_schueler_kalender_berechnen">Übungstag: Berechnen</h3>
-            <p>Legt fest, ob der Übungstag berechnet werden soll (Standard: aktiviert). Das wirkt sich auf folgende Werte aus: 
-                <ul>
-                    <li> Screen "Übersicht Übungstage": Spalte "Stunden berechnet" </li>
-                    <li> Screen "Schüler bearbeiten": Untertabelle "Übungtage", Spalte  "Stunden berechnet" </li>
-                    <li> Screen "Schüler bearbeiten": Untertabelle "Auswertung Schuljahr Übungstage", Spalte  "Stunden berechnet" </li>
-                </ul>
-            </p>
-        
-        <h3 class="chapter-title chapter-title-h3" id="erfassung_schueler_kalender_berechnen">Übungstag: Entstehung</h3>
-            <!-- Ableitung aus Tabelle schueler_kalender.Eingelesen 1/0  -->
-            <p> Zwei mögliche Informationen:
-                     <br>* "Eingelesener Übungstag": Ein aus dem Einlesevorgang stammender Übungstag  
-                     <br>* "Manuell angelegter Übungstag": Ein manuell angelegter Übungstag 
+        <h3 class="chapter-title chapter-title-h3" id="erfassung_uebungstag_entstehung">Übungstag: Entstehung</h3>
+                <p>Wird automatisch gesetzt. Mögliche Ausprägungen: 
+                    <ul>
+                        <li>Eingelesen (aus dem Einlesevorgang stammender Übungstag ) </li>
+                        <li>Manuell angelegt (vom Anwender angelegter Übungstag) </li>
+                    </ul>
+                </p>
+                <p>Tag mit Entstehung "Eingelesen" kann sich auf "Manuell angelegt" ändern, falls das Datum geändert wird
+                    (siehe <a href="#erfassung_uebungstag_datum">Übungstag: Datum </a>)
+                        
+                </p> 
 
+        <h3 class="chapter-title chapter-title-h3" id="erfassung_uebungstag_uebungen">Übungstag: Übungen (Untertabelle)</h3>
+                <p>In der Untertabelle werden die zugeordneten Übungen angezeigt. </p> 
+                <p>Über <b>"Übung hinzufügen"</b> kann eine neue Übung (zu Schüler und Übungstag) angelegt werden. 
+                        Der Datensatz mit der neuen Übung öffnet sich in einem neuen Browser-Registerblatt </p> 
+                <p>Über <b>"Übung ohne Doku"</b> kann ebenfalls eine neue Übung (zu Schüler und Übungstag) angelegt werden. 
+                    Hier wird einfach eine Übung erzeugt mit Inhalt "(ohne Dokumentation)" und mit der Standard-Unterrichtszeit des Schülers. 
+                    Diese Funktion dient als bequeme Übungs-"Schnellerfassung", falls sich eine ausführliche   
+                    Dokumentation nicht lohnt. 
+
+                </p> 
+
+
+ 
     <h2 class="chapter-title chapter-title-h3" id="erfassung_uebung">Übung</h2>
 
         <h3 class="chapter-title chapter-title-h3" id="erfassung_uebung_neu">Hinweise zum Anlegen einer neuen Übung</h3>        

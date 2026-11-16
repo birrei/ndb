@@ -197,6 +197,11 @@ h3.header-with-help-link {
         margin-left:30px;  
     }
 
+    .doc-p-draft {
+        color:grey;
+        font-style:italic; 
+    }
+
 /***** Sammlung Druck (print_sammlung.php) XXXBETA ****************/
     p.print-sammlung {
         font-weight: bold; 
