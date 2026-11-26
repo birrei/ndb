@@ -29,7 +29,7 @@ switch($option) {
 
 $schueler=new Schueler();
 $schueler->ID=$SchuelerID; 
-$schueler->print_table_uebungen($Datum); 
+$schueler->print_table_uebungen('', $Datum); 
 
 echo '</div>'; 
 
