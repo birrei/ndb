@@ -661,6 +661,7 @@ switch ($ansicht)  // setzen: $PageTitle, $table_edit, $show_help_link
 
   case 'uebungstage': 
     include_once("classes/class.schuljahr.php");
+    $table_edit='schueler_kalender'; 
 
     $Datum_Heute=date('Y-m-d'); 
 
@@ -740,7 +741,7 @@ switch ($ansicht)  // setzen: $PageTitle, $table_edit, $show_help_link
 
     
     $abfrage = new Query();
-    $abfrage->table_edit='schueler_kalender'; 
+    $abfrage->table_edit=$table_edit; 
     $abfrage->SchuelerID=$SchuelerID; 
     $abfrage->SchuljahrID=$SchuljahrID; 
     $abfrage->Datum=$Datum; 
