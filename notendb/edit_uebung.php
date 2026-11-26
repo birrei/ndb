@@ -76,10 +76,6 @@ switch($option) {
     $Reihenfolge = $_REQUEST["Reihenfolge"]; 
     $BewertungID = $_REQUEST["BewertungID"];
 
-    // if($option2=='uebung_default') {
-    //   $uebung->UebungOhneDoku=true; 
-    // }
-   
     $uebung->update_row(
       $SchuelerID,
       $Datum, 
@@ -156,6 +152,8 @@ echo '
     echo $uebung->SchuelerName; 
     echo '</b> &nbsp; &nbsp; '; 
     $info->print_link_edit('schueler', $uebung->SchuelerID);
+    $info->print_link_overview('show_table4.php','ansicht=uebungstage&SchuelerID='. $uebung->SchuelerID.'&preset_date=false', 'Übersicht Übungstage öffnen'); 
+
 
 echo '
    </td>
