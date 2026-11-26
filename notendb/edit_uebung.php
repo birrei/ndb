@@ -13,8 +13,13 @@ include_once('head.php');
 
 
 $option=isset($_REQUEST["option"])?$_REQUEST["option"]:'edit';
-$show_data=true; 
+$option2=isset($_REQUEST["option2"])?$_REQUEST["option2"]:'';
 
+// echo '<pre>'; 
+// print_r($_REQUEST); // test  
+// echo '</pre>'; 
+
+$show_data=true; 
 
 $uebung = new Uebung(); 
 $info= new HTML_Info(); 
@@ -41,8 +46,15 @@ switch($option) {
       goto pagefoot;  
     }
 
-    $Datum=isset($_REQUEST["Datum"])?$_REQUEST["Datum"]:'';    
-    $uebung->insert_row($SchuelerID, $Datum); 
+    $Datum=isset($_REQUEST["Datum"])?$_REQUEST["Datum"]:'';   
+
+    if($option2=='uebung_default') {
+      $uebung->UebungOhneDoku=true; 
+      $uebung->insert_row_default($SchuelerID, $Datum); 
+    } else {
+      $uebung->insert_row($SchuelerID, $Datum); 
+    }
+
     $show_data = $uebung->load_row();  
     $Datum = $uebung->Datum;   
     $Entwurf = $uebung->Entwurf;        
@@ -50,67 +62,43 @@ switch($option) {
     break; 
 
   case 'update':  
-
     $uebung->ID =$_REQUEST["ID"]; 
-    
+  
+    $Entwurf=(isset($_POST["Entwurf"])?1:0); 
 
-    if($Entwurf==0) {
+    $SchuelerID = $_REQUEST["SchuelerID"];
+    $Datum = $_REQUEST["Datum"]; 
+    $Name = $_REQUEST["Name"]; 
+    $Bemerkung = $_REQUEST["Bemerkung"]; 
+    $UebungtypID = $_REQUEST["UebungtypID"]; 
+    $Anzahl = $_REQUEST["Anzahl"]; 
+    $SatzID = $_REQUEST["SatzID"]; 
+    $Reihenfolge = $_REQUEST["Reihenfolge"]; 
+    $BewertungID = $_REQUEST["BewertungID"];
 
-      $uebung->load_row(); // bereits gespeicherte Werte zum Vergleich holen 
-      $Datum_gespeichert = $uebung->Datum; 
-      $Datum = $_REQUEST["Datum"]; 
+    // if($option2=='uebung_default') {
+    //   $uebung->UebungOhneDoku=true; 
+    // }
+   
+    $uebung->update_row(
+      $SchuelerID,
+      $Datum, 
+      $Name, 
+      $Bemerkung, 
+      $UebungtypID, 
+      $Anzahl, 
+      $SatzID, 
+      $Reihenfolge, 
+      $BewertungID,
+      $Entwurf
+    ); 
 
-      if(empty($Datum)) { 
-        $info->print_user_error('Das Datum darf nicht leer sein!'); 
-        $Datum = $Datum_gespeichert;
-        // goto exec_update; 
-      } 
-    
-      if(!empty($Datum)) { 
+    $uebung->load_row(); 
 
-        $Datum_Date = new Datetime($Datum); 
-        $Datum_DE = $Datum_Date->format('d.m.Y');   
-
-        $kalender = new SchuelerKalender(); 
-        $kalender -> SchuelerID = $_REQUEST["SchuelerID"]; 
-
-        if (!$kalender->date_exists($Datum) ) {
-          $info->print_user_error('Das Datum "'.$Datum_DE.'" ist kein gültiger Übungstag für den Schüler. 
-                                        Das Datum wird auf den zuvor gespeicherten Wert zurückgesetzt.');            
-          $Datum = $Datum_gespeichert;  
-        }
-      }
-
-      $uebung->update_row(
-        $_REQUEST["SchuelerID"],
-        $Datum, 
-        $_REQUEST["Name"], 
-        $_REQUEST["Bemerkung"], 
-        $_REQUEST["UebungtypID"], 
-        $_REQUEST["Anzahl"], 
-        $_REQUEST["SatzID"], 
-        $_REQUEST["Reihenfolge"], 
-        $_REQUEST["BewertungID"],
-        $Entwurf
-      ); 
-      $show_data = $uebung->load_row(); 
-      $Entwurf = $uebung->Entwurf;    
-
-    } elseif ($Entwurf==1) {
-
-      $uebung->update_row_entwurf(
-        $_REQUEST["SchuelerID"],
-        $_REQUEST["Name"], 
-        $_REQUEST["Bemerkung"], 
-        $_REQUEST["UebungtypID"], 
-        $_REQUEST["Anzahl"], 
-        $_REQUEST["SatzID"], 
-        $Entwurf
-      ); 
-      $show_data = $uebung->load_row(); 
-      $Entwurf = $uebung->Entwurf;    
-
+    if ($uebung->Fehler) {
+      $info->print_user_error($uebung->Fehlertext); 
     }
+
     break; 
 
   case 'delete_1':        
@@ -137,6 +125,8 @@ switch($option) {
     break; 
 }
 
+
+
 if (!$show_data) {goto pagefoot;}
 
 $info->print_screen_header($PageTitle.' bearbeiten'); 
@@ -144,13 +134,17 @@ $info->print_screen_header($PageTitle.' bearbeiten');
 $info->print_form_inline('delete_1',$uebung->ID,$uebung->Title, 'löschen'); 
 $info->print_form_inline('copy',$uebung->ID,$uebung->Title, 'kopieren'); 
 
+if($uebung->Infotext!='') { 
+  $info->print_info($uebung->Infotext); 
+}
+
 
 echo '<form action="edit_uebung.php" method="post">
   <table class="form-edit" width="100%"> 
   <tr>
     <td class="form-edit form-edit-col1">ID:</td>  
     <td class="form-edit form-edit-col2">'.$uebung->ID.' 
-        &nbsp; <label><input type="checkbox" name="Entwurf" '.($Entwurf==1?'checked':'').' onchange="this.form.submit()" > Entwurf </label> 
+        &nbsp; <label><input type="checkbox" name="Entwurf" '.($Entwurf==1?'checked':'').'  onchange="this.form.submit()" > Entwurf </label> 
 
     <br><br></td>
   </tr> '; 
@@ -167,7 +161,7 @@ echo '
    </td>
     </tr> '; 
 
-if ($Entwurf==0) {
+// if ($Entwurf==0) {
   echo '<tr>    
       <label>
       <td class="form-edit form-edit-col1"><br>Datum:</td>   
@@ -178,9 +172,9 @@ if ($Entwurf==0) {
           </td>
       </label>    
     </tr> '; 
-}
+// }
 
-if ($Entwurf==0) {
+// if ($Entwurf==0) {
   echo '
     <tr>    
       <label>
@@ -192,7 +186,7 @@ if ($Entwurf==0) {
       </label>
     </tr>     
   '; 
-}
+// }
 
 echo '
   <tr>    
@@ -278,6 +272,8 @@ if ($Entwurf==0) {
   <tr> 
     <td class="form-edit form-edit-col1"></td> 
     <td class="form-edit form-edit-col2"><input class="btnSave" type="submit" name="senden" value="Speichern">  
+    <!-- verworfen -- <button type="submit" name="option2" value="uebung_default">als Übung ohne Doku speichern</button> -->
+
     </td>
   </tr> 
 

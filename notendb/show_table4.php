@@ -562,7 +562,8 @@ switch ($ansicht)  // setzen: $PageTitle, $table_edit, $show_help_link
     echo '<input type="submit" class="btnSave" name="senden" value="Suchen">';
     echo '</form>';           
 
-    echo '<p><a href="edit_'.$table_edit.'.php?option=insert&SchuelerID='.$SchuelerID.'&Datum='.$Datum.'" target="_blank">Neu erfassen</a></p>';
+    echo '<p><a href="edit_'.$table_edit.'.php?option=insert&SchuelerID='.$SchuelerID.'&Datum='.$Datum.'" target="_blank">Neu erfassen</a> | ';
+    echo '<a href="edit_'.$table_edit.'.php?option=insert&SchuelerID='.$SchuelerID.'&Datum='.$Datum.'&option2=uebung_default" target="_blank">Neu erfassen - ohne Doku</a></p>';
 
     $abfrage = new Query();
     $abfrage->table_edit='uebung'; // hier nicht, s. query print_schueler_uebungen(). 

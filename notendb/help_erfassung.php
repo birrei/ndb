@@ -361,11 +361,13 @@ include_once('head.php');
             <ul>    
                 <li>Über das Formular "Schüler bearbeiten" (Button "Neue Übung einfügen") </li>
                 <li>Über "Übersicht Übungen" (Link "Neu einfügen")</li>
+                <li>Über "Übersicht Übungen" (Link "Neu einfügen - ohne Doku")</li>
                 <li>Über das Formular "Übungstag bearbeiten" (Button "Neue Übung einfügen")</li>
+                <li>Über das Formular "Übungstag bearbeiten" (Button "Neue Übung ohne Doku")</li>
             </ul>
 
   
-        <h3 class="chapter-title chapter-title-h3" id="erfassung_uebung_entwurf">Übung Entwurf</h3>
+        <h3 class="chapter-title chapter-title-h3" id="erfassung_uebung_entwurf">Übung: Entwurf</h3>
             <p>Bei Aktivierung des Feldes wird die Übung als Entwurf gespeichert, bei Deaktivierung wieder als normale Übung. </p> 
             <p>Wird die Übung als Entwurft gespeichert, werden die Felder "Datum", "Reihenfolge" und "Bewertung" entfernt. </p> 
             <p>Hinweis: Beim Anlegen einer neuen Übung wird nicht standardmäßig die Eigenschaft "Entwurf" aktiviert - sie muss bei Bedarf explizit gesetzt werden.</p>
@@ -390,13 +392,53 @@ include_once('head.php');
             <p>Anzahl in Minuten (weitere Einheiten bitte nicht nutzen, werden zurückgebaut!) </p>
 
         <h3 class="chapter-title chapter-title-h3" id="erfassung_uebung_anzahl">Übung Satz</h3>
+
             <p>Auswahl eines Musikstückes (Sammlung / Musikstück / Satz). Angezeigt werden alle mit dem Schüler verknüpften Notenmaterialien sortiert nach Status.</p>
             <p>Hinweis: Die Namens-Bestandteile (Sammlung Name, Musikstückname (sofern gepflegt), Satz Name (sofern gepflegt) 
-                sind gekürzt, sofern sie mehr 70 Zeichen enthalten. Die Kürzung wird durch die Zeichenkette "(...)" sichtbar gemacht. 
+                sind gekürzt, sofern sie mehr 70 Zeichen enthalten. Die Kürzung wird durch die Zeichenkette "(...)" sichtbar gemacht). 
 
 
             </p>
 
+
+        <h3 class="chapter-title chapter-title-h3" id="erfassung_uebung_funktion_kopieren">Übung: Funktion "Übung kopieren"</h3>
+                <p>XXXX </p>
+        <h3 class="chapter-title chapter-title-h3" id="erfassung_uebung_funktion_ohne_doku">Übung: Neuanlage mit Vorlage "Übung ohne Doku"</h3>
+                    <p>Die Übung mit dieser Option kann an folgenden Stellen erfolgen: 
+
+                    <ul>
+                    <li>über das Formular "Übungstag bearbeiten" (Schnellanlage zum Datum) - Button "Übung ohne Doku" 
+
+                    </li>
+                    <li>über die "Übersicht Übungen", Link "Neu erfassen - ohne Doku". 
+
+                    </li>
+                </ul>
+                       </p>
+
+            <p>Zweck: Die Zeit sparende Schnellanlage einer (existierenden, stattgefundenen!) Übung, 
+                die aus verschiedenen Gründen nicht genauer dokumentiert werden kann oder soll.
+                
+                Bei der Anlage werden folgende Felder automatisch besetzt: 
+
+                <ul>
+                    <li>Feld "Inhalt": Text "(ohne Dokumentation)" </li>
+                    <li>Feld "Anzahl". Standard-Unterrichtsdauer des Schülers</li>
+                </ul>
+
+        
+                Natürlich kann die Übung anschließend nach Bedarf angepasst werden. 
+                Achtung: Sollte es am gleichen Übungstag weitere "Übungen ohne Doku" geben, sollte die Gesamt-Dauer für 
+                den Übungstag geprüft und die Dauer der Einzelübung ggf. angepasst werden. 
+                
+
+
+            </p>
+            
+                  
+   
+         <hr> 
+          
 	<h2 class="chapter-title chapter-title-h3" id="erfassung_stammdaten_besetzung">Stammdaten: Besetzung</h2>
 
         <p> Unter Besetzungen können sowohl Ensembles als auch Einzelinstrumente (auch parallel) hinterlegt werden. 
