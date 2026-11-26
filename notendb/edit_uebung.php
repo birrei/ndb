@@ -126,6 +126,8 @@ switch($option) {
 if (!$show_data) {goto pagefoot;}
 
 $info->print_screen_header($PageTitle.' bearbeiten'); 
+$info->print_link_hilfe_erfassung('uebung'); 
+
 
 $info->print_form_inline('delete_1',$uebung->ID,$uebung->Title, 'löschen'); 
 $info->print_form_inline('copy',$uebung->ID,$uebung->Title, 'kopieren'); 
