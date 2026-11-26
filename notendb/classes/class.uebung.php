@@ -52,20 +52,16 @@ class Uebung {
     // print_r(func_get_args()); // test 
 
     if(empty($Datum)) {
-
-      $insert = $this->db->prepare("INSERT INTO `uebung` 
-                SET `SchuelerID`= :SchuelerID " 
-            );            
-      $insert->bindParam(':SchuelerID', $SchuelerID,PDO::PARAM_INT);
-    } else {
-      $insert = $this->db->prepare("INSERT INTO `uebung` 
-                SET `SchuelerID`= :SchuelerID, Datum = :Datum " 
-            );
-            
-      $insert->bindParam(':SchuelerID', $SchuelerID,PDO::PARAM_INT);
-      $insert->bindParam(':Datum', $Datum);
-
+        $this->Infotext.= 'Das Datum wird auf den letzten Übungstag des Schülers gesetzt. '; 
+        $uebungstage = new SchuelerKalender(); 
+        $uebungstage->SchuelerID = $SchuelerID; 
+        $Datum = $uebungstage->getLastdate(); // letztes Übungsdatum vor heute 
     }
+
+    $insert = $this->db->prepare("INSERT INTO `uebung` SET `SchuelerID`= :SchuelerID, Datum = :Datum " );
+          
+    $insert->bindParam(':SchuelerID', $SchuelerID,PDO::PARAM_INT);
+    $insert->bindParam(':Datum', $Datum);
   
     try {
       $insert->execute(); 
