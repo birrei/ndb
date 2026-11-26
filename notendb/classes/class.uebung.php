@@ -23,15 +23,20 @@ class Uebung {
   public string $Bewertung; 
   public $Typ=''; 
   public bool $Entwurf;
+  public bool $UebungOhneDoku=false; 
+
 
 
   public $titles_selected_list; 
   public $Title='Übung';
   public $Titles='Übungen';  
   public $table_name='uebung'; 
-  public bool $Fehler=false; 
 
-  public string $infotext=''; 
+  public bool $Fehler=false; 
+  public int $AnzahlFehler=0; 
+  public string $Fehlertext=''; 
+
+  public string $Infotext=''; 
 
   private $db; 
   private $info; 
@@ -183,6 +188,41 @@ class Uebung {
                       , $Entwurf  
                     ) {
     // print_r(func_get_args()); 
+
+    $this->load_row(); 
+
+    if($Entwurf==0 & empty($Datum)) {
+      $this->Infotext.= 'Es wurde kein Datum übergeben. Das Datum wird auf den letzten Übungstag des Schülers gesetzt. '; 
+      $uebungstage = new SchuelerKalender(); 
+      $uebungstage->SchuelerID = $SchuelerID; 
+      $Datum = $uebungstage->getLastdate(); // letztes Übungsdatum vor heute 
+    }
+
+    if($Entwurf==1) {
+      $Datum=''; 
+      $BewertungID = ''; 
+      $Anzahl=0; 
+      $Reihenfolge=0;       
+    }
+
+    if(!empty($Datum)) { 
+
+      $Datum_Date = new Datetime($Datum); 
+      $Datum_DE = $Datum_Date->format('d.m.Y');   
+
+      $kalender = new SchuelerKalender(); 
+      $kalender -> SchuelerID = $this->SchuelerID;  
+
+      if (!$kalender->date_exists($Datum) ) {
+        $this->Fehler=true; 
+        $this->AnzahlFehler+=1; 
+        $this->Fehlertext.='Das Datum "'.$Datum_DE.'" ist kein gültiger Übungstag für den Schüler. '; 
+        // $this->Fehlertext.='Das Datum wird auf den zuvor gespeicherten Wert zurückgesetzt.'; 
+        $Datum = $this->Datum;         
+      }
+    }
+
+
     $update = $this->db->prepare("UPDATE uebung  
               SET UebungtypID= :UebungtypID
                 , `Name`=:Name
@@ -202,52 +242,11 @@ class Uebung {
     $update->bindParam(':UebungtypID', $UebungtypID, ($UebungtypID=='' ? PDO::PARAM_NULL : PDO::PARAM_INT));
     $update->bindParam(':SchuelerID', $SchuelerID, ($SchuelerID=='' ? PDO::PARAM_NULL : PDO::PARAM_INT));
     $update->bindParam(':Bemerkung', $Bemerkung);
-    // $update->bindParam(':Datum', $Datum);      
     $update->bindParam(':Datum', $Datum, (empty($Datum)? PDO::PARAM_NULL : PDO::PARAM_STR));
     $update->bindParam(':Anzahl', $Anzahl);
     $update->bindParam(':Reihenfolge', $Reihenfolge);
     $update->bindParam(':SatzID', $SatzID, ($SatzID=='' ? PDO::PARAM_NULL : PDO::PARAM_INT));
     $update->bindParam(':BewertungID', $BewertungID, ($BewertungID=='' ? PDO::PARAM_NULL : PDO::PARAM_INT));
-    $update->bindParam(':Entwurf', $Entwurf);
-
-    try {
-      $update->execute(); 
-      // $this->load_row();   
-    }
-      catch (PDOException $e) {  
-      $this->info->print_user_error(); 
-      $this->info->print_error($update, $e);  ; 
-    }
-  }  
-
-  function update_row_entwurf( $SchuelerID  
-                      , $Name
-                      , $Bemerkung
-                      , $UebungtypID                                                      
-                      , $Anzahl
-                      , $SatzID
-                      , $Entwurf  
-                    ) {
-
-    $update = $this->db->prepare("UPDATE uebung  
-              SET UebungtypID= :UebungtypID
-                , `Name`=:Name
-                , Bemerkung=:Bemerkung 
-                , SchuelerID=:SchuelerID 
-                , Anzahl=:Anzahl
-                , SatzID=:SatzID
-                , Entwurf = :Entwurf  
-                , Datum = NULL 
-              WHERE ID=:ID"           
-           );
-
-    $update->bindParam(':ID', $this->ID);
-    $update->bindParam(':Name', $Name);    
-    $update->bindParam(':UebungtypID', $UebungtypID, ($UebungtypID=='' ? PDO::PARAM_NULL : PDO::PARAM_INT));
-    $update->bindParam(':SchuelerID', $SchuelerID, ($SchuelerID=='' ? PDO::PARAM_NULL : PDO::PARAM_INT));
-    $update->bindParam(':Bemerkung', $Bemerkung);
-    $update->bindParam(':Anzahl', $Anzahl);
-    $update->bindParam(':SatzID', $SatzID, ($SatzID=='' ? PDO::PARAM_NULL : PDO::PARAM_INT));
     $update->bindParam(':Entwurf', $Entwurf);
 
     try {
@@ -317,8 +316,8 @@ class Uebung {
       $ID_New = $this->db->lastInsertId();    
       $this->copy_lookups($ID_New); 
       $this->ID =  $ID_New; // Stabübergabe (Objekt-Instanz übernimmt neue ID-Kopie )
-      $this->infotext='Der Datensatz wurde kopiert.';
-      $this->info->print_info($this->infotext);        
+      $this->Infotext='Der Datensatz wurde kopiert.';
+      $this->info->print_info($this->Infotext);        
     }
     catch (PDOException $e) {     
       $this->info->print_user_error(); 
@@ -499,14 +498,15 @@ class Uebung {
   } 
 
   function insert_row_default (int $SchuelerID, string $Datum) {
-    /* Eine Übung mit Vorgabewerten anlegen
-        Dauer: schueler.Unterricht_Dauer
-        Datum: Datum des Übungstags 
-        Name: "(nicht dokumentiert)" 
-      */
 
       // print_r(func_get_args()); // test 
 
+      if(empty($Datum)) {
+          $this->Infotext.= 'Es wurde kein Datum übergeben. Das Datum wird auf den letzten Übungstag des Schülers gesetzt. '; 
+          $uebungstage = new SchuelerKalender(); 
+          $uebungstage->SchuelerID = $SchuelerID; 
+          $Datum = $uebungstage->getLastdate(); // letztes Übungsdatum vor heute 
+      }
 
       $schueler = new Schueler(); 
       $schueler->ID = $SchuelerID; 
@@ -530,7 +530,7 @@ class Uebung {
       
       try {
         $insert->execute(); 
-        // $insert->debugDumpParams(); 
+        // $insert->debugDumpParams(); // test 
         $this->ID=$this->db->lastInsertId(); 
         $this->load_row();        
       }
@@ -541,7 +541,10 @@ class Uebung {
 
     }
 
-  }
+
+}
+
+
 
  
 ?>
