@@ -562,8 +562,8 @@ switch ($ansicht)  // setzen: $PageTitle, $table_edit, $show_help_link
     echo '<input type="submit" class="btnSave" name="senden" value="Suchen">';
     echo '</form>';           
 
-    echo '<p><a href="edit_'.$table_edit.'.php?option=insert&SchuelerID='.$SchuelerID.'&Datum='.$Datum.'" target="_blank">Neu erfassen</a> | ';
-    echo '<a href="edit_'.$table_edit.'.php?option=insert&SchuelerID='.$SchuelerID.'&Datum='.$Datum.'&option2=uebung_default" target="_blank">Neu erfassen - ohne Doku</a></p>';
+    echo '<p><a href="edit_'.$table_edit.'.php?option=insert&SchuelerID='.$SchuelerID.'&Datum='.$Datum.'" target="_blank">Neue Übung</a> | ';
+    echo '<a href="edit_'.$table_edit.'.php?option=insert&SchuelerID='.$SchuelerID.'&Datum='.$Datum.'&option2=uebung_default" target="_blank">Neue Übung Schnellerfassung</a></p>';
 
     $abfrage = new Query();
     $abfrage->table_edit='uebung'; // hier nicht, s. query print_schueler_uebungen(). 
@@ -587,6 +587,8 @@ switch ($ansicht)  // setzen: $PageTitle, $table_edit, $show_help_link
     include_once("classes/class.uebungtyp.php");
     include_once("classes/class.bewertung.php");
     include_once("classes/class.schuljahr.php");
+
+    $table_edit='uebung'; 
 
     $Datum_Heute=date('Y-m-d');     
 
@@ -639,9 +641,10 @@ switch ($ansicht)  // setzen: $PageTitle, $table_edit, $show_help_link
     echo '<input type="submit" class="btnSave" name="senden" value="Suchen">';
     echo '</form>';           
     
-    echo '<p><a href="edit_'.$table_edit.'.php?option=insert&SchuelerID='.$SchuelerID.'&Datum='.$Datum.'" target="_blank">Neu erfassen</a></p>';
+    echo '<p><a href="edit_'.$table_edit.'.php?option=insert&SchuelerID='.$SchuelerID.'&Datum='.$Datum.'" target="_blank">Neue Übung</a> | ';
+    echo '<a href="edit_'.$table_edit.'.php?option=insert&SchuelerID='.$SchuelerID.'&Datum='.$Datum.'&option2=uebung_default" target="_blank">Neue Übung Schnellerfassung</a></p>';
 
-    
+
     $abfrage = new Query();
     // $abfrage->table_edit='schueler_kalender'; // hier nicht, s. query print_schueler_uebungen(). 
     $abfrage->SchuelerID = $SchuelerID; 
