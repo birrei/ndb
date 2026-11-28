@@ -5,6 +5,8 @@ include_once("class.htmlselect.php");
 include_once("class.htmltable.php"); 
 include_once('class.sqlpart.php');
 
+// XXXX Parametereinbindung Methodenmix noch geradeziehen! 
+
 class Query {
 
   public string $table_edit=''; // Tabelle, die über den "Bearbeiten"- Link geöffnet werden soll 
@@ -472,6 +474,9 @@ class Query {
           if($this->SchuljahrID!=''){
             $query.="AND schuljahr.ID = :SchuljahrID "; 
           } 
+          if($this->wochentag_nr!='') {
+            $query.="AND schueler.Unterricht_Wochentag=".$this->wochentag_nr." ".PHP_EOL;   
+          }          
           
     $query.="GROUP BY schueler_kalender.SchuelerID, schuljahr.ID 
           ) stunden_plan 
@@ -513,6 +518,8 @@ class Query {
           if($this->SchuljahrID!=''){
             $query.="AND schuljahr.ID = :SchuljahrID "; 
           }  
+
+
     $query.="AND Datum IN (SELECT Datum FROM kalender WHERE Unterricht_Protokolliert =1 ) 
           GROUP BY uebung.SchuelerID, schuljahr.ID 
           ) AS stunden_uebung 

@@ -375,14 +375,22 @@ include_once('head.php');
 
 <h1 class="chapter-title chapter-title-h1" id="uebersichten2">Auswertungen</h1>  
     <h2 class="chapter-title chapter-title-h2" id="uebersichten_auswertung_uebungstage">Auswertung Übungstage</h2>
-            <p>Spalten </p>
+
+          <p>Filter: </p>
             <ul>
                 <li>Schuljahr</li>
-                <li>Tage Plan (Anzahl geplante Übungstage im Schuljahr)</li>
+                <li>Schüler</li>
+                <li>Schüler Wochentag (Unterricht Wochentag des Schülers)</li>
+            </ul>
+
+            <p>Spalten: </p>
+            <ul>
+                <li>Schuljahr</li>
+                <li>Tage Plan (Anzahl geplante Übungstage)</li>
                 <li>Stunden Plan (Anzahl geplante Übungstage  x Schüler Unterrichts-Dauer) </li>
-                <li>Tage berechnet	(Anzahl protokollierte Übungstage x Schüler Unterrichts-Dauer)</li>
-                <li>Stunden berechnet	(Anzahl protokollierte Übungstage  x Schüler Unterrichts-Dauer)  </li>
-                <li>Stunden Übung (Summe Übungsstunden) </li>
+                <li>Tage berechnet (Anzahl protokollierte Übungstage)</li>
+                <li>Stunden berechnet	(Anzahl protokollierte Übungstage x Schüler Unterrichts-Dauer)  </li>
+                <li>Stunden Übung (Summe Stunden aus Übungen) </li>
 
             </ul>
 

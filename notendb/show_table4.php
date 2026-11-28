@@ -1362,28 +1362,37 @@ switch ($ansicht)  // setzen: $PageTitle, $table_edit, $show_help_link
     $SchuljahrID_akt= $schuljahr->getCurrentID(); 
     $SchuljahrID=(isset($_REQUEST["SchuljahrID"])?$_REQUEST["SchuljahrID"]:$SchuljahrID_akt);    
     // $SchuljahrID=$SchuljahrID==''?$SchuljahrID_akt:$SchuljahrID;    
+    $Unterricht_Wochentag =(isset($_REQUEST["wochentag_nr"])?$_REQUEST["wochentag_nr"]:'');    
 
 
     echo '<form action="" method="get">'.PHP_EOL;       
 
+    $schuljahr = new Schuljahr(); 
+      
+    echo 'Schuljahr: '.PHP_EOL; 
+    $schuljahr->print_preselect($SchuljahrID, '', true); 
+   
+        echo ' &#9475;';      
     $schueler = new Schueler(); 
     echo '<a href="edit_schueler.php?ID='.$SchuelerID.'&option=edit" target="_blank" title="Schüler bearbeiten">Schüler:</a>'.PHP_EOL; 
     $schueler->print_preselect($SchuelerID); 
 
-    $schuljahr = new Schuljahr(); 
-        echo ' &#9475;';        
-    echo 'Schuljahr: '.PHP_EOL; 
-    $schuljahr->print_preselect($SchuljahrID, '', true); 
 
+    echo ' &#9475; Schüler Wochentag: '; 
+    $wochentage = new Wochentage(); 
+    $wochentage->print_preselect($Unterricht_Wochentag);     
+
+            echo '&nbsp;';  
 
     echo '<input type="submit" class="btnSave" name="senden" value="Suchen">';
     echo '<input type="hidden" name="ansicht" value="'.$ansicht.'">'; 
-    echo '</form>';           
+    echo '</form><br>';           
     
     $abfrage = new Query();
     $abfrage->table_edit='schueler_kalender'; 
     $abfrage->SchuelerID=$SchuelerID; 
     $abfrage->SchuljahrID=$SchuljahrID; 
+    $abfrage->wochentag_nr = $Unterricht_Wochentag; 
 
     $abfrage->print_auswertung_uebungstage(true); 
     
