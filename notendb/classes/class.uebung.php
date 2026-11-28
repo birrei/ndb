@@ -52,10 +52,10 @@ class Uebung {
     // print_r(func_get_args()); // test 
 
     if(empty($Datum)) {
-        $this->Infotext.= 'Das Datum wird auf den letzten Übungstag des Schülers gesetzt. '; 
         $uebungstage = new SchuelerKalender(); 
         $uebungstage->SchuelerID = $SchuelerID; 
         $Datum = $uebungstage->getLastdate(); // letztes Übungsdatum vor heute 
+        $this->Infotext.= 'Das Datum wird auf den letzten Übungstag des Schülers gesetzt. ';         
     }
 
     $insert = $this->db->prepare("INSERT INTO `uebung` SET `SchuelerID`= :SchuelerID, Datum = :Datum " );
@@ -74,7 +74,51 @@ class Uebung {
       $this->info->print_error($insert, $e);  ; 
     }
   }  
-  
+
+  function insert_row_default (int $SchuelerID, string $Datum) {
+
+      // print_r(func_get_args()); // test 
+
+      if(empty($Datum)) {
+          $uebungstage = new SchuelerKalender(); 
+          $uebungstage->SchuelerID = $SchuelerID; 
+          $Datum = $uebungstage->getLastdate(); // letztes Übungsdatum vor heute 
+          $this->Infotext.= 'Es wurde kein Datum übergeben. Das Datum wird auf den letzten Übungstag des Schülers gesetzt. '; 
+      }
+
+      $schueler = new Schueler(); 
+      $schueler->ID = $SchuelerID; 
+      $schueler->load_row(); 
+
+      $Dauer = $schueler->Unterricht_Dauer; 
+      $Inhalt = '(Ohne Dokumentation)'; 
+
+      $insert = $this->db->prepare("INSERT INTO `uebung` 
+                      SET `SchuelerID`= :SchuelerID, 
+                          Datum = :Datum, 
+                          Anzahl = :Dauer, 
+                          `Name`= :Inhalt  
+                          " 
+            );
+
+      $insert->bindParam(':SchuelerID', $SchuelerID,PDO::PARAM_INT);
+      $insert->bindParam(':Datum', $Datum);    
+      $insert->bindParam(':Dauer', $Dauer, PDO::PARAM_INT);
+      $insert->bindParam(':Inhalt', $Inhalt);
+      
+      try {
+        $insert->execute(); 
+        // $insert->debugDumpParams(); // test 
+        $this->ID=$this->db->lastInsertId(); 
+        $this->load_row();        
+      }
+        catch (PDOException $e) {
+        $this->info->print_user_error(); 
+        $this->info->print_error($insert, $e);  ; 
+      }
+
+  }
+
   function load_row() {  
 
     $select = $this->db->prepare("SELECT 
@@ -146,31 +190,6 @@ class Uebung {
       return false; 
     }  
   }  
-
-  private function UebungsdatumExists(int $SchuelerID, string $Datum):bool {
-
-    $uebungskalender = new SchuelerKalender(); 
-    $uebungskalender->SchuelerID= $SchuelerID; 
-
-    if (!$uebungskalender->date_exists($Datum)) {
-      // echo 'UebungsdatumExists: Datum '.$Datum.' existiert nicht <br>' ; // test
-      return false; 
-    } else {
-      // echo 'UebungsdatumExists: Datum '.$Datum.' existiert <br>' ; // test
-      return true; 
-    }
-  }
-
-  private function lastUebungsdatum(int $SchuelerID, string $Datum) {
-
-    $uebungskalender = new SchuelerKalender(); 
-    $uebungskalender->SchuelerID= $SchuelerID; 
-
-    $retDate = $uebungskalender->getLastdate($Datum); 
-    
-    return $retDate; 
-
-  }
 
   function update_row ( $SchuelerID  
                       , $Datum
@@ -493,50 +512,30 @@ class Uebung {
     return $col;  
   } 
 
-  function insert_row_default (int $SchuelerID, string $Datum) {
+  private function UebungsdatumExists(int $SchuelerID, string $Datum):bool {
 
-      // print_r(func_get_args()); // test 
+    $uebungskalender = new SchuelerKalender(); 
+    $uebungskalender->SchuelerID= $SchuelerID; 
 
-      if(empty($Datum)) {
-          $this->Infotext.= 'Es wurde kein Datum übergeben. Das Datum wird auf den letzten Übungstag des Schülers gesetzt. '; 
-          $uebungstage = new SchuelerKalender(); 
-          $uebungstage->SchuelerID = $SchuelerID; 
-          $Datum = $uebungstage->getLastdate(); // letztes Übungsdatum vor heute 
-      }
-
-      $schueler = new Schueler(); 
-      $schueler->ID = $SchuelerID; 
-      $schueler->load_row(); 
-
-      $Dauer = $schueler->Unterricht_Dauer; 
-      $Inhalt = '(Ohne Dokumentation)'; 
-
-      $insert = $this->db->prepare("INSERT INTO `uebung` 
-                      SET `SchuelerID`= :SchuelerID, 
-                          Datum = :Datum, 
-                          Anzahl = :Dauer, 
-                          `Name`= :Inhalt  
-                          " 
-            );
-
-      $insert->bindParam(':SchuelerID', $SchuelerID,PDO::PARAM_INT);
-      $insert->bindParam(':Datum', $Datum);    
-      $insert->bindParam(':Dauer', $Dauer, PDO::PARAM_INT);
-      $insert->bindParam(':Inhalt', $Inhalt);
-      
-      try {
-        $insert->execute(); 
-        // $insert->debugDumpParams(); // test 
-        $this->ID=$this->db->lastInsertId(); 
-        $this->load_row();        
-      }
-        catch (PDOException $e) {
-        $this->info->print_user_error(); 
-        $this->info->print_error($insert, $e);  ; 
-      }
-
+    if (!$uebungskalender->date_exists($Datum)) {
+      // echo 'UebungsdatumExists: Datum '.$Datum.' existiert nicht <br>' ; // test
+      return false; 
+    } else {
+      // echo 'UebungsdatumExists: Datum '.$Datum.' existiert <br>' ; // test
+      return true; 
     }
+  }
 
+  private function lastUebungsdatum(int $SchuelerID, string $Datum) {
+
+    $uebungskalender = new SchuelerKalender(); 
+    $uebungskalender->SchuelerID= $SchuelerID; 
+
+    $retDate = $uebungskalender->getLastdate($Datum); 
+    
+    return $retDate; 
+
+  }
 
 }
 
