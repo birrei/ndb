@@ -46,13 +46,14 @@ class Query {
     $query="SELECT "; 
 
     if($is_overview) {
-      $query.="schueler.Name AS `Schüler Name`, 
+      $query.="schueler.Name AS `Schüler`, 
               schueler.Bemerkung `Schueler Bemerkung`,  "; 
     }
 
     $query.="schueler_kalender.Datum 
           , schueler_kalender.Bemerkung `Übungstag Bemerkung`       
           , kalender.Wochentag_Name as Wochentag     
+          , schueler.Unterricht_Reihenfolge as Reihenfolge  
           , COUNT(distinct uebung.ID) as `Anzahl Übungen` 
           , TIME_FORMAT(SEC_TO_TIME( SUM(uebung.Anzahl) * 60), '%H:%i')  as `Stunden Übung`  
           , TIME_FORMAT(SEC_TO_TIME( (SUM(uebung.Anzahl ) - schueler.Unterricht_Dauer ) * 60), '%H:%i')  as `Abweichung Stunden Übung`         
@@ -88,15 +89,15 @@ class Query {
         LEFT join uebungtyp ON uebung.UebungtypID=uebungtyp.ID 
       WHERE schueler.Aktiv=1 "; 
  
+    if($this->SchuljahrID!='') {
+      $query.="AND schuljahr.ID = :SchuljahrID ";      
+    }      
+      
     if($this->SchuelerID!='') {
       $query.="AND schueler.ID = :SchuelerID " ;  
       if (empty($this->Datum) & $this->SchuelerID=='') {
         $this->groupcol='Datum'; 
       }      
-    }
-
-    if($this->SchuljahrID!='') {
-      $query.="AND schuljahr.ID = :SchuljahrID ";  
     }
     
     if($this->wochentag_nr!='') {
@@ -131,6 +132,11 @@ class Query {
       $query.="AND schueler_kalender.Datum <= '".$this->Datum_bis."' ".PHP_EOL;
       $this->groupcol='Datum';         
     }
+    if (empty($this->Datum) & empty($this->Datum_bis)) {
+      // $query.="AND schueler_kalender.Datum <= '".$this->Datum_bis."' ".PHP_EOL;
+      $this->groupcol='Datum';         
+    }
+
                   
     $query.="
           GROUP BY schueler.ID, schueler_kalender.Datum  
@@ -456,7 +462,7 @@ class Query {
           FROM 
           (
           SELECT schueler_kalender.SchuelerID
-               , schueler.Name as Schueler
+              , schueler.Name as Schueler
               , schuljahr.ID AS SchuljahrID 
               , schuljahr.Bezeichnung  AS Schuljahr 
               , COUNT(DISTINCT schueler_kalender.Datum) AS Tage
