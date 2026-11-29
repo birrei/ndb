@@ -45,13 +45,19 @@ switch ($ansicht) // $PageTitle, $table_edit
     $PageTitle='Übersicht Schüler';  
     $table_edit='schueler';     
     break; 
-  case 'uebungen'; 
-    $PageTitle='Übersicht Übungen ';  
+  case 'uebungen'; // XXX obsolete, sektion löschen 
+    $PageTitle='Übersicht Übungen (ALT)';  
     $table_edit='uebung';     
     break; 
   case 'uebungen2'; 
-    $PageTitle='Übersicht Übungstage und Übungen ';  
+    // $PageTitle='Übersicht Übungstage und Übungen ';  
+    $PageTitle='Übersicht Übungen ';  // neue Version 
+    break;  
+
+  case 'uebungen_entwuerfe'; 
+    $PageTitle='Übersicht Übungsentwürfe ';  
     break;      
+
   case 'uebungstage'; 
     $PageTitle='Übersicht Übungstage';  
     break;     
@@ -500,7 +506,7 @@ switch ($ansicht)  // setzen: $PageTitle, $table_edit, $show_help_link
     break; 
 
 
-  case 'uebungen': 
+  case 'uebungen': // XXX obsolete 
     include_once("classes/class.uebungtyp.php");
     include_once("classes/class.bewertung.php");
     include_once("classes/class.schuljahr.php");
@@ -577,6 +583,43 @@ switch ($ansicht)  // setzen: $PageTitle, $table_edit, $show_help_link
     $abfrage->Entwurf = $Entwurf; 
 
     $abfrage->print_schueler_uebungen(true); 
+    
+    $execute_query_inside=false; 
+
+    break; 
+
+  case 'uebungen_entwuerfe': // 
+    include_once("classes/class.uebungtyp.php");
+
+    $SchuelerID=(isset($_REQUEST["SchuelerID"])?$_REQUEST["SchuelerID"]:'');    
+    $UebungtypID=(isset($_REQUEST["UebungtypID"])?$_REQUEST["UebungtypID"]:'');    
+    $Suchtext=(isset($_REQUEST["Suchtext"])?$_REQUEST["Suchtext"]:'');   
+
+    echo '<form action="" method="get">'.PHP_EOL; 
+    echo '<input type="hidden" name="ansicht" value="'.$ansicht.'">';                
+
+    $schueler = new Schueler(); 
+    echo ' Schüler: '.PHP_EOL; 
+    $schueler->print_preselect($SchuelerID); 
+
+    $uebung_typ = new UebungTyp(); 
+        echo ' &#9475;';    
+    echo ' Übungtyp: '.PHP_EOL; 
+    $uebung_typ->print_preselect($UebungtypID); 
+
+    echo ' Suchtext: <input type="text" id="Suchtext" name="Suchtext" size="30px" value="'.$Suchtext.'"> '; 
+
+    echo '<input type="submit" class="btnSave" name="senden" value="Suchen">';
+    echo '</form>';           
+
+    $abfrage = new Query();
+    $abfrage->table_edit='uebung';  
+    $abfrage->SchuelerID = $SchuelerID; 
+
+    $abfrage->UebungtypID = $UebungtypID; 
+    $abfrage->Suchtext=$Suchtext;
+
+    $abfrage->print_schueler_uebung_entwuerfe(true); 
     
     $execute_query_inside=false; 
 
@@ -663,9 +706,9 @@ switch ($ansicht)  // setzen: $PageTitle, $table_edit, $show_help_link
     break; 
 
   case 'uebungstage': 
+
     include_once("classes/class.schuljahr.php");
     $table_edit='schueler_kalender'; 
-
     $Datum_Heute=date('Y-m-d'); 
 
     if ($preset_date) {
@@ -687,7 +730,6 @@ switch ($ansicht)  // setzen: $PageTitle, $table_edit, $show_help_link
     $SchuljahrID_akt= $schuljahr->getCurrentID(); 
     $SchuljahrID=(isset($_REQUEST["SchuljahrID"])?$_REQUEST["SchuljahrID"]:$SchuljahrID_akt);    
     $SchuljahrID=$SchuljahrID==''?$SchuljahrID_akt:$SchuljahrID;    
-
 
     echo '<form action="" method="get">'.PHP_EOL;       
     echo '<a href="edit_kalender.php?Datum='.$Datum.'&option=edit" target="_blank" title="Datum bearbeiten">Datum</a>: 
@@ -740,7 +782,9 @@ switch ($ansicht)  // setzen: $PageTitle, $table_edit, $show_help_link
     echo '<input type="hidden" name="ansicht" value="'.$ansicht.'">'; 
     echo '</form>';           
 
-    echo '<p><a href="edit_'.$table_edit.'.php?option=insert&SchuelerID='.$SchuelerID.'" target="_blank">Neu erfassen</a></p>';
+    echo '<p><a href="edit_'.$table_edit.'.php?option=insert&SchuelerID='.$SchuelerID.'" target="_blank">Neuer Übungstag</a> | ';
+    echo '<a href="edit_uebung.php?option=insert&SchuelerID='.$SchuelerID.'&Datum='.$Datum.'" target="_blank">Neue Übung</a> | ';
+    echo '<a href="edit_uebung.php?option=insert&SchuelerID='.$SchuelerID.'&Datum='.$Datum.'&option2=uebung_default" target="_blank">Neue Übung Schnellerfassung</a></p>';
 
     
     $abfrage = new Query();

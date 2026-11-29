@@ -90,8 +90,8 @@ include_once('head.php');
 
 $info->print_screen_header('Schüler bearbeiten'); 
 $info->print_link_table2('schueler'); 
-$info->print_link_overview('show_table4.php','ansicht=uebungen&SchuelerID='.$schueler->ID.'&preset_date=false', 'Übersicht Übungen'); 
-$info->print_link_overview('show_table4.php','ansicht=uebungen2&SchuelerID='.$schueler->ID.'&preset_date=false', 'Übersicht Übungen + Übungstage'); 
+$info->print_link_overview('show_table4.php','ansicht=uebungen2&SchuelerID='.$schueler->ID.'&preset_date=false', 'Übersicht Übungen'); 
+// $info->print_link_overview('show_table4.php','ansicht=uebungen2&SchuelerID='.$schueler->ID.'&preset_date=false', 'Übersicht Übungen + Übungstage'); 
 $info->print_link_overview('show_table4.php','ansicht=uebungstage&SchuelerID='.$schueler->ID.'&preset_date=false', 'Übersicht Übungstage'); 
 $info->print_link_overview('show_table4.php','ansicht=aufgaben&SchuelerID='.$schueler->ID, 'Übersicht Aufgaben'); 
 

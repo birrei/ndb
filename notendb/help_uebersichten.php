@@ -75,7 +75,7 @@ include_once('head.php');
                 <li>Unterricht Wochentag</li>
             </ul> 
 
-	<h2 class="chapter-title chapter-title-h2" id="uebersichten_uebungen">Übersicht Übungen</h2>
+	<h2 class="chapter-title chapter-title-h2" id="uebersichten_uebungen">Übersicht Übungen (ALT)</h2>
 
         <p> Einschränkungen: Es werden nur die Übungen aktiver Schüler angezeigt. </p> 
                 <p> Hinweis: Je nach Filtereinstellung werden verstärkte Zeilenrahmen angezeigt, 
@@ -125,7 +125,7 @@ include_once('head.php');
             <br> Falls im Filter ein Datum ausgewählt ist, wird dieses Datum als Vorgabe für die neue Übung übernommen. 
                 </p>
 	
-	<h2 class="chapter-title chapter-title-h2" id="uebersichten_uebungen2">Übersicht Übungstage + Übungen</h2>
+	<h2 class="chapter-title chapter-title-h2" id="uebersichten_uebungen2">Übersicht Übungen</h2>
         <p>Ausgabe auf Übungstag-Ebene (eine Zeile pro Übungstag), bei vorhandenen Übungen auf Übungs-Ebene (eine Zeile pro Übung) </p>  
         <p> Entspricht im Aufbau "<a href="#uebersichten_uebungen">Übersicht Übungen</a>" - Unterschiede: 
             <br> - Zusätzliche Spalte "Übungstag Bemerkung". 
@@ -133,6 +133,8 @@ include_once('head.php');
             <br> - Tabelle "Aktion", Bearbeiten-Link: Öffnet Übung, falls vorhanden. Öffnet Übungstag, falls keine Übung vorhanden. 
         </p>
         <!-- XXXX Inhalte aus "Übungen" übernehmen und anpassen  -->
+	<h2 class="chapter-title chapter-title-h2" id="uebersichten_uebungen_entwuerfe">Übersicht Übungsentwürfe</h2>
+        <p>XXXX </p>
 
     <h2 class="chapter-title chapter-title-h2" id="uebersichten_uebungstage">Übersicht Übungstage</h2>
         <!-- XXXX  -->

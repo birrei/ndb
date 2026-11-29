@@ -50,13 +50,10 @@ class Query {
               schueler.Bemerkung `Schueler Bemerkung`,  "; 
     }
 
-    $query.="schueler_kalender.Datum 
-          , schueler_kalender.Bemerkung `Übungstag Bemerkung`       
+    $query.="schueler_kalender.Datum     
           , kalender.Wochentag_Name as Wochentag     
           , schueler.Unterricht_Reihenfolge as Reihenfolge  
-          , COUNT(distinct uebung.ID) as `Anzahl Übungen` 
-          , TIME_FORMAT(SEC_TO_TIME( SUM(uebung.Anzahl) * 60), '%H:%i')  as `Stunden Übung`  
-          , TIME_FORMAT(SEC_TO_TIME( (SUM(uebung.Anzahl ) - schueler.Unterricht_Dauer ) * 60), '%H:%i')  as `Abweichung Stunden Übung`         
+          , schueler_kalender.Bemerkung `Übungstag Bemerkung`             
           , TIME_FORMAT(SEC_TO_TIME( 
               ( 
                 CASE 
@@ -68,7 +65,10 @@ class Query {
                 END
                 ) 
                  * 60  * schueler.Unterricht_Gewichtung 
-                ), '%H:%i') AS `Stunden berechnet`
+                ), '%H:%i') AS `Übungstag Stunden`          
+          , COUNT(distinct uebung.ID) as `Übungen Anzahl` 
+          , TIME_FORMAT(SEC_TO_TIME( SUM(uebung.Anzahl) * 60), '%H:%i')  as `Übungen Stunden`  
+          , TIME_FORMAT(SEC_TO_TIME( (SUM(uebung.Anzahl ) - schueler.Unterricht_Dauer ) * 60), '%H:%i')  as `Abweichung Stunden Übungstag / Übung`         
           , GROUP_CONCAT(uebung.Reihenfolge, '. ', uebung.Name, ' (', coalesce(uebungtyp.Name, ''), ')'  order by uebung.Reihenfolge separator '<br>') `Übungen Inhalte`  
           , ferien.Bezeichnung AS Ferientag 
           , feiertag.Bezeichnung AS Feiertag 
@@ -203,6 +203,8 @@ class Query {
     "; 
 
     $query.="WHERE 1=1 AND schueler.Aktiv=1 "; 
+
+    $this->groupcol='Schueler';         
 
     if($this->SchuljahrID!='') {
       $query.="AND schuljahr.ID = :SchuljahrID ";  
@@ -437,6 +439,82 @@ class Query {
             
 
     }
+
+    // $this->print_query($query); // test 
+
+    $this->show_ID=false; 
+    $this->print_table($stmt); 
+
+  }
+
+   public function print_schueler_uebung_entwuerfe($is_overview=false) {
+
+    $query=''; 
+
+
+    $sqlpart = new SQLPart(); 
+
+    $query="SELECT "; 
+
+    if($is_overview) {
+      $query.="schueler.Name AS `Schueler`, "; 
+    }
+
+    $query.="uebung.Name as `Uebung Inhalt`  ,
+                  "; 
+    $query.=$sqlpart->getSQL_COL_CONCAT_Noten(300).',  '; 
+
+    $query.=" v_uebung_lookuptypes.LookupList2 as Besonderheiten ,  
+              uebung.Bemerkung  as `Übung Bemerkung`  , 
+              CONCAT(uebung.Anzahl, ' min') Dauer  , 
+              uebungtyp.Name as `Uebung Typ` ,      
+              uebung.ID
+                "; 
+
+    $query.="FROM uebung 
+                  INNER join schueler on schueler.ID=uebung.SchuelerID
+                                and schueler.Aktiv=1
+                  left join uebungtyp on uebung.UebungtypID=uebungtyp.ID 
+                  left join satz  on satz.ID=uebung.SatzID 
+                  left join musikstueck on satz.MusikstueckID = musikstueck.ID
+                  left JOIN sammlung on sammlung.ID = musikstueck.SammlungID
+                  left join v_uebung_lookuptypes on v_uebung_lookuptypes.UebungID=uebung.ID  "; 
+
+    $query.="      WHERE 1=1 "; 
+
+    $this->groupcol='Schueler';         
+    
+    if ($this->SchuelerID!='') {
+      $query.="AND uebung.SchuelerID=".$this->SchuelerID." ";  
+      $this->groupcol='';               
+    }
+                
+    if ($this->Entwurf!='') {
+      $query.="AND uebung.Entwurf=".$this->Entwurf." ".PHP_EOL;  
+    }   
+
+    if ($this->UebungtypID!='') {
+      $query.="AND uebung.UebungtypID=".$this->UebungtypID." ";  
+    }
+
+    if($this->Suchtext!='') {
+      $query.="AND ( uebung.Name LIKE '%".$this->Suchtext."%' 
+                  OR uebung.Bemerkung LIKE '%".$this->Suchtext."%' 
+                  OR uebungtyp.Name LIKE '%".$this->Suchtext."%' 
+                  OR v_uebung_lookuptypes.LookupList LIKE '%".$this->Suchtext."%' 
+                  OR satz.Name LIKE '%".$this->Suchtext."%' 
+                  OR satz.Bemerkung LIKE '%".$this->Suchtext."%' 
+                  OR musikstueck.Name LIKE '%".$this->Suchtext."%' 
+                  OR musikstueck.Bemerkung LIKE '%".$this->Suchtext."%' 
+                  OR sammlung.Name LIKE '%".$this->Suchtext."%' 
+                  OR sammlung.Bemerkung LIKE '%".$this->Suchtext."%' 
+                            ) "; 
+    }    
+
+    $query.="ORDER BY schueler.Name, uebung.Name";  
+
+    $stmt = $this->db->prepare($query); 
+    
 
     // $this->print_query($query); // test 
 
