@@ -38,7 +38,7 @@ a:hover {
       <a href="show_table4.php?ansicht=sammlungen">Übersicht Sammlungen</a><br>
       <a href="show_table4.php?ansicht=schueler">Übersicht Schüler</a><br>
       <a href="show_table4.php?ansicht=uebungen2">Übersicht Übungen</a><br>
-      <a href="show_table4.php?ansicht=uebungen_entwuerfe">Übungsentwürfe</a><br>
+      <a href="show_table4.php?ansicht=uebungen_entwuerfe">Übersicht Übungsentwürfe</a><br>
       <a href="show_table4.php?ansicht=uebungstage">Übersicht Übungstage</a><br>
       <a href="show_table4.php?ansicht=aufgaben">Übersicht Aufgaben</a> 
       <br>

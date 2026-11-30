@@ -167,7 +167,7 @@ class Query {
     $query="SELECT "; 
 
     if($is_overview) {
-      $query.="schueler.Name AS `Schüler Name`, "; 
+      $query.="schueler.Name AS `Schüler`, "; 
     }
 
     $query.="schueler_kalender.Datum as `Datum`,        
@@ -204,7 +204,7 @@ class Query {
 
     $query.="WHERE 1=1 AND schueler.Aktiv=1 "; 
 
-    $this->groupcol='Schueler';         
+    $this->groupcol='Schüler';         
 
     if($this->SchuljahrID!='') {
       $query.="AND schuljahr.ID = :SchuljahrID ";  
@@ -212,7 +212,6 @@ class Query {
 
     if (!empty($this->Datum) & empty($this->Datum_bis)) {
       $query.="AND schueler_kalender.Datum='".$this->Datum."' ".PHP_EOL; 
-      $this->groupcol='Schueler';   
     }
     if (!empty($this->Datum) & !empty($this->Datum_bis)) {
       $query.="AND schueler_kalender.Datum BETWEEN '".$this->Datum."' AND '".$this->Datum_bis."' ".PHP_EOL; 
@@ -232,7 +231,7 @@ class Query {
     }      
     if ($this->BewertungID!='') {
       $query.="AND uebung.BewertungID=".$this->BewertungID." ";  
-      $this->groupcol='Schueler';            
+      $this->groupcol='Schüler';            
     }    
                 
     if($this->Suchtext!='') {
@@ -457,7 +456,7 @@ class Query {
     $query="SELECT "; 
 
     if($is_overview) {
-      $query.="schueler.Name AS `Schueler`, "; 
+      $query.="schueler.Name AS `Schüler`, "; 
     }
 
     $query.="uebung.Name as `Uebung Inhalt`  ,
@@ -482,11 +481,10 @@ class Query {
 
     $query.="      WHERE 1=1 "; 
 
-    $this->groupcol='Schueler';         
+    $this->groupcol='Schüler';         
     
     if ($this->SchuelerID!='') {
       $query.="AND uebung.SchuelerID=".$this->SchuelerID." ";  
-      $this->groupcol='';               
     }
                 
     if ($this->Entwurf!='') {
@@ -514,7 +512,6 @@ class Query {
     $query.="ORDER BY schueler.Name, uebung.Name";  
 
     $stmt = $this->db->prepare($query); 
-    
 
     // $this->print_query($query); // test 
 

@@ -204,9 +204,9 @@ if(!empty($Datum)) {
   <td class="form-edit form-edit-col1">
     <a href="edit_schueler_kalender_uebungen.php?SchuelerID=<?php echo $uebungstag->SchuelerID.'&Datum='.$Datum; ?>" target="iframe_Uebungen">Übungen: </a>
     <p>
-        <br><a href="edit_uebung.php?SchuelerID=<?php echo $uebungstag->SchuelerID.'&Datum='.$uebungstag->Datum_EN.'&option=insert"'; ?> target="_blank" class="form-link form-link-switch">Übung hinzufügen</a>
+        <br><a href="edit_uebung.php?SchuelerID=<?php echo $uebungstag->SchuelerID.'&Datum='.$uebungstag->Datum_EN.'&option=insert"'; ?> target="_blank" class="form-link form-link-switch">Übung neu</a>
         <br>
-        <br><a href="edit_schueler_kalender_uebungen.php?SchuelerID=<?php echo $uebungstag->SchuelerID.'&Datum='.$Datum.'&option=insert_uebung_default'; ?>" target="iframe_Uebungen" class="form-link form-link-switch">Übung ohne Doku</a>
+        <br><a href="edit_schueler_kalender_uebungen.php?SchuelerID=<?php echo $uebungstag->SchuelerID.'&Datum='.$Datum.'&option=insert_uebung_default'; ?>" target="iframe_Uebungen" class="form-link form-link-switch">Übung neu Schnellerfassung</a>
 
   </p>
   </td> 
