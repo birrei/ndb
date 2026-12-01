@@ -91,6 +91,7 @@ include_once('head.php');
 $info->print_screen_header('Schüler bearbeiten'); 
 $info->print_link_table2('schueler'); 
 $info->print_link_overview('show_table4.php','ansicht=uebungen2&SchuelerID='.$schueler->ID.'&preset_date=false', 'Übersicht Übungen'); 
+$info->print_link_overview('show_table4.php','ansicht=uebungen_entwuerfe&SchuelerID='.$schueler->ID, 'Übersicht Übungsentwürfe'); 
 // $info->print_link_overview('show_table4.php','ansicht=uebungen2&SchuelerID='.$schueler->ID.'&preset_date=false', 'Übersicht Übungen + Übungstage'); 
 $info->print_link_overview('show_table4.php','ansicht=uebungstage&SchuelerID='.$schueler->ID.'&preset_date=false', 'Übersicht Übungstage'); 
 $info->print_link_overview('show_table4.php','ansicht=aufgaben&SchuelerID='.$schueler->ID, 'Übersicht Aufgaben'); 
@@ -196,14 +197,12 @@ echo '
 <tr> 
   <td class="form-edit form-edit-col1"> Daten erfassen / ansehen: <br /> 
 
-  <input type="radio" id="opt_Uebung" name="target_form" value="Uebungen" onclick="changeIframeSrc('subform1', 'edit_schueler_uebungen.php?SchuelerID=<?php echo $schueler->ID; ?>&Entwurf=0');" checked>
-  <label for="opt_Uebung">Übungen</label><br>
+  <input type="radio" id="opt_Uebung2" name="target_form" value="Uebungen2" onclick="changeIframeSrc('subform1', 'edit_schueler_uebungen2.php?SchuelerID=<?php echo $schueler->ID; ?>');" checked>
+  <label for="opt_Uebung2">Übungen</label><br>
 
   <input type="radio" id="opt_Uebung_Entwurf" name="target_form" value="UebungenEntwurf" onclick="changeIframeSrc('subform1', 'edit_schueler_uebungen.php?SchuelerID=<?php echo $schueler->ID; ?>&Entwurf=1');">
   <label for="opt_Uebung_Entwurf">Übungsentwürfe</label><br>
 
-  <input type="radio" id="opt_Uebung2" name="target_form" value="Uebungen2" onclick="changeIframeSrc('subform1', 'edit_schueler_uebungen2.php?SchuelerID=<?php echo $schueler->ID; ?>');">
-  <label for="opt_Uebung2">Übungen + Übungstage</label><br>
 
   <input type="radio" id="opt_Uebungstage" name="target_form" value="Uebungenstage" onclick="changeIframeSrc('subform1', 'edit_schueler_uebungstage.php?SchuelerID=<?php echo $schueler->ID; ?>');">
   <label for="opt_Uebungstage">Übungstage</label><br>
@@ -259,7 +258,7 @@ echo '
 
   </td> 
   <td class="form-edit form-edit-col2">
-    <iframe src="edit_schueler_uebungen.php?SchuelerID=<?php echo $schueler->ID; ?>&source=iframe" height="300" id="subform1" name="Info" class="form-iframe-var2"></iframe>
+    <iframe src="edit_schueler_uebungen2.php?SchuelerID=<?php echo $schueler->ID; ?>&source=iframe" height="300" id="subform1" name="Info" class="form-iframe-var2"></iframe>
   </td>
 </tr> 
 <?php 

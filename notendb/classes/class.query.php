@@ -235,10 +235,11 @@ class Query {
     }    
                 
     if($this->Suchtext!='') {
-      $query.="AND ( schueler_kalender.Bemerkung  LIKE '%".$this->Suchtext."%' 
-                  AND uebung.Name LIKE '%".$this->Suchtext."%' 
+      $query.="AND ( 
+                  schueler_kalender.Bemerkung  LIKE '%".$this->Suchtext."%' 
+                  OR uebung.Name LIKE '%".$this->Suchtext."%' 
                   OR uebung.Bemerkung LIKE '%".$this->Suchtext."%' 
-                  OR v_uebung_lookuptypes.LookupList LIKE '%".$this->Suchtext."%' 
+                  -- OR v_uebung_lookuptypes.LookupList LIKE '%".$this->Suchtext."%' 
                   OR satz.Name LIKE '%".$this->Suchtext."%' 
                   OR satz.Bemerkung LIKE '%".$this->Suchtext."%' 
                   OR musikstueck.Name LIKE '%".$this->Suchtext."%' 
@@ -266,7 +267,7 @@ class Query {
   }
 
   public function print_schueler_uebungen($is_overview=false) {
-
+    // ausrangieren XXXX 
     $query=''; 
 
     switch ($this->Entwurf) {
@@ -479,7 +480,9 @@ class Query {
                   left JOIN sammlung on sammlung.ID = musikstueck.SammlungID
                   left join v_uebung_lookuptypes on v_uebung_lookuptypes.UebungID=uebung.ID  "; 
 
-    $query.="      WHERE 1=1 "; 
+    $query.="      WHERE 1=1 
+              AND uebung.Entwurf=1 
+    "; 
 
     $this->groupcol='Schüler';         
     
@@ -487,9 +490,6 @@ class Query {
       $query.="AND uebung.SchuelerID=".$this->SchuelerID." ";  
     }
                 
-    if ($this->Entwurf!='') {
-      $query.="AND uebung.Entwurf=".$this->Entwurf." ".PHP_EOL;  
-    }   
 
     if ($this->UebungtypID!='') {
       $query.="AND uebung.UebungtypID=".$this->UebungtypID." ";  

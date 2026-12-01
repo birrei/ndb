@@ -506,7 +506,7 @@ switch ($ansicht)  // setzen: $PageTitle, $table_edit, $show_help_link
     break; 
 
 
-  case 'uebungen': // XXX obsolete 
+  case 'uebungen': // XXX "Übungen (ALT)"  
     include_once("classes/class.uebungtyp.php");
     include_once("classes/class.bewertung.php");
     include_once("classes/class.schuljahr.php");
@@ -610,7 +610,7 @@ switch ($ansicht)  // setzen: $PageTitle, $table_edit, $show_help_link
     echo ' Suchtext: <input type="text" id="Suchtext" name="Suchtext" size="30px" value="'.$Suchtext.'"> '; 
 
     echo '<input type="submit" class="btnSave" name="senden" value="Suchen">';
-    echo '</form>';           
+    echo '</form><br>';           
 
     $abfrage = new Query();
     $abfrage->table_edit='uebung';  
@@ -626,7 +626,7 @@ switch ($ansicht)  // setzen: $PageTitle, $table_edit, $show_help_link
     break; 
 
 
-  case 'uebungen2': // "Übungstage und Übungen"   
+  case 'uebungen2': // "Übungen" neue Version    
     include_once("classes/class.uebungtyp.php");
     include_once("classes/class.bewertung.php");
     include_once("classes/class.schuljahr.php");

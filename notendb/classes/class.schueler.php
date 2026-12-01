@@ -731,9 +731,6 @@ class Schueler {
     }
   }
 
-
-
-
   function print_table_uebungen_ALT($Datum='', $Entwurf=0){
     // XXXX löschen 
     // print_r(func_get_args()); // test 
@@ -825,15 +822,26 @@ class Schueler {
     }
   }    
   
-  function print_table_uebungen($SchuljahrID, $Datum='', $Entwurf=0){
+  function print_table_uebungen_entwuerfe(){
     // print_r(func_get_args()); // test 
+
     $query = new Query();
     $query->table_edit='uebung'; 
     $query->SchuelerID=$this->ID; 
-    $query->SchuljahrID=$SchuljahrID; 
-    $query->Datum=$Datum; 
-    $query->Entwurf=$Entwurf; 
+    $query->print_schueler_uebung_entwuerfe(); 
+
+  }    
+
+  function print_table_uebungen($SchuljahrID, $Datum='', $Entwurf=0){
+    // print_r(func_get_args()); // test 
+
+    // ALT XXXX 
+
+    $query = new Query();
+    $query->table_edit='uebung'; 
+    $query->SchuelerID=$this->ID; 
     $query->print_schueler_uebungen(); 
+
   }    
 
   function print_table_uebungen_datum2($SchuljahrID) {
@@ -846,13 +854,15 @@ class Schueler {
 
   }    
 
-  function print_table_uebungen2($SchuljahrID, $Datum) {
+  function print_table_uebungen2($SchuljahrID, $Datum, $Datum_Bis) {
     // Übungstage + Übungen  
     $query = new Query();
     // $query->table_edit='schueler_kalender'; // hier nicht
     $query->SchuelerID=$this->ID; 
     $query->SchuljahrID=$SchuljahrID; 
     $query->Datum = $Datum; 
+    $query->Datum_bis = $Datum_Bis; 
+
     $query->print_schueler_uebungen2(); 
 
   }     

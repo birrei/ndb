@@ -319,8 +319,6 @@ class Uebung {
                             , Entwurf 
           FROM uebung  
           WHERE ID=:ID 
-
-
           ";
 
     $insert = $this->db->prepare($sql); 
@@ -332,7 +330,7 @@ class Uebung {
       $this->copy_lookups($ID_New); 
       $this->ID =  $ID_New; // Stabübergabe (Objekt-Instanz übernimmt neue ID-Kopie )
       $this->Infotext='Der Datensatz wurde kopiert.';
-      $this->info->print_info($this->Infotext);        
+      // $this->info->print_info($this->Infotext);        
     }
     catch (PDOException $e) {     
       $this->info->print_user_error(); 
