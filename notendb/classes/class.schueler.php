@@ -239,8 +239,7 @@ class Schueler {
     $stmt->bindParam(':SchuelerID', $this->ID, PDO::PARAM_INT); 
 
     try {
-      $stmt->execute(); 
-            
+      $stmt->execute();  
       $html = new HTML_Table($stmt); 
       $html->add_link_edit=false;
       $html->add_link_delete=true;
@@ -249,6 +248,38 @@ class Schueler {
       $html->del_link_parent_id= $this->ID; 
       // $html->del_link_count_params=2; 
       $html->show_missing_data_message=false; 
+      $html->print_table2();           
+    }
+    catch (PDOException $e) {
+      $this->info->print_user_error(); 
+      $this->info->print_error($stmt, $e); 
+    }
+  }  
+
+  function print_table_unterrichtsinfos($target_file){
+    $query="SELECT Unterricht_Dauer as `Unterricht Dauer`
+                , Unterricht_Gewichtung as `Unterricht Gewichtung`
+                , Datum_von as `Datum von`
+                , Datum_bis as `Datum bis`
+                , ID 
+            FROM schueler_unterrichtinfo 
+            WHERE  SchuelerID = :SchuelerID 
+            ORDER BY Datum_von 
+        "; 
+
+    $stmt = $this->db->prepare($query); 
+    $stmt->bindParam(':SchuelerID', $this->ID, PDO::PARAM_INT); 
+
+    try {
+      $stmt->execute();  
+      $html = new HTML_Table($stmt); 
+      $html->add_link_edit=true;
+      $html->edit_link_table='schueler_unterrichtinfo';
+      $html->add_link_delete=false;
+      $html->del_link_filename=$target_file; 
+      $html->del_link_parent_key='SchuelerID'; 
+      $html->del_link_parent_id= $this->ID; 
+      $html->show_ID=false; 
       $html->print_table2();           
     }
     catch (PDOException $e) {
