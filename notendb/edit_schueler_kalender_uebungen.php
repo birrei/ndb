@@ -1,15 +1,17 @@
 
 <?php 
 include_once('head_raw.php');
-include_once("classes/class.schueler.php");
 include_once("classes/class.kalendertag.php");
 include_once("classes/class.uebung.php");
+include_once("classes/class.query.php");
 
 echo '<div style="display: grid; grid-template-columns: auto auto;">'; 
 
 $SchuelerID = $_GET["SchuelerID"]; 
 
 $Datum=(isset($_REQUEST["Datum"])?$_REQUEST["Datum"]:''); 
+
+$Datum_date = date($Datum); 
 
 $option=isset($_REQUEST["option"])?$_REQUEST["option"]:'';
 
@@ -27,9 +29,10 @@ switch($option) {
     break; 
 }
 
-$schueler=new Schueler();
-$schueler->ID=$SchuelerID; 
-$schueler->print_table_uebungen2('', $Datum, ''); // XXXX 
+$uebungstag=new SchuelerKalendertag();
+$uebungstag->SchuelerID=$SchuelerID; 
+$uebungstag->Datum_EN=$Datum; 
+$uebungstag->print_table_uebungen(); //  
 
 echo '</div>'; 
 

@@ -43,7 +43,6 @@ class Query {
 
   public function print_schueler_uebungstage($is_overview=false) {
 
-
     if($this->SchuelerID=='') {
         $this->groupcol='Datum'; 
     } 
@@ -262,178 +261,117 @@ class Query {
   }
 
   public function print_schueler_uebungen($is_overview=false) {
-    // ausrangieren XXXX 
+    // Nur Übungen, ohne Anbindung an Übungstage 
+
+    if($this->SchuelerID=='') {
+        $this->groupcol='Schüler'; 
+    } 
+    else {
+      if (!empty($this->Datum) & !empty($this->Datum_bis)) {
+        $this->groupcol='Datum';         
+      }
+      if (empty($this->Datum) & !empty($this->Datum_bis)) {
+        $this->groupcol='Datum';          
+      }
+    } 
+     
     $query=''; 
 
-    switch ($this->Entwurf) {
-      case 0: // Übungen mit Datum, keine Entwürfe 
-        $sqlpart = new SQLPart(); 
+    $sqlpart = new SQLPart(); 
 
-        $query="SELECT "; 
+    $query="SELECT "; 
 
-        if($is_overview) {
-          $query.="schueler.Name AS `Schueler`, "; 
-        }
+    if($is_overview) {
+      $query.="schueler.Name AS `Schüler`, "; 
+    }
 
-        $query.="uebung.Datum as `Datum`,                    
-                  schueler.Unterricht_Reihenfolge as `Schüler Reihen-folge`,
-                  uebung.Reihenfolge as `Übung Reihen-folge`,
-                  uebung.Name as `Uebung Inhalt`  ,
-                      "; 
+    $query.="uebung.Datum as `Datum`,                    
+              schueler.Unterricht_Reihenfolge as `Schüler Reihen-folge`,
+              uebung.Reihenfolge as `Übung Reihen-folge`,
+              uebung.Name as `Uebung Inhalt`  ,
+                  "; 
 
-        $query.=$sqlpart->getSQL_COL_CONCAT_Noten(300).',  '; 
+    $query.=$sqlpart->getSQL_COL_CONCAT_Noten(300).',  '; 
 
-        $query.="v_uebung_lookuptypes.LookupList2 as Besonderheiten ,  
-                      uebung.Bemerkung  as `Übung Bemerkung`  , 
-                      CONCAT(uebung.Anzahl, ' min') Dauer  , 
-                      uebungtyp.Name as `Uebung Typ` ,
-                      bewertung.Name as Bewertung    ,            
-                      uebung.ID
-                    "; 
-
-        $query.="FROM uebung 
-                      INNER JOIN schuljahr ON uebung.Datum  BETWEEN schuljahr.Datum_Start AND schuljahr.Datum_Ende       
-                      INNER join schueler on schueler.ID=uebung.SchuelerID
-                                    and schueler.Aktiv=1
-                      left join uebungtyp on uebung.UebungtypID=uebungtyp.ID 
-                      left join bewertung on bewertung.ID = uebung.BewertungID 
-                      left join satz  on satz.ID=uebung.SatzID 
-                      left join musikstueck on satz.MusikstueckID = musikstueck.ID
-                      left JOIN sammlung on sammlung.ID = musikstueck.SammlungID
-                      left join v_uebung_lookuptypes on v_uebung_lookuptypes.UebungID=uebung.ID
-                      LEFT JOIN kalender ON uebung.Datum = kalender.Datum  "; 
-
-        $query.="      WHERE 1=1 "; 
-
-        $this->groupcol='Schueler';         
-
-        if($this->SchuljahrID!='') {
-          $query.="AND schuljahr.ID = :SchuljahrID ";  
-        }    
-        
-        if (!empty($this->Datum) & empty($this->Datum_bis)) {
-          $query.="AND uebung.Datum='".$this->Datum."' ".PHP_EOL;  
-        }
-        if (!empty($this->Datum) & !empty($this->Datum_bis)) {
-          $query.="AND uebung.Datum BETWEEN '".$this->Datum."' AND '".$this->Datum_bis."' ".PHP_EOL; 
-        }
-        if (empty($this->Datum) & !empty($this->Datum_bis)) {
-          $query.="AND uebung.Datum <= '".$this->Datum_bis."' ".PHP_EOL;             
-        }
-
-        if ($this->SchuelerID!='') {
-          $query.="AND uebung.SchuelerID=".$this->SchuelerID." ";  
-          $this->groupcol='Datum';      
-        }
-
-        if ($this->Unterricht_Geplant!='') {
-          $query.="AND kalender.Unterricht_Geplant=".$this->Unterricht_Geplant." ".PHP_EOL;  
-        }
-                    
-        if ($this->Entwurf!='') {
-          $query.="AND uebung.Entwurf=".$this->Entwurf." ".PHP_EOL;  
-        }   
-
-        if ($this->UebungtypID!='') {
-          $query.="AND uebung.UebungtypID=".$this->UebungtypID." ";  
-        }
-        if ($this->BewertungID!='') {
-          $query.="AND uebung.BewertungID=".$this->BewertungID." ";          
-        }
-        if($this->Suchtext!='') {
-          $query.="AND ( uebung.Name LIKE '%".$this->Suchtext."%' 
-                      OR uebung.Bemerkung LIKE '%".$this->Suchtext."%' 
-                      OR uebungtyp.Name LIKE '%".$this->Suchtext."%' 
-                      OR v_uebung_lookuptypes.LookupList LIKE '%".$this->Suchtext."%' 
-                      OR satz.Name LIKE '%".$this->Suchtext."%' 
-                      OR satz.Bemerkung LIKE '%".$this->Suchtext."%' 
-                      OR musikstueck.Name LIKE '%".$this->Suchtext."%' 
-                      OR musikstueck.Bemerkung LIKE '%".$this->Suchtext."%' 
-                      OR sammlung.Name LIKE '%".$this->Suchtext."%' 
-                      OR sammlung.Bemerkung LIKE '%".$this->Suchtext."%' 
-                                ) "; 
-
-        }    
-
-        $query.="ORDER BY uebung.Datum DESC, schueler.Unterricht_Reihenfolge, schueler.Name, uebung.Reihenfolge";  
-
-        $stmt = $this->db->prepare($query); 
-
-        if($this->SchuljahrID!=''){
-          $stmt->bindParam(':SchuljahrID', $this->SchuljahrID, PDO::PARAM_INT); 
-        } 
-
-        break; 
-
-      case 1: // Übungsentwürfe (ohne Einbindung Kalender-Tabellen, einige Spalten nicht eingeblendet) 
-
-        $sqlpart = new SQLPart(); 
-
-        $query="SELECT "; 
-
-        if($is_overview) {
-          $query.="schueler.Name AS `Schueler`, "; 
-        }
-
-        $query.="uebung.Name as `Uebung Inhalt`  ,
-                      "; 
-        $query.=$sqlpart->getSQL_COL_CONCAT_Noten(300).',  '; 
-
-        $query.=" v_uebung_lookuptypes.LookupList2 as Besonderheiten ,  
+    $query.="v_uebung_lookuptypes.LookupList2 as Besonderheiten ,  
                   uebung.Bemerkung  as `Übung Bemerkung`  , 
                   CONCAT(uebung.Anzahl, ' min') Dauer  , 
-                  uebungtyp.Name as `Uebung Typ` ,      
+                  uebungtyp.Name as `Uebung Typ` ,
+                  bewertung.Name as Bewertung    ,            
                   uebung.ID
-                    "; 
+                "; 
 
-        $query.="FROM uebung 
-                      INNER join schueler on schueler.ID=uebung.SchuelerID
-                                    and schueler.Aktiv=1
-                      left join uebungtyp on uebung.UebungtypID=uebungtyp.ID 
-                      left join satz  on satz.ID=uebung.SatzID 
-                      left join musikstueck on satz.MusikstueckID = musikstueck.ID
-                      left JOIN sammlung on sammlung.ID = musikstueck.SammlungID
-                      left join v_uebung_lookuptypes on v_uebung_lookuptypes.UebungID=uebung.ID  "; 
+    $query.="FROM uebung 
+                  INNER JOIN schuljahr ON uebung.Datum  BETWEEN schuljahr.Datum_Start AND schuljahr.Datum_Ende       
+                  INNER join schueler on schueler.ID=uebung.SchuelerID
+                                and schueler.Aktiv=1
+                  left join uebungtyp on uebung.UebungtypID=uebungtyp.ID 
+                  left join bewertung on bewertung.ID = uebung.BewertungID 
+                  left join satz  on satz.ID=uebung.SatzID 
+                  left join musikstueck on satz.MusikstueckID = musikstueck.ID
+                  left JOIN sammlung on sammlung.ID = musikstueck.SammlungID
+                  left join v_uebung_lookuptypes on v_uebung_lookuptypes.UebungID=uebung.ID
+                  LEFT JOIN kalender ON uebung.Datum = kalender.Datum  "; 
 
-        $query.="      WHERE 1=1 "; 
+    $query.="WHERE 1=1 "; 
 
-        $this->groupcol='Schueler';         
-        
-        if ($this->SchuelerID!='') {
-          $query.="AND uebung.SchuelerID=".$this->SchuelerID." ";  
-          $this->groupcol='';               
-        }
-                    
-        if ($this->Entwurf!='') {
-          $query.="AND uebung.Entwurf=".$this->Entwurf." ".PHP_EOL;  
-        }   
 
-        if ($this->UebungtypID!='') {
-          $query.="AND uebung.UebungtypID=".$this->UebungtypID." ";  
-        }
+    $this->groupcol='Schueler';         
 
-        if($this->Suchtext!='') {
-          $query.="AND ( uebung.Name LIKE '%".$this->Suchtext."%' 
-                      OR uebung.Bemerkung LIKE '%".$this->Suchtext."%' 
-                      OR uebungtyp.Name LIKE '%".$this->Suchtext."%' 
-                      OR v_uebung_lookuptypes.LookupList LIKE '%".$this->Suchtext."%' 
-                      OR satz.Name LIKE '%".$this->Suchtext."%' 
-                      OR satz.Bemerkung LIKE '%".$this->Suchtext."%' 
-                      OR musikstueck.Name LIKE '%".$this->Suchtext."%' 
-                      OR musikstueck.Bemerkung LIKE '%".$this->Suchtext."%' 
-                      OR sammlung.Name LIKE '%".$this->Suchtext."%' 
-                      OR sammlung.Bemerkung LIKE '%".$this->Suchtext."%' 
-                                ) "; 
-        }    
-
-        $query.="ORDER BY uebung.Name";  
-
-        $stmt = $this->db->prepare($query); 
-
-        break; 
-            
-
+    if($this->SchuljahrID!='') {
+      $query.="AND schuljahr.ID = :SchuljahrID ";  
+    }    
+    
+    if (!empty($this->Datum) & empty($this->Datum_bis)) {
+      $query.="AND uebung.Datum='".$this->Datum."' ".PHP_EOL;  
     }
+    if (!empty($this->Datum) & !empty($this->Datum_bis)) {
+      $query.="AND uebung.Datum BETWEEN '".$this->Datum."' AND '".$this->Datum_bis."' ".PHP_EOL; 
+    }
+    if (empty($this->Datum) & !empty($this->Datum_bis)) {
+      $query.="AND uebung.Datum <= '".$this->Datum_bis."' ".PHP_EOL;             
+    }
+
+    if ($this->SchuelerID!='') {
+      $query.="AND uebung.SchuelerID=".$this->SchuelerID." ";  
+    }
+
+    if ($this->Unterricht_Geplant!='') {
+      $query.="AND kalender.Unterricht_Geplant=".$this->Unterricht_Geplant." ".PHP_EOL;  
+    }
+                
+    if ($this->Entwurf!='') {
+      $query.="AND uebung.Entwurf=".$this->Entwurf." ".PHP_EOL;  
+    }   
+
+    if ($this->UebungtypID!='') {
+      $query.="AND uebung.UebungtypID=".$this->UebungtypID." ";  
+    }
+    if ($this->BewertungID!='') {
+      $query.="AND uebung.BewertungID=".$this->BewertungID." ";          
+    }
+    if($this->Suchtext!='') {
+      $query.="AND ( uebung.Name LIKE '%".$this->Suchtext."%' 
+                  OR uebung.Bemerkung LIKE '%".$this->Suchtext."%' 
+                  OR uebungtyp.Name LIKE '%".$this->Suchtext."%' 
+                  OR v_uebung_lookuptypes.LookupList LIKE '%".$this->Suchtext."%' 
+                  OR satz.Name LIKE '%".$this->Suchtext."%' 
+                  OR satz.Bemerkung LIKE '%".$this->Suchtext."%' 
+                  OR musikstueck.Name LIKE '%".$this->Suchtext."%' 
+                  OR musikstueck.Bemerkung LIKE '%".$this->Suchtext."%' 
+                  OR sammlung.Name LIKE '%".$this->Suchtext."%' 
+                  OR sammlung.Bemerkung LIKE '%".$this->Suchtext."%' 
+                            ) "; 
+
+    }    
+
+    $query.="ORDER BY uebung.Datum DESC, schueler.Unterricht_Reihenfolge, schueler.Name, uebung.Reihenfolge";  
+
+    $stmt = $this->db->prepare($query); 
+
+    if($this->SchuljahrID!=''){
+      $stmt->bindParam(':SchuljahrID', $this->SchuljahrID, PDO::PARAM_INT); 
+    } 
 
     // $this->print_query($query); // test 
 
@@ -653,11 +591,6 @@ class Query {
     echo '<pre>'.$sql.'</pre>'; 
   }
 
-
 }
-
- 
-
-
 
 ?>

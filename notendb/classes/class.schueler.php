@@ -864,13 +864,11 @@ class Schueler {
   }    
 
   function print_table_uebungen($SchuljahrID, $Datum='', $Entwurf=0){
-    // print_r(func_get_args()); // test 
-
-    // ALT XXXX 
-
+    // Übungen pur, ohne Übungstage 
     $query = new Query();
     $query->table_edit='uebung'; 
     $query->SchuelerID=$this->ID; 
+    $query->Datum = $Datum; 
     $query->print_schueler_uebungen(); 
 
   }    

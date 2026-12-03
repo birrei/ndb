@@ -188,9 +188,8 @@ if (!$show_data) {goto pagefoot;}
     </td>
   </tr> 
 
-
-<input type="hidden" name="option" value="update">        
-<input type="hidden" name="ID" value="<?php echo $uebungstag->ID; ?>">
+  <input type="hidden" name="option" value="update">        
+  <input type="hidden" name="ID" value="<?php echo $uebungstag->ID; ?>">
 
 
 </form>
