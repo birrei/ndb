@@ -43,6 +43,11 @@ class Query {
 
   public function print_schueler_uebungstage($is_overview=false) {
 
+
+    if($this->SchuelerID=='') {
+        $this->groupcol='Datum'; 
+    } 
+ 
     $query="SELECT "; 
 
     if($is_overview) {
@@ -94,10 +99,7 @@ class Query {
     }      
       
     if($this->SchuelerID!='') {
-      $query.="AND schueler.ID = :SchuelerID " ;  
-      if (empty($this->Datum) & $this->SchuelerID=='') {
-        $this->groupcol='Datum'; 
-      }      
+      $query.="AND schueler.ID = :SchuelerID " ;       
     }
     
     if($this->wochentag_nr!='') {
@@ -126,21 +128,14 @@ class Query {
     }
     if (!empty($this->Datum) & !empty($this->Datum_bis)) {
       $query.="AND schueler_kalender.Datum BETWEEN '".$this->Datum."' AND '".$this->Datum_bis."' ".PHP_EOL; 
-      $this->groupcol='Datum';  
     }
     if (empty($this->Datum) & !empty($this->Datum_bis)) {
       $query.="AND schueler_kalender.Datum <= '".$this->Datum_bis."' ".PHP_EOL;
-      $this->groupcol='Datum';         
-    }
-    if (empty($this->Datum) & empty($this->Datum_bis)) {
-      // $query.="AND schueler_kalender.Datum <= '".$this->Datum_bis."' ".PHP_EOL;
-      $this->groupcol='Datum';         
     }
 
                   
-    $query.="
-          GROUP BY schueler.ID, schueler_kalender.Datum  
-          ORDER BY schueler_kalender.Datum DESC, schueler.Unterricht_Reihenfolge, uebung.Name            
+    $query.="GROUP BY schueler.ID, schueler_kalender.Datum  
+            ORDER BY schueler_kalender.Datum DESC, schueler.Unterricht_Reihenfolge, uebung.Name            
           "; 
 
     // echo '<pre>'.$query.'</pre>'; // test 

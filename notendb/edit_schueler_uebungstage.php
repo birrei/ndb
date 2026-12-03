@@ -23,7 +23,7 @@ echo '</form><br>';
 
 $schueler=new Schueler();
 $schueler->ID=$_REQUEST["SchuelerID"]; 
-$schueler->print_table_uebungen_datum2($SchuljahrID); 
+$schueler->print_schueler_uebungstage($SchuljahrID, false); 
 
 echo '</div>'; 
     

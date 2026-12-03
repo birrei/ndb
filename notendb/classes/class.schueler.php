@@ -875,13 +875,13 @@ class Schueler {
 
   }    
 
-  function print_table_uebungen_datum2($SchuljahrID) {
+  function print_schueler_uebungstage($SchuljahrID, $is_overview=false) {
     // Übungstage 
     $query = new Query();
     $query->table_edit='schueler_kalender'; 
     $query->SchuelerID=$this->ID; 
     $query->SchuljahrID=$SchuljahrID; 
-    $query->print_schueler_uebungstage(); 
+    $query->print_schueler_uebungstage($is_overview); 
 
   }    
 
