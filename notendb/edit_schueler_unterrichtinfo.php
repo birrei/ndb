@@ -48,27 +48,22 @@ switch($option) {
   case "delete_1": 
     $unterrichtinfo->ID =  $_REQUEST["ID"]; 
     $unterrichtinfo->load_row(); 
-
     if($unterrichtinfo->is_deletable()) {
       $html->print_form_delete_confirm(basename(__FILE__), 'Verknüpfung', $unterrichtinfo->ID, '');   
     } else {
       $Fehlerinfo= $unterrichtinfo->Fehlerinfo; 
     }  
-      
-        
+    
     break; 
 
-  // case 'delete_2': // after confirm 
-  //   $schueler_satz=new SchuelerSatz(); 
-  //   $schueler_satz->ID= $_REQUEST["ID"]; 
-  //   $schueler_satz->load_row(); 
-  //   $SchuelerID= $schueler_satz->SchuelerID; 
-  //   $schueler_satz->delete(); 
-          
-  //   header('Location: edit_schueler_saetze.php?SchuelerID='.$SchuelerID);
-  //   exit;
+  case 'delete_2': // after confirm 
+    $unterrichtinfo->ID =  $_REQUEST["ID"]; 
+    $unterrichtinfo->load_row(); 
+    $unterrichtinfo->delete(); 
+    header('Location: edit_schueler_unterrichtinfos.php?SchuelerID='.$unterrichtinfo->SchuelerID);
+    exit;
 
-  //   break;
+    break;
 
 
 
@@ -85,6 +80,11 @@ if($Fehlerinfo!='') {
 <form action="" method="post">
 <table class="eingabe2">
 
+<tr>
+  <td class="eingabe2 eingabe2_1">ID:</td>
+  <td class="eingabe2 eingabe2_2"><?php echo $unterrichtinfo->ID ; ?></td>  
+  <td class="eingabe2 eingabe2_3"></td>    
+</tr>
 
 <tr>
   <td class="eingabe2 eingabe2_1">Unterricht Dauer:</td>
@@ -132,7 +132,7 @@ if($Fehlerinfo!='') {
   <td class="eingabe2 eingabe2_1"></td>    
   <td class="eingabe2 eingabe2_2">
       <form action="#" method="post">
-      <input type="hidden" name="ID" value="<?php echo $ID; ?>">
+      <input type="hidden" name="ID" value="<?php echo $unterrichtinfo->ID; ?>">
       <input type="hidden" name="option" value="delete_1">      
       <input type="submit" name="senden" value="Löschen">             
       </form>

@@ -60,7 +60,7 @@ class Unterrichtsinfo {
                           , Datum_bis
                           , Unterricht_Dauer
                           , Unterricht_Gewichtung 
-                          FROM `schueler_unterrichtinfo`
+                          FROM `schueler_unterrichtinfo` 
                           WHERE `ID` = :ID");
 
     $select->bindParam(':ID', $this->ID, PDO::PARAM_INT);
@@ -82,7 +82,6 @@ class Unterrichtsinfo {
 
   function delete(){
 
-    // echo '<p>Lösche schueler_unterrichtinfo ID: '.$this->ID.':</p>';
     $delete = $this->db->prepare("DELETE FROM `schueler_unterrichtinfo` WHERE ID=:ID"); 
     $delete->bindValue(':ID', $this->ID);  
 
@@ -98,26 +97,26 @@ class Unterrichtsinfo {
   }  
 
   function is_deletable() {
-    $this->Fehlerinfo='Info kann aktuell nicht gelöscht werden XXXX';
+    $is_deletable = true; 
+
+    $this->load_row(); 
+
+    $select = $this->db->prepare("SELECT * FROM schueler_unterrichtinfo  
+                                  WHERE SchuelerID=:SchuelerID");
+    $select->bindValue(':SchuelerID', $this->SchuelerID); 
+
+    $select->execute();  
+
+    if ($select->rowCount() == 1 ){
+      $this->Fehlerinfo='Eintrag kann nicht gelöscht werden, da mindestens ein Eintrag pro Schüler verbleiben muss'; 
+      return false;       
+    } 
+
+    return true; 
+;
     // XXXX Bedingungen für löschbarkeit müssen noch definiert werden  
-    return false; 
+    // 1. mind. Eintrag muss vorhanden sein. 
 
-    // $select = $this->db->prepare("SELECT * FROM uebung 
-    //                               WHERE SatzID=:SatzID 
-    //                               AND SchuelerID=:SchuelerID");
-    // $select->bindValue(':SatzID', $this->SatzID); 
-    // $select->bindValue(':SchuelerID', $this->SchuelerID); 
-
-    // $select->execute();  
-
-    // if ($select->rowCount() > 0 ){
-    //   $this->load_row(); 
-    //   $this->info->print_warning('Die Verknüpfung kann nicht gelöscht werden, 
-    //                               da bereits '.$select->rowCount().' Übungen zum Satz mit dem Schüler verknüpft sind.<br>'); 
-    //   return false;       
-    // } else {
-    //   return true; 
-    // }
   }
 
   function update_row($SchuelerID, $Unterricht_Dauer, $Unterricht_Gewichtung, $Datum_von, $Datum_bis) {
