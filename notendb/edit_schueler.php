@@ -149,10 +149,10 @@ echo '
           </label>
 
           <label><b>Dauer (min): </b> 
-          <input type="text" name="Unterricht_Dauer" value="'.$schueler->Unterricht_Dauer.'" size="3" oninput="changeBackgroundColor(this)">
+          <input type="text" name="Unterricht_Dauer" value="'.$schueler->Unterricht_Dauer.'" size="3" oninput="changeBackgroundColor(this)" readonly>
           </label>          
           <label><b>Gewichtung: </b> 
-          <input type="text" name="Unterricht_Gewichtung" value="'.$schueler->Unterricht_Gewichtung.'" size="3" oninput="changeBackgroundColor(this)">
+          <input type="text" name="Unterricht_Gewichtung" value="'.$schueler->Unterricht_Gewichtung.'" size="3" oninput="changeBackgroundColor(this)" readonly>
           </label>          
     
           <label><b>Geburtsdatum: </b> 
