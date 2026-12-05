@@ -392,9 +392,8 @@ class SchuelerKalendertag extends Kalendertag {
   }
 
   public function print_table_uebungen(){
-    // Übungen pur, ohne Übungstage 
     $query = new Query();
-    // $query->table_edit='uebung'; 
+    $query->table_edit='uebung'; 
     $query->SchuelerID=$this->SchuelerID; 
     $query->Datum = $this->Datum_EN; 
     $query->print_schueler_uebungen(); 
