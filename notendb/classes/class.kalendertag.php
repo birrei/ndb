@@ -106,6 +106,22 @@ class Kalendertag {
     }
   }  
 
+  public function update_Datum_protokolliert(string $Datum) {
+    // Datum auf protokolliert setzen ()
+
+    $update = $this->db->prepare("UPDATE `kalender` SET `Unterricht_Protokolliert` = 1 WHERE `Datum` = :Datum"); 
+    $update->bindParam(':Datum', $Datum);
+
+    try {
+      $update->execute();
+      // $this->load_row();  
+    }
+    catch (PDOException $e) {
+      $this->info->print_user_error(); 
+      $this->info->print_error($update, $e);  
+    }    
+  }
+
 }
 
 class Feiertag extends Kalendertag {
