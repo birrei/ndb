@@ -12,11 +12,16 @@ class Query {
   public string $table_edit=''; // Tabelle, die über den "Bearbeiten"- Link geöffnet werden soll 
 
   // filter
+  public int $Aktiv=0; 
   public string $SchuljahrID=''; 
   public string $SchuelerID=''; 
   public string $UebungtypID=''; 
   public string $BewertungID=''; 
+  public string $LookupID=''; 
   public string $Entwurf=''; // Tabelle "uebung" 
+
+  public string $Status_Umkehr=''; 
+  public string $StatusID=''; 
 
   public string $Datum=''; 
   public string $Datum_bis=''; 
@@ -39,6 +44,77 @@ class Query {
     $conn=new DBConnection(); 
     $this->db=$conn->db; 
     $this->info=new HTML_Info(); 
+  }
+
+  
+  public function print_schueler() {
+    
+    $sqlpart = new SQLPart();     
+
+    $query="SELECT schueler.ID 
+              , schueler.Name
+              , schueler.Bemerkung       
+              , v_schueler_instrumente.Instrumente
+              , IF(schueler.Unterricht_Wochentag=0, '', wochentage.wochentag_name) as   `Unterricht Wochentag` 
+              , IF(schueler.Unterricht_Reihenfolge=0, '', schueler.Unterricht_Reihenfolge) as `Unterricht Tag Reihenfolge` 
+              -- , IF(schueler.Unterricht_Dauer=0, '', schueler.Unterricht_Dauer) as `Unterricht Dauer` 
+              -- , IF(schueler.Unterricht_Gewichtung=0, '', schueler.Unterricht_Gewichtung) as `Unterricht Gewichtung` 
+              , schueler_unterichtsinfos.InfoList as `Unterricht Info`   
+              , schueler.Unterricht_Seit  as `Datum Unterricht Seit`  
+              , TIMESTAMPDIFF(YEAR, schueler.Unterricht_Seit, CURDATE()) as `Unterricht seit Jahre`           
+              , schueler.Geburtsdatum 
+              , TIMESTAMPDIFF(YEAR, schueler.Geburtsdatum, CURDATE()) as `Alter` 
+              , schueler_lookuptypes.LookupList2 as Besonderheiten 
+              " 
+              ; 
+
+    if ($this->StatusID!='' & !$this->Status_Umkehr) {
+        $query.=', '.$sqlpart->getSQL_COL_CONCAT_Noten(200); 
+    }
+
+    $query.="
+        FROM schueler 
+          LEFT JOIN  v_schueler_instrumente ON v_schueler_instrumente.SchuelerID = schueler.ID 
+          -- LEFT JOIN uebung ON schueler.ID = uebung.SchuelerID
+          LEFT JOIN schueler_satz on  schueler_satz.SchuelerID= schueler.ID 
+          LEFT JOIN wochentage ON wochentage.wochentag_nr = schueler.Unterricht_Wochentag 
+          LEFT JOIN (".$this->get_querypart_schueler_lookuptypes($this->LookupID).") schueler_lookuptypes ON schueler_lookuptypes.SchuelerID = schueler.ID  
+          LEFT JOIN (".$this->get_querypart_schueler_unterrichtinfos().") schueler_unterichtsinfos ON schueler_unterichtsinfos.SchuelerID = schueler.ID  
+      ";
+
+
+    $query.="
+          LEFT JOIN status on schueler_satz.StatusID= status.ID             
+          LEFT join satz on satz.ID = schueler_satz.SatzID 
+          LEFT join musikstueck on musikstueck.ID = satz.MusikstueckID 
+          LEFT JOIN sammlung on sammlung.ID = musikstueck.SammlungID 
+            
+        WHERE 1=1 
+        ";
+
+    $query.=($this->Aktiv==1?"AND schueler.Aktiv=1 ".PHP_EOL:"AND schueler.Aktiv=0 "); 
+
+    if ($this->Status_Umkehr) {
+      $query.=($this->StatusID!=''?'AND schueler.ID NOT IN (SELECT SchuelerID FROM schueler_satz WHERE StatusID='.$this->StatusID.')  '.PHP_EOL:' ');
+    } else {
+      $query.=($this->StatusID!=''?'AND schueler.ID IN (SELECT SchuelerID FROM schueler_satz WHERE StatusID='.$this->StatusID.')  '.PHP_EOL:' ');
+    }
+
+    if ($this->wochentag_nr > 0 ) {
+      $query.="AND schueler.Unterricht_Wochentag=".$this->wochentag_nr." ";  
+    }
+
+    $query.=($this->LookupID!=''?'AND schueler.ID IN (SELECT SchuelerID FROM schueler_lookup WHERE LookupID='.$this->LookupID.') '.PHP_EOL:''); 
+
+    $query.="GROUP By schueler.ID 
+            ORDER BY schueler.Unterricht_Wochentag, schueler.Unterricht_Reihenfolge 
+            "; 
+
+    $stmt = $this->db->prepare($query);                 
+
+    // $this->show_ID=false; 
+    $this->print_table($stmt); 
+
   }
 
   public function print_schueler_uebungstage($is_overview=false) {
@@ -797,6 +873,55 @@ class Query {
     $this->print_table($stmt); 
 
     
+  }
+
+  private function get_querypart_schueler_lookuptypes($LookupID) {
+
+      $tmpSQL="SELECT SchuelerID
+                , GROUP_CONCAT(LookupList SEPARATOR ' / ') LookupList
+                , GROUP_CONCAT(LookupList2 SEPARATOR '<br /><br />') LookupList2
+              FROM 
+              (
+                  SELECT schueler_lookup.SchuelerID 
+                      , lookup_type.ID as LookupTypeID
+                      , concat(lookup_type.Name,': ', GROUP_CONCAT(DISTINCT lookup.Name  order by lookup.Name SEPARATOR ', ')) LookupList          
+                      , concat(lookup_type.Name,':<br />', GROUP_CONCAT(DISTINCT lookup.Name  order by lookup.Name SEPARATOR ',<br >')) LookupList2       
+                  FROM schueler_lookup 
+                      left join lookup on lookup.ID = schueler_lookup.LookupID 
+                      left join lookup_type on lookup_type.ID = lookup.LookupTypeID
+                  WHERE 1=1 ".PHP_EOL; 
+      
+      $tmpSQL.= $LookupID!=''?"AND schueler_lookup.LookupID=".$LookupID." ".PHP_EOL:" ".PHP_EOL; 
+    
+      $tmpSQL.="GROUP BY schueler_lookup.SchuelerID ,  lookup_type.ID 
+                ORDER BY schueler_lookup.SchuelerID, lookup_type.type_key
+                ) schueler_lookuptype 
+            GROUP BY SchuelerID ".PHP_EOL ; 
+
+      return $tmpSQL;             
+  }
+
+  private function get_querypart_schueler_unterrichtinfos() {
+
+    $tmpSQL="SELECT SchuelerID 
+                  , GROUP_CONCAT(CASE 
+                      WHEN Datum_von IS NULL AND Datum_bis IS NULL 
+                        THEN CONCAT('Dauer: ', Unterricht_Dauer, ' min, Gewichtung: ', Unterricht_Gewichtung)
+                      WHEN Datum_von IS NULL AND Datum_bis IS NOT NULL 
+                        THEN CONCAT('Dauer: ', Unterricht_Dauer, ' min, Gewichtung: ', Unterricht_Gewichtung, ' (bis ', DATE_FORMAT(Datum_bis, '%d.%m.%Y'), ')')
+                      WHEN Datum_von IS NOT NULL AND Datum_bis IS NULL 
+                        THEN CONCAT('Dauer: ', Unterricht_Dauer, ' min, Gewichtung: ', Unterricht_Gewichtung, ' (ab ', DATE_FORMAT(Datum_von, '%d.%m.%Y'), ')')	  
+                      WHEN Datum_von IS NOT NULL AND Datum_bis IS NOT NULL 
+                        THEN CONCAT('Dauer: ', Unterricht_Dauer, ' min, Gewichtung: ', Unterricht_Gewichtung, ' (', DATE_FORMAT(Datum_von, '%d.%m.%Y'),' - ',DATE_FORMAT(Datum_bis, '%d.%m.%Y') , ')')		    			
+                  END 
+                  ORDER BY Datum_von
+                  SEPARATOR '<br> '
+                ) InfoList
+          FROM schueler_unterrichtinfo 
+          -- WHERE SchuelerID =35 
+          GROUP BY SchuelerID ".PHP_EOL; 
+
+    return $tmpSQL;             
   }
 
   private function print_table($stmt, $test=false) {

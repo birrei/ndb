@@ -380,7 +380,7 @@ switch ($ansicht)  // setzen: $PageTitle, $table_edit, $show_help_link
 
     break;    
 
-  case 'schueler':  
+  case 'schueler_alt':  // XXXX obsolete, löschen 
     include_once("classes/class.status.php");
     include_once("classes/class.lookup.php");
 
@@ -499,14 +499,64 @@ switch ($ansicht)  // setzen: $PageTitle, $table_edit, $show_help_link
              ORDER BY schueler.Unterricht_Wochentag, schueler.Unterricht_Reihenfolge 
             "; 
 
-
     echo '<p><a href="edit_'.$table_edit.'.php?option=insert" target="_blank">Neu erfassen</a></p>';
 
+  case 'schueler':  
+    include_once("classes/class.status.php");
+    include_once("classes/class.lookup.php");
+
+    $StatusID=(isset($_REQUEST["StatusID"])?$_REQUEST["StatusID"]:'');
+    $LookupID=(isset($_REQUEST["LookupID"])?$_REQUEST["LookupID"]:'');
+    $Status_Umkehr=(isset($_REQUEST["Status_Umkehr"])?true:false);    
+    $Datum=(isset($_REQUEST["Datum"])?$_REQUEST["Datum"]:'');
+    $Unterricht_Wochentag =(isset($_REQUEST["wochentag_nr"])?$_REQUEST["wochentag_nr"]:0);
+
+    $Aktiv=1; 
+    if(isset($_REQUEST["Filter"])) {
+      $Aktiv=(isset($_REQUEST["Aktiv"])?1:0); 
+    }
+
+    echo '<form action="" method="get">'.PHP_EOL;  
+    echo '<label><input type="checkbox" name="Aktiv" onchange="this.form.submit()" '.($Aktiv==1?'checked':'').'>Aktiv</label>'; 
+    echo ' &#9475;';
+
+    $status = new Status(); 
+    echo 'Status Satz Verknüpfung: '.PHP_EOL; 
+    $status->print_preselect($StatusID); 
+
+    echo '<label><input type="checkbox" name="Status_Umkehr" onchange="this.form.submit()" '.($Status_Umkehr?'checked':'').'>Umkehrsuche</label>'; 
+
+    echo ' &#9475; Unterricht Wochentag: '; 
+    $wochentage = new Wochentage(); 
+    $wochentage->print_preselect($Unterricht_Wochentag); 
+
+
+    $lookups=new Lookup(); 
+    $lookups->LookupTypeRelation='schueler';
+    echo ' &#9475; Besonderheit: ';    
+    $lookups->print_preselect($LookupID); 
+        
+    echo '<input type="hidden" name="ansicht" value="'.$ansicht.'">'; 
+    echo '<input type="hidden" name="Filter" value="gesetzt">'; // Nur beim Erstaufruf der Seite nicht gesetzt 
+    echo '</form>';           
+
+    $abfrage = new Query();
+    $abfrage->table_edit='schueler'; 
+    $abfrage->Aktiv = $Aktiv;     
+    $abfrage->StatusID = $StatusID; 
+    $abfrage->Status_Umkehr = $Status_Umkehr;     
+    $abfrage->LookupID = $LookupID; 
+    $abfrage->wochentag_nr = $Unterricht_Wochentag; 
+    $abfrage->print_schueler(); 
+    
+    $execute_query_inside=false; 
+
+    echo '<p><a href="edit_schueler.php?option=insert" target="_blank">Neu erfassen</a></p>';
 
     break; 
 
 
-  case 'uebungen': // XXX "Übungen (ALT)"  
+  case 'uebungen': // XXX "Übungen (ALT)" 
     include_once("classes/class.uebungtyp.php");
     include_once("classes/class.bewertung.php");
     include_once("classes/class.schuljahr.php");
