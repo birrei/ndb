@@ -538,7 +538,7 @@ switch ($ansicht)  // setzen: $PageTitle, $table_edit, $show_help_link
         
     echo '<input type="hidden" name="ansicht" value="'.$ansicht.'">'; 
     echo '<input type="hidden" name="Filter" value="gesetzt">'; // Nur beim Erstaufruf der Seite nicht gesetzt 
-    echo '</form>';           
+    echo '</form><br>';           
 
     $abfrage = new Query();
     $abfrage->table_edit='schueler'; 
