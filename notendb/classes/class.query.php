@@ -135,20 +135,15 @@ class Query {
           , schueler.Unterricht_Reihenfolge as Reihenfolge  
           , schueler_kalender.Bemerkung `Übungstag Bemerkung`             
           , TIME_FORMAT(SEC_TO_TIME( 
-              ( 
-                CASE 
-                WHEN schueler_kalender.Berechnen = 1 AND kalender.Unterricht_Protokolliert = 1 
-                  THEN  
-                      schueler_unterrichtinfo.Unterricht_Dauer
-                  ELSE 
-                    0 
-                END
-                ) 
-                 * 60  * schueler_unterrichtinfo.Unterricht_Gewichtung 
-                ), '%H:%i') AS `Übungstag Stunden`          
+              ( CASE 
+                  WHEN schueler_kalender.Berechnen = 1 AND kalender.Unterricht_Protokolliert = 1 
+                    THEN  schueler_unterrichtinfo.Unterricht_Dauer
+                  ELSE 0 
+                END 
+                ) * 60  * schueler_unterrichtinfo.Unterricht_Gewichtung ), '%H:%i') AS `Übungstag Stunden (Debutat-Stunden)`          
           , COUNT(distinct uebung.ID) as `Übungen Anzahl` 
-          , TIME_FORMAT(SEC_TO_TIME( SUM(uebung.Anzahl) * 60), '%H:%i')  as `Übungen Stunden`  
-          , TIME_FORMAT(SEC_TO_TIME( (SUM(uebung.Anzahl ) - schueler.Unterricht_Dauer ) * 60), '%H:%i')  as `Abweichung Stunden Übungstag / Übung`         
+          , TIME_FORMAT(SEC_TO_TIME( SUM(uebung.Anzahl) * 60 * schueler_unterrichtinfo.Unterricht_Gewichtung ), '%H:%i')  as `Übungen Stunden`  
+          , TIME_FORMAT(SEC_TO_TIME( (SUM(uebung.Anzahl ) - schueler_unterrichtinfo.Unterricht_Dauer ) * 60), '%H:%i')  as `Abweichung Stunden Übungstag / Übung`         
           , GROUP_CONCAT(uebung.Reihenfolge, '. ', uebung.Name, ' (', coalesce(uebungtyp.Name, ''), ')'  order by uebung.Reihenfolge separator '<br>') `Übungen Inhalte`  
           , ferien.Bezeichnung AS Ferientag 
           , feiertag.Bezeichnung AS Feiertag 
