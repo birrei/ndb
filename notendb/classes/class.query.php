@@ -150,7 +150,7 @@ class Query {
           , schuljahr.Bezeichnung AS Schuljahr
           , IF(kalender.Unterricht_Geplant=1, 'X' , '') as `Unterricht geplant`   
           , IF(kalender.Unterricht_Protokolliert=1, 'X' , '') as `Unterricht protokolliert`  
-          , IF(schueler_kalender.Berechnen=1, 'X' , '') as `Berechnen`                     
+          -- , IF(schueler_kalender.Berechnen=1, 'X' , '') as `Berechnen`                     
           , schueler_kalender.ID                           
       FROM 
         schueler_kalender
