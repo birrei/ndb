@@ -138,7 +138,7 @@ include_once('head.php');
 
     <h2 class="chapter-title chapter-title-h2" id="uebersichten_uebungstage">Übersicht Übungstage</h2>
         <!-- XXXX  -->
-        <p> Einschränkungen: Es werden werden nur die Übungen aktiver Schüler angezeigt.</p> 
+        <p> Einschränkungen: Es werden werden nur die Übungen aktiver Schüler angezeigt. </p> 
 
         <p> Hinweis: Je nach Filtereinstellung werden verstärkte Zeilenrahmen angezeigt, 
             die eine optische Gruppierung bieten (z.B. erscheint  eine verstärkte Linie über dem ersten Schüler / Datum, wenn nur nach Schuljahr gefiltert wird). 
@@ -152,18 +152,18 @@ include_once('head.php');
         <li>Kalender Wochentag</li>
         <li>Übungstag Bemerkung</li>
         <li>Unterricht Reihenfolge</li>
+        <li>Debutat-Stunden (= Unterricht Dauer des Schülers) </li>
         <li>Anzahl Übungen</li>
         <li>Stunden Übungen </li>
-        <li>Abweichung Stunden Übung (Abweichung Übungsstunden von der Standard-Unterrichtsdauer des Schülers)</li>
-        <li>Stunden berechnet (= Schüler "Unterricht Dauer", wird angegeben falls "Unterricht Protokolliert" = Ja, "Berechnen" = Ja ) </li>
+        <li>Abweichung Debutat-Stunden / Übungsstunden</li>
+        <!-- <li>Stunden berechnet (= Schüler "Unterricht Dauer", wird angegeben falls "Unterricht Protokolliert" = Ja, "Berechnen" = Ja ) </li> -->
         <li>Übungen Inhalte (nur echte Übungen, keine Übungsentwürfe)</li>
-        <li>Unterricht geplant</li>
-        <li>Unterricht protokolliert</li>
-        <li>Berechnen</li>
+        <!-- <li><s>Unterricht berechnen</s> <i>(ausgeblendet, da WErt nicht definiert)</i> </li> -->
         <li>Ferientag</li>
         <li>Feiertag</li>
         <li>Schuljahr</li>
-        <li>Übungstag ID</li>
+        <li>Unterricht geplant</li>
+        <li>Unterricht protokolliert</li>        
         </ul>
 
 
