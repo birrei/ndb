@@ -32,6 +32,8 @@ class Query {
   public string $Suchtext=''; 
 
   public string $wochentag_nr=''; 
+  public string $Kalenderwoche=''; 
+
 
 
   /* Parameter für Tabellen-Anzeige */
@@ -134,7 +136,8 @@ class Query {
           , kalender.Wochentag_Name as Wochentag     
           , schueler.Unterricht_Reihenfolge as Reihenfolge  
           , schueler_kalender.Bemerkung `Übungstag Bemerkung`             
-          , TIME_FORMAT(SEC_TO_TIME( schueler_unterrichtinfo.Unterricht_Dauer * 60  * schueler_unterrichtinfo.Unterricht_Gewichtung ), '%H:%i') AS `Debutat-Stunden`    
+          -- , TIME_FORMAT(SEC_TO_TIME( schueler_unterrichtinfo.Unterricht_Dauer * 60  * schueler_unterrichtinfo.Unterricht_Gewichtung ), '%H:%i') AS `Debutat-Stunden`  
+          , REPLACE(schueler_unterrichtinfo.Unterricht_Dauer * schueler_unterrichtinfo.Unterricht_Gewichtung, '.', ',')  AS `Debutat-Stunden`
           , COUNT(distinct uebung.ID) as `Anzahl Übungen` 
           , TIME_FORMAT(SEC_TO_TIME( SUM(uebung.Anzahl) * 60 * schueler_unterrichtinfo.Unterricht_Gewichtung ), '%H:%i')  as `Übungs-Stunden`  
           , TIME_FORMAT(SEC_TO_TIME( (SUM(uebung.Anzahl ) - schueler_unterrichtinfo.Unterricht_Dauer ) * 60), '%H:%i')  as `Abweichung Debutat-Stunden - Übungstunden`         
@@ -176,6 +179,10 @@ class Query {
     if($this->wochentag_nr!='') {
       $query.="AND kalender.Wochentag_Nr=".$this->wochentag_nr." ".PHP_EOL;   
     }
+
+    if($this->Kalenderwoche!='') {
+      $query.="AND kalender.Kalenderwoche=".$this->Kalenderwoche." ".PHP_EOL;   
+    }    
 
     if ($this->Unterricht_Geplant!='') {
       $query.="AND kalender.Unterricht_Geplant=".$this->Unterricht_Geplant." ".PHP_EOL;  
@@ -648,9 +655,9 @@ class Query {
 
     $query.=" stunden_plan.Tage AS `Debutat Tage` , 
               stunden_plan.Stunden AS `Debutat Stunden` , 
-              stunden_uebung.Tage_Uebung 'Übungstage', 
-              stunden_uebung.Stunden_Uebung 'Übungsstunden', 
-              stunden_plan.SchuljahrID as ID  
+              stunden_uebung.Tage_Uebung 'Tage Unterricht gegeben', 
+              stunden_uebung.Stunden_Uebung 'Gegebene Unterrichtsstunden', 
+              stunden_plan.SchuljahrID as ID 
           FROM 
           (
             SELECT schueler_kalender.SchuelerID
@@ -728,6 +735,7 @@ class Query {
   }
 
   public function print_auswertung_schuljahr_debutatstunden($is_overview=false) {
+    // "Auswertung Übungstage" 
 
     $query="SELECT stunden_plan.Schuljahr, "; 
 
@@ -737,8 +745,8 @@ class Query {
 
     $query.=" stunden_plan.Tage AS `Debutat Tage` , 
               stunden_plan.Stunden AS `Debutat Stunden` , 
-              stunden_uebung.Tage_Uebung 'Übungstage', 
-              stunden_uebung.Stunden_Uebung 'Übungsstunden', 
+              stunden_uebung.Tage_Uebung 'Tage Unterricht gegeben', 
+              stunden_uebung.Stunden_Uebung 'Gegebene Unterrichtsstunden', 
               stunden_plan.SchuljahrID as ID  
           FROM 
           (

@@ -758,6 +758,8 @@ switch ($ansicht)  // setzen: $PageTitle, $table_edit, $show_help_link
   case 'uebungstage': 
 
     include_once("classes/class.schuljahr.php");
+    include_once("classes/class.kalenderwoche.php");
+
     $table_edit='schueler_kalender'; 
     $Datum_Heute=date('Y-m-d'); 
 
@@ -771,6 +773,7 @@ switch ($ansicht)  // setzen: $PageTitle, $table_edit, $show_help_link
 
     $SchuelerID=(isset($_REQUEST["SchuelerID"])?$_REQUEST["SchuelerID"]:'');    
     $Unterricht_Wochentag =(isset($_REQUEST["wochentag_nr"])?$_REQUEST["wochentag_nr"]:'');
+    $Kalenderwoche =(isset($_REQUEST["Kalenderwoche"])?$_REQUEST["Kalenderwoche"]:'');
     $Unterricht_Geplant=(isset($_REQUEST["Unterricht_Geplant"])?$_REQUEST["Unterricht_Geplant"]:''); 
     $Unterricht_Protokolliert=(isset($_REQUEST["Unterricht_Protokolliert"])?$_REQUEST["Unterricht_Protokolliert"]:''); 
     $Berechnen=(isset($_REQUEST["Berechnen"])?$_REQUEST["Berechnen"]:''); 
@@ -801,6 +804,11 @@ switch ($ansicht)  // setzen: $PageTitle, $table_edit, $show_help_link
     echo ' &#9475; Wochentag: '; 
     $wochentage = new Wochentage(); 
     $wochentage->print_preselect($Unterricht_Wochentag);     
+
+    echo ' &#9475; KW: '; 
+    $kw = new Kalenderwoche(); 
+    $kw->print_preselect($Kalenderwoche);     
+
 
 
     echo ' &#9475;';
@@ -844,6 +852,7 @@ switch ($ansicht)  // setzen: $PageTitle, $table_edit, $show_help_link
     $abfrage->Datum=$Datum; 
     $abfrage->Datum_bis=$Datum_bis; 
     $abfrage->wochentag_nr=$Unterricht_Wochentag; 
+    $abfrage->Kalenderwoche=$Kalenderwoche; 
     $abfrage->Unterricht_Geplant=$Unterricht_Geplant; 
     // $abfrage->Berechnen=$Berechnen; 
     $abfrage->Unterricht_Protokolliert=$Unterricht_Protokolliert; 
