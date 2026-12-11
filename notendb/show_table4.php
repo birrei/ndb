@@ -176,8 +176,10 @@ switch ($ansicht) // $PageTitle, $table_edit
   case 'auswertung_uebungstage'; 
     $PageTitle='Auswertung Übungstage';  
     break;     
+  case 'auswertung_uebungstage_kalenderwoche'; 
+    $PageTitle='Auswertung Übungstage Kalenderwoche';  
+    break;     
 
-    
 }
 
 include_once('head.php'); 
@@ -756,7 +758,6 @@ switch ($ansicht)  // setzen: $PageTitle, $table_edit, $show_help_link
     break; 
 
   case 'uebungstage': 
-
     include_once("classes/class.schuljahr.php");
     include_once("classes/class.kalenderwoche.php");
 
@@ -808,8 +809,6 @@ switch ($ansicht)  // setzen: $PageTitle, $table_edit, $show_help_link
     echo ' &#9475; KW: '; 
     $kw = new Kalenderwoche(); 
     $kw->print_preselect($Kalenderwoche);     
-
-
 
     echo ' &#9475;';
     echo ' Geplant <select id="Unterricht_Geplant" name="Unterricht_Geplant" onchange="this.form.submit()" >
@@ -1500,6 +1499,50 @@ switch ($ansicht)  // setzen: $PageTitle, $table_edit, $show_help_link
     $abfrage->print_auswertung_uebungstage(true); 
     
     $execute_query_inside=false; 
+
+
+
+    break; 
+
+ case 'auswertung_uebungstage_kalenderwoche': 
+    include_once("classes/class.schuljahr.php");
+    include_once("classes/class.kalenderwoche.php");
+     
+    $schuljahr = new Schuljahr(); 
+    $SchuljahrID_akt= $schuljahr->getCurrentID(); 
+    $SchuljahrID=(isset($_REQUEST["SchuljahrID"])?$_REQUEST["SchuljahrID"]:$SchuljahrID_akt);    
+    $Kalenderwoche =(isset($_REQUEST["Kalenderwoche"])?$_REQUEST["Kalenderwoche"]:''); 
+    $NurWochentage =(isset($_REQUEST["NurWochentage"])?true:false); 
+
+    echo '<form action="" method="get">'.PHP_EOL;       
+
+    $schuljahr = new Schuljahr(); 
+    echo 'Schuljahr: '.PHP_EOL; 
+    $schuljahr->print_preselect($SchuljahrID, '', true); 
+
+    echo ' &#9475; KW: '; 
+    $kw = new Kalenderwoche(); 
+    $kw->print_preselect($Kalenderwoche);     
+
+    echo '&nbsp;';  
+     
+    echo '<label><input type="checkbox" name="NurWochentage" onchange="this.form.submit()" '.($NurWochentage?'checked':'').'>Nur Wochentage</label>'; 
+    echo '&nbsp;'; 
+
+    echo '<input type="submit" class="btnSave" name="senden" value="Suchen">';
+    echo '<input type="hidden" name="ansicht" value="'.$ansicht.'">'; 
+    echo '</form><br>';           
+    
+    $abfrage = new Query();
+    $abfrage->table_edit=''; 
+    $abfrage->SchuljahrID=$SchuljahrID; 
+    $abfrage->Kalenderwoche=$Kalenderwoche; 
+    $abfrage->NurWochentage=$NurWochentage; 
+
+    $abfrage->print_auswertung_uebungstage_kalenderwoche(true); 
+    
+    $execute_query_inside=false; 
+
 
 
 

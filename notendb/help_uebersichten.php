@@ -149,13 +149,14 @@ include_once('head.php');
         <li>Schüler Name</li>
         <li>Schueler Bemerkung</li>
         <li>Datum</li>
-        <li>Kalender Wochentag</li>
-        <li>Übungstag Bemerkung</li>
+        <li>Wochentag</li>
         <li>Unterricht Reihenfolge</li>
-        <li>Debutat-Stunden (= Unterricht Dauer des Schülers) </li>
+        <li>Übungstag Bemerkung</li>
+        <li>Übungstag Stunden (Unterricht Dauer (min) * Unterricht Gewichtung, bezogen auf das Datum ), im Format hh:mm </li>
+        <li>Debutat Stunden ((Unterricht Dauer (min) * Unterricht Gewichtung, bezogen auf das Datum) / 45) </li>
         <li>Anzahl Übungen</li>
-        <li>Stunden Übungen </li>
-        <li>Abweichung Debutat-Stunden / Übungsstunden</li>
+        <li>Übungen Stunden (Summe Übungen Minuten, im Format hh:mm) </li>
+        <li>Abweichung Übungstag Stunden - Übungen Stunden</li>
         <!-- <li>Stunden berechnet (= Schüler "Unterricht Dauer", wird angegeben falls "Unterricht Protokolliert" = Ja, "Berechnen" = Ja ) </li> -->
         <li>Übungen Inhalte (nur echte Übungen, keine Übungsentwürfe)</li>
         <!-- <li><s>Unterricht berechnen</s> <i>(ausgeblendet, da WErt nicht definiert)</i> </li> -->
@@ -165,7 +166,6 @@ include_once('head.php');
         <li>Unterricht geplant</li>
         <li>Unterricht protokolliert</li>        
         </ul>
-
 
 
         <!-- <p>(*) Erklärung zu "Stunden berechnet": Berechnung aus "Stunden Übung" 
@@ -375,6 +375,8 @@ include_once('head.php');
                 <li>Feiertage (Auflistung) </li>
             </ul>  
 
+
+            <hr />            
 <h1 class="chapter-title chapter-title-h1" id="uebersichten2">Auswertungen</h1>  
     <h2 class="chapter-title chapter-title-h2" id="uebersichten_auswertung_uebungstage">Auswertung Übungstage</h2>
 
@@ -396,8 +398,28 @@ include_once('head.php');
 
             </ul>
 
-            <hr />
 
+        <h2 class="chapter-title chapter-title-h2" id="uebersichten_auswertung_uebungstage_kalenderwoche">Auswertung Übungstage Kalenderwoche</h2>
+            <p>XXXX </p>
+          <!-- <p>Filter: </p>
+            <ul>
+                <li>Schuljahr</li>
+                <li>Schüler</li>
+                <li>Schüler Wochentag (Unterricht Wochentag des Schülers)</li>
+            </ul>
+
+            <p>Spalten: </p>
+            <ul>
+                <li>Schuljahr</li>
+                <li>Tage Plan (Anzahl geplante Übungstage)</li>
+                <li>Stunden Plan (Anzahl geplante Übungstage  x Schüler Unterrichts-Dauer) </li>
+                <li>Tage berechnet (Anzahl protokollierte Übungstage)</li>
+                <li>Stunden berechnet	(Anzahl protokollierte Übungstage x Schüler Unterrichts-Dauer)  </li>
+                <li>Stunden Übung (Summe Stunden aus Übungen) </li>
+
+            </ul> -->
+
+            <hr />
 	<p>&nbsp;</p>
 	<p>&nbsp;</p>
 	<p>&nbsp;</p>

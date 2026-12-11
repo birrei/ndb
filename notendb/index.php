@@ -88,6 +88,7 @@ a:hover {
 <tr> <td class="start"> <h3>Auswertungen</h3> </td>
   <td class="start"> 
     <a href="show_table4.php?ansicht=auswertung_uebungstage">Auswertung Übungstage und Übungen</a> <br>
+    <a href="show_table4.php?ansicht=auswertung_uebungstage_kalenderwoche">Auswertung Übungstage Kalenderwoche</a> <br>    
     <a href="show_table3.php">Verwendungszwecke mit Spieldauer-Anzeige</a> <br>    
     <a href="show_table4.php?ansicht=info-alle-spieldauern">Verwendete Spieldauern</a> <br>
     <a href="show_table4.php?ansicht=info-alle-tempobezeichnungen">Verwendete Tempobezeichnungen</a> <br>
