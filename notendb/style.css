@@ -20,6 +20,14 @@ p.warning {
     color: darkred; 
 }
 
+li {
+  margin-bottom: 12px; /* Abstand nach unten */
+}
+
+li:last-child {
+  margin-bottom: 0; /* Kein extra Abstand am Ende */
+}
+
 /***** Überschriften (header h3)  ****************/
 
 h3.header-with-help-link {

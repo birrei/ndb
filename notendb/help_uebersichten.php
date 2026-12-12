@@ -137,34 +137,41 @@ include_once('head.php');
         <p>XXXX </p>
 
     <h2 class="chapter-title chapter-title-h2" id="uebersichten_uebungstage">Übersicht Übungstage</h2>
-        <!-- XXXX  -->
-        <p> Einschränkungen: Es werden werden nur die Übungen aktiver Schüler angezeigt. </p> 
 
-        <p> Hinweis: Je nach Filtereinstellung werden verstärkte Zeilenrahmen angezeigt, 
-            die eine optische Gruppierung bieten (z.B. erscheint  eine verstärkte Linie über dem ersten Schüler / Datum, wenn nur nach Schuljahr gefiltert wird). 
-        </p>             
+        <p> Einschränkungen: Es werden werden nur aktive Schüler angezeigt. </p> 
+
+        <p> Hinweis: Je nach Filtereinstellung werden verstärkte Zeilenrahmen angezeigt, die eine optische Gruppierung bieten </p>             
 
         <p>Spalten: </p>
         <ul>
         <li>Schüler Name</li>
-        <li>Schueler Bemerkung</li>
-        <li>Datum</li>
+        <li>Schüler Bemerkung</li>
+        <li>Datum </li>
         <li>Wochentag</li>
         <li>Unterricht Reihenfolge</li>
         <li>Übungstag Bemerkung</li>
-        <li>Übungstag Stunden (Unterricht Dauer (min) * Unterricht Gewichtung, bezogen auf das Datum ), im Format hh:mm </li>
-        <li>Debutat Stunden ((Unterricht Dauer (min) * Unterricht Gewichtung, bezogen auf das Datum) / 45) </li>
+        <li>Übungstag Stunden 
+            <br>(Unterricht Dauer (min) * Unterricht Gewichtung, bezogen auf das Datum ) -> Format hh:mm </li>
+        <li>Debutat Stunden 
+            <br>(Unterricht Dauer (min) * Unterricht Gewichtung, bezogen auf das Datum) / 45 </li>
         <li>Anzahl Übungen</li>
-        <li>Übungen Stunden (Summe Übungen Minuten, im Format hh:mm) </li>
+        <li>Übungen Stunden (Summe Übungen).
+             <br>(Summe Übungszeiten (min) * Unterricht Gewichtung, bezogen auf das Datum ) -> Format hh:mm 
+                <br> Zwei mögliche Definitionen:  
+                <br> * Reale Übungsstunden (falls Übungen vorhanden sind) 
+                <br> * Übungstag Stunden (Falls keine Übungen vorhanden sind). 
+                    Übungstage bis zum aktuellen Tag, Feld "Berechnen" (Übungstag) muss gesetzt sein. 
+                    Betrifft i.d.R. Übungstage, an denen KEIN Unterricht stattfunden hat (z.B. weil Schüler (un-) entschuldigt gefehlt hat) 
+            
+        </li>  
         <li>Abweichung Übungstag Stunden - Übungen Stunden</li>
-        <!-- <li>Stunden berechnet (= Schüler "Unterricht Dauer", wird angegeben falls "Unterricht Protokolliert" = Ja, "Berechnen" = Ja ) </li> -->
         <li>Übungen Inhalte (nur echte Übungen, keine Übungsentwürfe)</li>
-        <!-- <li><s>Unterricht berechnen</s> <i>(ausgeblendet, da WErt nicht definiert)</i> </li> -->
-        <li>Ferientag</li>
-        <li>Feiertag</li>
+        <li>Ferientag (Ferien-Name, falls gegeben) </li>
+        <li>Feiertag (Feiertag-Name, falls gegeben) </li>
         <li>Schuljahr</li>
         <li>Unterricht geplant</li>
-        <li>Unterricht protokolliert</li>        
+        <li>Unterricht protokolliert</li>  
+        <li>Berechnen (Übungsstunden für den Tag berechnen, auch dann wenn kein Unterricht stattgefunden hat) </li>          
         </ul>
 
 

@@ -142,14 +142,14 @@ if (!$show_data) {goto pagefoot;}
 
 <form action="edit_schueler_kalender.php" method="post">
 <table class="form-edit"> 
+
   <tr>
     <td class="form-edit form-edit-col1">ID:</td>  
-    <td class="form-edit form-edit-col2">
-        <?php echo $uebungstag->ID; ?> &nbsp; <label><input type="checkbox" name="Berechnen" <?php echo ($Berechnen==1?'checked':''); ?>>Berechnen</label>   
-        <br><br>
-  </td>
+    <td class="form-edit form-edit-col2"><?php echo $uebungstag->ID; ?> </td>
   </tr> 
-  <tr>    
+  
+
+  <tr>       
   <label>
   <td class="form-edit form-edit-col1">Schüler:</td>  
   <td class="form-edit form-edit-col2"><b><?php echo $uebungstag->SchuelerName; ?> &nbsp; &nbsp; </b> 
@@ -172,6 +172,13 @@ if (!$show_data) {goto pagefoot;}
             <?php echo $uebungstag->Feiertag!=''?' / Feiertag '.$uebungstag->Feiertag:''; ?>  
     
           </td>
+  </tr> 
+
+  <tr>
+    <td class="form-edit form-edit-col1">Übungen anrechnen</td>  
+    <td class="form-edit form-edit-col2">
+        <label><input type="checkbox" name="Berechnen" <?php echo ($Berechnen==1?'checked':''); ?>>Fehlende Übungen anrechnen</label>   
+  </td>
   </tr> 
 
   <tr>    

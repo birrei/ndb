@@ -117,6 +117,37 @@ class Query {
 
   }
 
+  private function getBerechnung($colname) {
+
+    $strSQL=""; 
+
+    switch ($colname) {
+      case 'uebung':
+        
+            $strSQL="CASE  
+                  WHEN uebung.ID IS NOT NULL 
+                    THEN  ( SUM(uebung.Anzahl) *  schueler_unterrichtinfo.Unterricht_Gewichtung )
+                  WHEN uebung.ID IS NULL 
+                      AND schueler_kalender.Datum <= CURDATE() 
+                      AND schueler_kalender.Berechnen = 1 
+                    THEN (schueler_unterrichtinfo.Unterricht_Dauer * schueler_unterrichtinfo.Unterricht_Gewichtung) 
+                  WHEN uebung.ID IS NULL 
+                      AND schueler_kalender.Datum <= CURDATE() 
+                      AND schueler_kalender.Berechnen = 0 
+                    THEN 0 
+                END"; 
+        break; 
+
+      case 'uebungstag':
+        
+            $strSQL="schueler_unterrichtinfo.Unterricht_Dauer * schueler_unterrichtinfo.Unterricht_Gewichtung"; 
+        
+        break;         
+
+    }
+    return $strSQL; 
+  }
+
   public function print_schueler_uebungstage($is_overview=false) {
 
     if($this->SchuelerID=='') {
@@ -127,42 +158,17 @@ class Query {
 
     if($is_overview) {
       $query.="schueler.Name AS `Schüler`, 
-               schueler.Bemerkung `Schueler Bemerkung`,  "; 
+               schueler.Bemerkung `Schüler Bemerkung`,  "; 
     }
 
     $query.="schueler_kalender.Datum     
           , kalender.Wochentag_Name as Wochentag     
           , schueler.Unterricht_Reihenfolge as Reihenfolge  
           , schueler_kalender.Bemerkung `Übungstag Bemerkung`             
-          , TIME_FORMAT(SEC_TO_TIME( schueler_unterrichtinfo.Unterricht_Dauer * 60  * schueler_unterrichtinfo.Unterricht_Gewichtung ), '%H:%i') AS `Übungstag Stunden`  
-          -- , REPLACE( ROUND(( schueler_unterrichtinfo.Unterricht_Dauer * schueler_unterrichtinfo.Unterricht_Gewichtung) / 45 , 2) , '.', ',')  AS `Debutat Stunden`
+          , TIME_FORMAT(SEC_TO_TIME( (".$this->getBerechnung('uebungstag').") * 60), '%H:%i') AS `Übungstag Stunden`  
           , COUNT(distinct uebung.ID) as `Anzahl Übungen` 
-          -- , TIME_FORMAT(SEC_TO_TIME( SUM(uebung.Anzahl) * 60 * schueler_unterrichtinfo.Unterricht_Gewichtung ), '%H:%i')  as `Übungen Stunden`  
-          , TIME_FORMAT(SEC_TO_TIME(
-              CASE  
-                WHEN schueler_kalender.Datum <= CURDATE() 
-                  AND schueler_kalender.Berechnen = 1 
-                  AND uebung.ID IS NULL 
-                THEN (schueler_unterrichtinfo.Unterricht_Dauer * 60 * schueler_unterrichtinfo.Unterricht_Gewichtung) 
-                WHEN uebung.ID IS NOT NULL THEN  ( SUM(uebung.Anzahl) * 60 *  schueler_unterrichtinfo.Unterricht_Gewichtung ) 
-              END
-            ) , '%H:%i')
-            
-            as `Übungen Stunden` 
-
-              
-          , TIME_FORMAT(SEC_TO_TIME( 
-              ( CASE  
-                WHEN schueler_kalender.Datum <= CURDATE() 
-                  AND schueler_kalender.Berechnen = 1 
-                  AND uebung.ID IS NULL 
-                THEN (schueler_unterrichtinfo.Unterricht_Dauer * schueler_unterrichtinfo.Unterricht_Gewichtung) 
-                WHEN uebung.ID IS NOT NULL THEN  ( SUM(uebung.Anzahl) *  schueler_unterrichtinfo.Unterricht_Gewichtung ) 
-              END
-              - ( schueler_unterrichtinfo.Unterricht_Dauer * schueler_unterrichtinfo.Unterricht_Gewichtung) )  * 60 
-
-                ), '%H:%i')  
-                as `Abweichung Übungstag Stunden / Übung Stunden`         
+          , TIME_FORMAT(SEC_TO_TIME((".$this->getBerechnung('uebung').") * 60), '%H:%i') as `Übungen Stunden` 
+          , TIME_FORMAT(SEC_TO_TIME( ( ".$this->getBerechnung('uebung')." - (".$this->getBerechnung('uebungstag').") )  * 60 ), '%H:%i')  as `Abweichung Übungstag Stunden / Übung Stunden`  
           , GROUP_CONCAT(uebung.Reihenfolge, '. ', uebung.Name, ' (', coalesce(uebungtyp.Name, ''), ')'  order by uebung.Reihenfolge separator '<br>') `Übungen Inhalte`  
           , ferien.Bezeichnung AS Ferientag 
           , feiertag.Bezeichnung AS Feiertag 
