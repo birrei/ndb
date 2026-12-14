@@ -33,7 +33,7 @@ class Query {
 
   public string $wochentag_nr=''; 
   public string $Kalenderwoche=''; 
-  public bool $NurWochentage=false; // false: Alle Tage; True: nur Montag- Freitag, 
+  public bool $NurWochentage=false; // Nur Schüler an Wochentagen - false: Alle Tage; True: nur Montag- Freitag, 
 
   /* Parameter für Tabellen-Anzeige */
   public string $groupcol=''; 
@@ -117,37 +117,6 @@ class Query {
 
   }
 
-  private function getBerechnung($colname) {
-
-    $strSQL=""; 
-
-    switch ($colname) {
-      case 'uebung':
-        
-            $strSQL="CASE  
-                  WHEN uebung.ID IS NOT NULL 
-                    THEN  ( SUM(uebung.Anzahl) *  schueler_unterrichtinfo.Unterricht_Gewichtung )
-                  WHEN uebung.ID IS NULL 
-                      AND schueler_kalender.Datum <= CURDATE() 
-                      AND schueler_kalender.Berechnen = 1 
-                    THEN (schueler_unterrichtinfo.Unterricht_Dauer * schueler_unterrichtinfo.Unterricht_Gewichtung) 
-                  WHEN uebung.ID IS NULL 
-                      AND schueler_kalender.Datum <= CURDATE() 
-                      AND schueler_kalender.Berechnen = 0 
-                    THEN 0 
-                END"; 
-        break; 
-
-      case 'uebungstag':
-        
-            $strSQL="schueler_unterrichtinfo.Unterricht_Dauer * schueler_unterrichtinfo.Unterricht_Gewichtung"; 
-        
-        break;         
-
-    }
-    return $strSQL; 
-  }
-
   public function print_schueler_uebungstage($is_overview=false) {
 
     if($this->SchuelerID=='') {
@@ -165,10 +134,10 @@ class Query {
           , kalender.Wochentag_Name as Wochentag     
           , schueler.Unterricht_Reihenfolge as Reihenfolge  
           , schueler_kalender.Bemerkung `Übungstag Bemerkung`             
-          , TIME_FORMAT(SEC_TO_TIME( (".$this->getBerechnung('uebungstag').") * 60), '%H:%i') AS `Übungstag Stunden`  
+          , TIME_FORMAT(SEC_TO_TIME( (".$this->getBerechnung('uebungstag_minuten').") * 60), '%H:%i') AS `Übungstag Stunden`  
           , COUNT(distinct uebung.ID) as `Anzahl Übungen` 
-          , TIME_FORMAT(SEC_TO_TIME((".$this->getBerechnung('uebung').") * 60), '%H:%i') as `Übungen Stunden` 
-          , TIME_FORMAT(SEC_TO_TIME( ( ".$this->getBerechnung('uebung')." - (".$this->getBerechnung('uebungstag').") )  * 60 ), '%H:%i')  as `Abweichung Übungstag Stunden / Übung Stunden`  
+          , TIME_FORMAT(SEC_TO_TIME((".$this->getBerechnung('uebung_minuten').") * 60), '%H:%i') as `Übungen Stunden` 
+          , TIME_FORMAT(SEC_TO_TIME( ( ".$this->getBerechnung('uebung_minuten')." - (".$this->getBerechnung('uebungstag_minuten').") )  * 60 ), '%H:%i')  as `Abweichung Übungstag Stunden / Übung Stunden`  
           , GROUP_CONCAT(uebung.Reihenfolge, '. ', uebung.Name, ' (', coalesce(uebungtyp.Name, ''), ')'  order by uebung.Reihenfolge separator '<br>') `Übungen Inhalte`  
           , ferien.Bezeichnung AS Ferientag 
           , feiertag.Bezeichnung AS Feiertag 
@@ -673,8 +642,8 @@ class Query {
 
   }
 
-  public function print_auswertung_uebungstage($is_overview=false) {
-
+  public function print_auswertung_uebungstage_ALT($is_overview=false) {
+        // XXXX verworfen, löschen 
     $query="SELECT stunden_plan.Schuljahr, "; 
 
     if($is_overview) {
@@ -762,8 +731,259 @@ class Query {
     
   }
 
+  /***** XXXX ***/  
+
+    private function getBerechnung($colname) {
+
+    $strSQL=""; 
+
+    switch ($colname) {
+      case 'uebung_minuten':
+        
+            $strSQL="CASE  
+                  WHEN uebung.ID IS NOT NULL 
+                    THEN  ( SUM(uebung.Anzahl) *  schueler_unterrichtinfo.Unterricht_Gewichtung )
+                  WHEN uebung.ID IS NULL 
+                      AND schueler_kalender.Datum <= CURDATE() 
+                      AND schueler_kalender.Berechnen = 1 
+                    THEN (schueler_unterrichtinfo.Unterricht_Dauer * schueler_unterrichtinfo.Unterricht_Gewichtung) 
+                  WHEN uebung.ID IS NULL 
+                      AND schueler_kalender.Datum <= CURDATE() 
+                      AND schueler_kalender.Berechnen = 0 
+                    THEN 0 
+                END"; 
+        break; 
+
+      case 'uebung_tage':
+        
+            $strSQL="CASE  
+                  WHEN uebung.ID IS NOT NULL 
+                    THEN  COUNT(DISTINCT uebung.Datum) 
+                  WHEN uebung.ID IS NULL 
+                      AND schueler_kalender.Datum <= CURDATE() 
+                      AND schueler_kalender.Berechnen = 1 
+                    THEN COUNT(DISTINCT schueler_kalender.Datum) 
+                  WHEN uebung.ID IS NULL 
+                      AND schueler_kalender.Datum <= CURDATE() 
+                      AND schueler_kalender.Berechnen = 0 
+                    THEN 0 
+                END"; 
+        break; 
+
+      case 'uebungstag_minuten':
+        
+            $strSQL="schueler_unterrichtinfo.Unterricht_Dauer * schueler_unterrichtinfo.Unterricht_Gewichtung"; 
+        
+        break;         
+
+    }
+    return $strSQL; 
+  }
+
+
+  public function print_auswertung_uebungstage_schuljahr_schueler($is_overview=false) {
+
+    $query="SELECT schuljahr.Bezeichnung AS Schuljahr
+          , schueler.Name AS `Schüler` 
+          , COUNT(DISTINCT schueler_kalender.Datum) as `Plan Übungstage` 
+          -- , schueler_kalender.Datum as Unterricht_Datum 
+          -- , ROUND(SUM(".$this->getBerechnung('uebungstag_minuten').") / 60, 2)   as  `Plan Übungstag Stunden` 
+          , TIME_FORMAT(SEC_TO_TIME( SUM(".$this->getBerechnung('uebungstag_minuten').") * 60),  '%H:%i') as  `Plan Übungstag Stunden` 
+          , ROUND(SUM(".$this->getBerechnung('uebungstag_minuten').") / 45, 2)   as  `Plan Übungstag Debutatstunden`  
+          , SUM(uebungen.Uebung_Tage) as `Uebung Tage`            
+          , TIME_FORMAT(SEC_TO_TIME( SUM(uebungen.Uebungen_Minuten)  * 60),  '%H:%i') as  `Übung Stunden`
+          -- , ROUND(SUM(uebungen.Uebungen_Minuten) / 60, 2) as `Übungsstunden2` 
+          , TIME_FORMAT(SEC_TO_TIME( (SUM(uebungen.Uebungen_Minuten) - SUM(".$this->getBerechnung('uebungstag_minuten').")) * 60),  '%H:%i') 
+              as `Abweichung Übungsstunden - Übungstag-Stunden `
+      FROM 
+        schueler_kalender
+    		INNER JOIN kalender ON schueler_kalender.Datum = kalender.Datum         
+        INNER JOIN schueler ON schueler.ID= schueler_kalender.SchuelerID 
+		    LEFT JOIN schueler_unterrichtinfo ON schueler_kalender.SchuelerID = schueler_unterrichtinfo.SchuelerID 
+                  AND (2 = 1  
+                  OR ( schueler_unterrichtinfo.Datum_von IS NULL AND schueler_unterrichtinfo.Datum_bis IS NULL )  
+                  OR ( schueler_unterrichtinfo.Datum_von IS NULL AND schueler_kalender.Datum <=  schueler_unterrichtinfo.Datum_bis )   
+                  OR ( schueler_kalender.Datum >= schueler_unterrichtinfo.Datum_von AND schueler_unterrichtinfo.Datum_bis IS NULL  ) 
+                  OR ( schueler_kalender.Datum BETWEEN schueler_unterrichtinfo.Datum_von AND schueler_unterrichtinfo.Datum_bis) 		 	 
+                )        
+        LEFT JOIN schuljahr ON kalender.Datum  BETWEEN schuljahr.Datum_Start AND schuljahr.Datum_Ende           
+        LEFT JOIN 
+        (
+          SELECT schueler_kalender.Datum
+              , schueler_kalender.SchuelerID
+              , schueler_kalender.Berechnen 
+              , schuljahr.ID AS SchuljahrID 
+              -- , COUNT(DISTINCT uebung.Datum) AS Anzahl_Uebungstage
+              , (".$this->getBerechnung('uebung_tage').") as Uebung_Tage                
+              , (".$this->getBerechnung('uebung_minuten').") as Uebungen_Minuten          
+          FROM schueler_kalender
+                  INNER JOIN kalender ON schueler_kalender.Datum = kalender.Datum   
+                  INNER JOIN schueler ON schueler.ID= schueler_kalender.SchuelerID 
+                  LEFT JOIN schueler_unterrichtinfo ON schueler_kalender.SchuelerID = schueler_unterrichtinfo.SchuelerID 
+                            AND (2 = 1  
+                            OR ( schueler_unterrichtinfo.Datum_von IS NULL AND schueler_unterrichtinfo.Datum_bis IS NULL )  
+                            OR ( schueler_unterrichtinfo.Datum_von IS NULL AND schueler_kalender.Datum <=  schueler_unterrichtinfo.Datum_bis )   
+                            OR ( schueler_kalender.Datum >= schueler_unterrichtinfo.Datum_von AND schueler_unterrichtinfo.Datum_bis IS NULL  ) 
+                            OR ( schueler_kalender.Datum BETWEEN schueler_unterrichtinfo.Datum_von AND schueler_unterrichtinfo.Datum_bis) 		 	 
+                          )        
+                  LEFT JOIN schuljahr ON kalender.Datum  BETWEEN schuljahr.Datum_Start AND schuljahr.Datum_Ende           
+                  LEFT JOIN uebung ON schueler.ID = uebung.SchuelerID 
+                      AND schueler_kalender.Datum = uebung.Datum                   
+                  WHERE schueler.Aktiv=1 "; 
+
+                  if($this->SchuljahrID!='') {
+                    $query.="AND schuljahr.ID = :SchuljahrID ";      
+                  }      
+                    
+                  if($this->SchuelerID!='') {
+                    $query.="AND schueler.ID = :SchuelerID " ;       
+                  }
+                  
+                  if($this->wochentag_nr!='') {
+                    $query.="AND schueler.Unterricht_Wochentag=".$this->wochentag_nr." ".PHP_EOL;   
+                  }
+                  if($this->NurWochentage) {
+                            $query.=" AND schueler.Unterricht_Wochentag BETWEEN 1 AND 5 ".PHP_EOL;   
+                  }                    
+                                          
+              $query.="GROUP BY schueler_kalender.Datum
+                      , schueler_kalender.SchuelerID 
+                      , schuljahr.ID 
+        )  uebungen 
+        ON  schueler_kalender.Datum = uebungen.Datum 
+        AND schueler_kalender.SchuelerID = uebungen.SchuelerID 
+        AND schuljahr.ID = uebungen.SchuljahrID 
+      WHERE schueler.Aktiv=1 "; 
+ 
+    if($this->SchuljahrID!='') {
+      $query.="AND schuljahr.ID = :SchuljahrID ";      
+    }      
+      
+    if($this->SchuelerID!='') {
+      $query.="AND schueler.ID = :SchuelerID " ;       
+    }
+    
+    if($this->wochentag_nr!='') {
+      $query.="AND  schueler.Unterricht_Wochentag=".$this->wochentag_nr." ".PHP_EOL;   
+    }
+    if($this->NurWochentage) {
+            $query.=" AND schueler.Unterricht_Wochentag BETWEEN 1 AND 5 ".PHP_EOL;   
+    }                    
+                    
+                 
+    $query.="GROUP BY schuljahr.ID, schueler_kalender.SchuelerID "; 
+    $query.="ORDER BY schueler.Name "; 
+
+    // echo '<pre>'.$query.'</pre>'; // test 
+
+    $stmt = $this->db->prepare($query); 
+
+    if($this->SchuelerID!=''){
+      $stmt->bindParam(':SchuelerID', $this->SchuelerID, PDO::PARAM_INT); 
+    } 
+
+    if($this->SchuljahrID!=''){
+      $stmt->bindParam(':SchuljahrID', $this->SchuljahrID, PDO::PARAM_INT); 
+    } 
+
+    $this->show_ID=false; 
+    $this->add_link_edit=false; 
+    $this->print_table($stmt); 
+  }
+
   public function print_auswertung_uebungstage_kalenderwoche($is_overview=false) {
 
+    $query="SELECT schuljahr.Bezeichnung AS Schuljahr
+          , MIN(schueler_kalender.Datum) AS `Datum von`
+          , MAX(schueler_kalender.Datum) AS `Datum bis`     
+          , kalender.Kalenderwoche 
+          , COUNT(DISTINCT schueler_kalender.Datum) as `Plan Übungstage` 
+          -- , schueler_kalender.Datum as Unterricht_Datum 
+          -- , ROUND(SUM(".$this->getBerechnung('uebungstag_minuten').") / 60, 2)   as  `Plan Übungstag Stunden` 
+          , TIME_FORMAT(SEC_TO_TIME( SUM(".$this->getBerechnung('uebungstag_minuten').") * 60),  '%H:%i') as  `Plan Übungstag Stunden` 
+          , REPLACE(ROUND(SUM(".$this->getBerechnung('uebungstag_minuten').") / 45, 2), '.', ',')   as  `Plan Übungstag Debutatstunden`           
+          , SUM(uebungen.Uebung_Tage) as `Uebung Tage` 
+          , TIME_FORMAT(SEC_TO_TIME( SUM(uebungen.Uebungen_Minuten)  * 60),  '%H:%i') as  `Übung Stunden`          
+      FROM 
+        schueler_kalender
+    		INNER JOIN kalender ON schueler_kalender.Datum = kalender.Datum     
+        -- LEFT JOIN ferien ON kalender.Datum BETWEEN ferien.Datum_Start AND ferien.Datum_Ende 
+        -- LEFT JOIN feiertag ON kalender.Datum = feiertag.Datum                
+        INNER JOIN schueler ON schueler.ID= schueler_kalender.SchuelerID 
+		    LEFT JOIN schueler_unterrichtinfo ON schueler_kalender.SchuelerID = schueler_unterrichtinfo.SchuelerID 
+                  AND (2 = 1  
+                  OR ( schueler_unterrichtinfo.Datum_von IS NULL AND schueler_unterrichtinfo.Datum_bis IS NULL )  
+                  OR ( schueler_unterrichtinfo.Datum_von IS NULL AND schueler_kalender.Datum <=  schueler_unterrichtinfo.Datum_bis )   
+                  OR ( schueler_kalender.Datum >= schueler_unterrichtinfo.Datum_von AND schueler_unterrichtinfo.Datum_bis IS NULL  ) 
+                  OR ( schueler_kalender.Datum BETWEEN schueler_unterrichtinfo.Datum_von AND schueler_unterrichtinfo.Datum_bis) 		 	 
+                )        
+        LEFT JOIN schuljahr ON kalender.Datum  BETWEEN schuljahr.Datum_Start AND schuljahr.Datum_Ende           
+        LEFT JOIN 
+        (
+          SELECT schueler_kalender.Datum
+              , schueler_kalender.SchuelerID
+              , schueler_kalender.Berechnen 
+              , schuljahr.ID AS SchuljahrID 
+            -- , COUNT(DISTINCT uebung.Datum) AS Anzahl_Uebungstage
+              , (".$this->getBerechnung('uebung_tage').") as Uebung_Tage    
+              , (".$this->getBerechnung('uebung_minuten').") as Uebungen_Minuten         
+          FROM schueler_kalender
+                  INNER JOIN kalender ON schueler_kalender.Datum = kalender.Datum   
+                  INNER JOIN schueler ON schueler.ID= schueler_kalender.SchuelerID 
+                  LEFT JOIN schueler_unterrichtinfo ON schueler_kalender.SchuelerID = schueler_unterrichtinfo.SchuelerID 
+                            AND (2 = 1  
+                            OR ( schueler_unterrichtinfo.Datum_von IS NULL AND schueler_unterrichtinfo.Datum_bis IS NULL )  
+                            OR ( schueler_unterrichtinfo.Datum_von IS NULL AND schueler_kalender.Datum <=  schueler_unterrichtinfo.Datum_bis )   
+                            OR ( schueler_kalender.Datum >= schueler_unterrichtinfo.Datum_von AND schueler_unterrichtinfo.Datum_bis IS NULL  ) 
+                            OR ( schueler_kalender.Datum BETWEEN schueler_unterrichtinfo.Datum_von AND schueler_unterrichtinfo.Datum_bis) 		 	 
+                          )        
+                  LEFT JOIN schuljahr ON kalender.Datum  BETWEEN schuljahr.Datum_Start AND schuljahr.Datum_Ende           
+                  LEFT JOIN uebung ON schueler.ID = uebung.SchuelerID 
+                      AND schueler_kalender.Datum = uebung.Datum                   
+                WHERE schueler.Aktiv=1 
+                "; 
+                  if($this->SchuljahrID!='') {
+                    $query.="AND schuljahr.ID = :SchuljahrID ";      
+                  }      
+                  if($this->NurWochentage) {
+                    $query.=" AND schueler.Unterricht_Wochentag BETWEEN 1 AND 5 ".PHP_EOL;   
+                  }                    
+                
+            $query.="GROUP BY schueler_kalender.Datum
+                    , schueler_kalender.SchuelerID 
+                    , schuljahr.ID 
+          )   uebungen 
+       ON  schueler_kalender.Datum = uebungen.Datum 
+        AND schueler_kalender.SchuelerID = uebungen.SchuelerID 
+        AND schuljahr.ID = uebungen.SchuljahrID 
+      WHERE schueler.Aktiv=1 "; 
+ 
+    if($this->SchuljahrID!='') {
+      $query.="AND schuljahr.ID = :SchuljahrID ";      
+    }      
+    if($this->NurWochentage) {
+      $query.=" AND schueler.Unterricht_Wochentag BETWEEN 1 AND 5 ".PHP_EOL;   
+    }    
+          
+                 
+    $query.=" GROUP BY kalender.Kalenderwoche "; 
+    $query.="ORDER BY `Datum von` DESC  "; 
+
+    // echo '<pre>'.$query.'</pre>'; // test 
+
+    $stmt = $this->db->prepare($query); 
+
+    if($this->SchuljahrID!=''){
+      $stmt->bindParam(':SchuljahrID', $this->SchuljahrID, PDO::PARAM_INT); 
+    } 
+
+    $this->show_ID=false; 
+    $this->add_link_edit=false; 
+    $this->print_table($stmt); 
+  }
+
+  public function print_auswertung_uebungstage_kalenderwoche_ALT($is_overview=false) {
+        // XXXX löschen 
     $query=''; 
 
     $query.="SELECT Schuljahr
