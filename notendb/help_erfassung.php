@@ -277,13 +277,10 @@ include_once('head.php');
             
         <h3 class="chapter-title chapter-title-h3" id="erfassung_uebungstag_schueler">Übungstag: Schüler</h3>
           <p>Der Name des Schülers wird angezeigt. Die Schüler-Verknüpfung ist festgelegt und kann daher nicht geändert werden.</p>
-        <h3 class="chapter-title chapter-title-h3" id="erfassung_uebungstag_berechnen">Übungstag: Berechnen</h3>
-            <p>Legt fest, ob der Übungstag berechnet werden soll (Standard: aktiviert). Das wirkt sich auf folgende Werte aus: 
-                <ul>
-                    <li> Screen "Übersicht Übungstage": Spalte "Stunden berechnet" </li>
-                    <li> Screen "Schüler bearbeiten": Untertabelle "Übungtage", Spalte  "Stunden berechnet" </li>
-                    <li> Screen "Schüler bearbeiten": Untertabelle "Auswertung Schuljahr Übungstage", Spalte  "Stunden berechnet" </li>
-                </ul>
+        <h3 class="chapter-title chapter-title-h3" id="erfassung_uebungstag_uebungen_anrechnen">Übungstag: Fehlende Übungen anrechnen</h3>
+            <p>Kann aktiviert werden, wenn keine Übungszeit vorhanden ist (kein Unterricht stattfunden hat), 
+                jedoch die Übungszeit/Unterrichtszeit trotzdem angerechnet werden soll. 
+                Verwendung z.B., wenn ein Schüler an diesem Tag (un-)entschuldigt gefehlt hat. 
             </p>
         
             

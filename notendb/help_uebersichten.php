@@ -13,66 +13,66 @@ include_once('head.php');
 
         <p>Spalten: </p>
             <ul>
-                <li>ID	</li>
-                <li>Name</li>
-                <li>Standorte</li>
-                <li>Verlag</li>
-                <li>Bemerkung</li>
-                <li>Besonderheiten</li>
-                <li>Vollständig erfasst</li>
+                <li class="doc-list">ID	</li>
+                <li class="doc-list">Name</li>
+                <li class="doc-list">Standorte</li>
+                <li class="doc-list">Verlag</li>
+                <li class="doc-list">Bemerkung</li>
+                <li class="doc-list">Besonderheiten</li>
+                <li class="doc-list">Vollständig erfasst</li>
             </ul>  
 
         <p>Suche / Filter: </p>
         
             <ul>
-                <li>Standort</li>
-                <li>Unvollständig erfasst (Sammlungen, wo die Eigenschaft "Vollständig erfasst" nicht gesetzt ist) </li>
-                <li>Suchtext (Suche in Sammlung Name, Sammlung Bemerkung, Verlag, Sammlung Besonderheiten) </li>
+                <li class="doc-list">Standort</li>
+                <li class="doc-list">Unvollständig erfasst (Sammlungen, wo die Eigenschaft "Vollständig erfasst" nicht gesetzt ist) </li>
+                <li class="doc-list">Suchtext (Suche in Sammlung Name, Sammlung Bemerkung, Verlag, Sammlung Besonderheiten) </li>
             </ul> 
 
 	<h2 class="chapter-title chapter-title-h2" id="uebersichten_besonderheiten">Übersicht Besonderheiten</h2>  
 
         <p>Spalten: </p>
             <ul>
-                <li>ID	</li>
-                <li>Besonderheit </li>
-                <li>Besonderheit Typ </li>
+                <li class="doc-list">ID	</li>
+                <li class="doc-list">Besonderheit </li>
+                <li class="doc-list">Besonderheit Typ </li>
 
             </ul>  
 
         <p>Suche / Filter: </p>
         
             <ul>
-                <li>Besonderheit Typ</li>
-                <li>Suchtext (Sucht in Besonderheit Name) (sucht nicht in Lookuptyp-Name!) </li>
+                <li class="doc-list">Besonderheit Typ</li>
+                <li class="doc-list">Suchtext (Sucht in Besonderheit Name) (sucht nicht in Lookuptyp-Name!) </li>
             </ul> 
 
 	<h2 class="chapter-title chapter-title-h2" id="uebersichten_schueler">Übersicht Schüler</h2>
 
         <p>Spalten: </p>
             <ul>
-                <li>ID</li>
-                <li>Name	</li>
-                <li>Bemerkung	</li>
-                <li>Instrumente	(Instrumente mit Schwierigkeitsgraden) </li>
-                <li>Unterricht Wochentag</li>
-                <li>Unterricht Tag Reihenfolge</li>
-                <li>Unterricht Dauer</li>
-                <li>Unterricht Gewichtung</li>
-                <li>Geburtsdatum</li>
-                <li>Verknüpfte Noten (Anzeige nur, falls Filter "Status Satz Verknüpfung" ausgewählt ist und Checkbox "Umkehrsuche" nicht ausgewählt ist)</li>
-                <li>Uebung Tage (Anzahl der Übungs-Tage)  </li>
-                <li>Uebung zuletzt (Datum der neuesten Übung) </li>        
+                <li class="doc-list">ID</li>
+                <li class="doc-list">Name	</li>
+                <li class="doc-list">Bemerkung	</li>
+                <li class="doc-list">Instrumente	(Instrumente mit Schwierigkeitsgraden) </li>
+                <li class="doc-list">Unterricht Wochentag</li>
+                <li class="doc-list">Unterricht Tag Reihenfolge</li>
+                <li class="doc-list">Unterricht Dauer</li>
+                <li class="doc-list">Unterricht Gewichtung</li>
+                <li class="doc-list">Geburtsdatum</li>
+                <li class="doc-list">Verknüpfte Noten (Anzeige nur, falls Filter "Status Satz Verknüpfung" ausgewählt ist und Checkbox "Umkehrsuche" nicht ausgewählt ist)</li>
+                <li class="doc-list">Uebung Tage (Anzahl der Übungs-Tage)  </li>
+                <li class="doc-list">Uebung zuletzt (Datum der neuesten Übung) </li>        
             </ul>  
 
         <p>Suche / Filter: </p>
         
             <ul>
-                <li>Aktiv</li>
-                <li>Status Satz Verknüpfung: Findet Schüler, denen Noten mit dem gewählten Status zugeordnet sind 
+                <li class="doc-list">Aktiv</li>
+                <li class="doc-list">Status Satz Verknüpfung: Findet Schüler, denen Noten mit dem gewählten Status zugeordnet sind 
                 <br> ... dazu: Umkehrsuche: Findet Schüler, denen kein Stück mit dem gewählten Status zugeordnet ist </li>
-                <li>Übung Datum</li>
-                <li>Unterricht Wochentag</li>
+                <li class="doc-list">Übung Datum</li>
+                <li class="doc-list">Unterricht Wochentag</li>
             </ul> 
 
 	<h2 class="chapter-title chapter-title-h2" id="uebersichten_uebungen">Übersicht Übungen (ALT)</h2>
@@ -84,19 +84,19 @@ include_once('head.php');
                 </p> 
         <p>Spalten: </p>
             <ul>
-                <li>Schueler Name</li>
-                <li>Übungstag Datum (bei Filter "Entwurf" = "ja" nicht sichtbar) </li>
-                <li>Schüler Reihenfolge </li>
-                <li>Übung Reihenfolge (bei Filter "Entwurf" = "ja" nicht sichtbar) </li>
-                <li>Uebung Inhalt</li>
-                <li>Noten (Sammlung / Musikstück / Satz Name)</li>
-                <li>Noten Bemerkung (Inhalte aus Musikstück / Satz Bemerkung) </li>
-                <li>Besonderheiten (mit Übung verknüpfte Besonderheiten)</li>
-                <li>Übung Bemerkung</li>
-                <li>Übung Dauer</li>
-                <li>Uebung Typ</li>
-                <li>Bewertung (bei Filter "Entwurf" = "ja" nicht sichtbar) </li>
-                <li>Aktion</li>
+                <li class="doc-list">Schueler Name</li>
+                <li class="doc-list">Übungstag Datum (bei Filter "Entwurf" = "ja" nicht sichtbar) </li>
+                <li class="doc-list">Schüler Reihenfolge </li>
+                <li class="doc-list">Übung Reihenfolge (bei Filter "Entwurf" = "ja" nicht sichtbar) </li>
+                <li class="doc-list">Uebung Inhalt</li>
+                <li class="doc-list">Noten (Sammlung / Musikstück / Satz Name)</li>
+                <li class="doc-list">Noten Bemerkung (Inhalte aus Musikstück / Satz Bemerkung) </li>
+                <li class="doc-list">Besonderheiten (mit Übung verknüpfte Besonderheiten)</li>
+                <li class="doc-list">Übung Bemerkung</li>
+                <li class="doc-list">Übung Dauer</li>
+                <li class="doc-list">Uebung Typ</li>
+                <li class="doc-list">Bewertung (bei Filter "Entwurf" = "ja" nicht sichtbar) </li>
+                <li class="doc-list">Aktion</li>
 
              
             </ul>  
@@ -104,16 +104,16 @@ include_once('head.php');
         <p>Suche / Filter: </p>
 
             <ul>
-                <li>Datum (Standard-Einstellung: Heutiges Datum). 
+                <li class="doc-list">Datum (Standard-Einstellung: Heutiges Datum). 
                     <br>Hinweis: über den Beschriftungslink kann das Datum geöffnet werden)
                     (ohne Wirkung, falls "Entwurf" = "ja" ausgewählt ist)  </li>
-                <li>Datum bis (ohne Wirkung, falls "Entwurf" = "ja" ausgewählt ist) </li>
-                <li>Schuljahr (ohne Wirkung, falls "Entwurf" = "ja" ausgewählt ist) </li>
-                <li>Schüler</li>
-                <li>Übung Typ</li>
-                <li>Bewertung</li>
-                <li>Entwurf (Mögliche Auswahl: "Ja" oder "Nein". Standard-Einstellung: "Nein")</li>
-                <li>Suchtext. Durchsucht werden folgende Felder: 
+                <li class="doc-list">Datum bis (ohne Wirkung, falls "Entwurf" = "ja" ausgewählt ist) </li>
+                <li class="doc-list">Schuljahr (ohne Wirkung, falls "Entwurf" = "ja" ausgewählt ist) </li>
+                <li class="doc-list">Schüler</li>
+                <li class="doc-list">Übung Typ</li>
+                <li class="doc-list">Bewertung</li>
+                <li class="doc-list">Entwurf (Mögliche Auswahl: "Ja" oder "Nein". Standard-Einstellung: "Nein")</li>
+                <li class="doc-list">Suchtext. Durchsucht werden folgende Felder: 
                         Übung Name, Übung Bemerkung, Übung Typ Name, Sammlung Name / Bemerkung, 
                         Musikstück Name / Bemerkung, Satz Name / Bemerkung
             </li>
@@ -144,34 +144,39 @@ include_once('head.php');
 
         <p>Spalten: </p>
         <ul>
-        <li>Schüler Name</li>
-        <li>Schüler Bemerkung</li>
-        <li>Datum </li>
-        <li>Wochentag</li>
-        <li>Unterricht Reihenfolge</li>
-        <li>Übungstag Bemerkung</li>
-        <li>Übungstag Stunden 
-            <br>(Unterricht Dauer (min) * Unterricht Gewichtung, bezogen auf das Datum ) -> Format hh:mm </li>
-        <li>Debutat Stunden 
-            <br>(Unterricht Dauer (min) * Unterricht Gewichtung, bezogen auf das Datum) / 45 </li>
-        <li>Anzahl Übungen</li>
-        <li>Übungen Stunden (Summe Übungen).
-             <br>(Summe Übungszeiten (min) * Unterricht Gewichtung, bezogen auf das Datum ) -> Format hh:mm 
+        <li class="doc-list">Schüler Name</li>
+        <li class="doc-list">Schüler Bemerkung</li>
+        <li class="doc-list">Datum </li>
+        <li class="doc-list">Wochentag</li>
+        <li class="doc-list">Unterricht Reihenfolge</li>
+        <li class="doc-list">Übungstag Bemerkung</li>
+        <li class="doc-list">Übungstag Stunden 
+            <br>(Schüler Unterricht Dauer (min) * Schüler Unterricht Gewichtung, bezogen auf das Datum ), Format hh:mm </li>
+        <li class="doc-list">Debutat Stunden 
+            <br>(Schüler Unterricht Dauer (min) * Schüler Unterricht Gewichtung, bezogen auf das Datum) / 45 </li>
+        <li class="doc-list">Anzahl Übungen</li>
+        <li class="doc-list">Übungen Stunden (Summe Übungen).
+             <br>(Summe Übungszeiten (min) * Schüler Unterricht Gewichtung, bezogen auf das Datum ) 
                 <br> Zwei mögliche Definitionen:  
-                <br> * Reale Übungsstunden (falls Übungen vorhanden sind) 
-                <br> * Übungstag Stunden (Falls keine Übungen vorhanden sind). 
-                    Übungstage bis zum aktuellen Tag, Feld "Berechnen" (Übungstag) muss gesetzt sein. 
-                    Betrifft i.d.R. Übungstage, an denen KEIN Unterricht stattfunden hat (z.B. weil Schüler (un-) entschuldigt gefehlt hat) 
+                <ul>
+                    <li>Reale Übungsstunden (falls Übungen vorhanden sind)</li>
+                    <li>Übungstag Stunden (Falls keine Übungen vorhanden sind). 
+                        Definition gilt für Übungstage bis zum aktuellen Tag, für die Feld 
+                        <a href="help_erfassung.php#erfassung_uebungstag_uebungen_anrechnen">Anrechnen</a> gesetzt ist. 
+                        <!-- DB: Feld "schueler_kalender.Berechnen"  -->
+                    </li>
+                </ul>
+       
             
         </li>  
-        <li>Abweichung Übungstag Stunden - Übungen Stunden</li>
-        <li>Übungen Inhalte (nur echte Übungen, keine Übungsentwürfe)</li>
-        <li>Ferientag (Ferien-Name, falls gegeben) </li>
-        <li>Feiertag (Feiertag-Name, falls gegeben) </li>
-        <li>Schuljahr</li>
-        <li>Unterricht geplant</li>
-        <li>Unterricht protokolliert</li>  
-        <li>Berechnen (Übungsstunden für den Tag berechnen, auch dann wenn kein Unterricht stattgefunden hat) </li>          
+        <li class="doc-list">Abweichung Übungstag Stunden - Übungen Stunden</li>
+        <li class="doc-list">Übungen Inhalte (nur echte Übungen, keine Übungsentwürfe)</li>
+        <li class="doc-list">Ferientag (Ferien-Name, falls gegeben) </li>
+        <li class="doc-list">Feiertag (Feiertag-Name, falls gegeben) </li>
+        <li class="doc-list">Schuljahr</li>
+        <li class="doc-list">Unterricht geplant</li>
+        <li class="doc-list">Unterricht protokolliert</li>  
+        <li class="doc-list">Berechnen (Übungsstunden für den Tag berechnen, auch dann wenn kein Unterricht stattgefunden hat) </li>          
         </ul>
 
 
@@ -185,17 +190,17 @@ include_once('head.php');
         <p>Suche / Filter: </p>
         
             <ul>
-                <li>Datum (Standard-Einstellung: Heutiges Datum) (*)</li>
-                <li>Datum bis 
+                <li class="doc-list">Datum (Standard-Einstellung: Heutiges Datum) (*)</li>
+                <li class="doc-list">Datum bis 
                         <br> * bei Auswahl zusammen mit "Datum": Filterwirkung "Zeitraum von bis"
                         <br> * bei Auswahl ohne "Datum": Filterwirkung "Zeitraum bis"
-                <li>Schüler</li>
-                <li>Schuljahr</li>
-                <li>Wochentag</li>
-                <li>Geplant </li>
-                <li>Protokolliert </li>
-                <li>Berechnen</li>
-                <li>Suchtext (Durchsucht werden "Schüler Bemerkung" und "Übungstag Bemerkung") </li>
+                <li class="doc-list">Schüler</li>
+                <li class="doc-list">Schuljahr</li>
+                <li class="doc-list">Wochentag</li>
+                <li class="doc-list">Geplant </li>
+                <li class="doc-list">Protokolliert </li>
+                <li class="doc-list">Berechnen</li>
+                <li class="doc-list">Suchtext (Durchsucht werden "Schüler Bemerkung" und "Übungstag Bemerkung") </li>
 
             </ul> 
 
@@ -211,41 +216,41 @@ include_once('head.php');
     <h2 class="chapter-title chapter-title-h2" id="uebersichten_bewertungen">Übersicht Bewertungen</h2>
             <p>Spalten: </p>
             <ul>       
-                <li>ID</li>
-                <li>Name</li>
+                <li class="doc-list">ID</li>
+                <li class="doc-list">Name</li>
             </ul>  
     <h2 class="chapter-title chapter-title-h2" id="uebersichten_uebungstypen">Übersicht Übungstypen</h2>
             <p>Spalten: </p>
             <ul>       
-                <li>ID</li>
-                <li>Name</li>
+                <li class="doc-list">ID</li>
+                <li class="doc-list">Name</li>
             </ul>  
     <h2 class="chapter-title chapter-title-h2" id="uebersichten_linktypen">Übersicht Linktypen</h2>
             <p>Spalten: </p>
             <ul>       
-                <li>ID</li>
-                <li>Name</li>
+                <li class="doc-list">ID</li>
+                <li class="doc-list">Name</li>
             </ul>  
     <h2 class="chapter-title chapter-title-h2" id="uebersichten_status">Übersicht Status-Ausprägungen</h2>
             <p>Spalten: </p>
             <ul>       
-                <li>ID</li>
-                <li>Name</li>
+                <li class="doc-list">ID</li>
+                <li class="doc-list">Name</li>
             </ul> 
 
     <h2 class="chapter-title chapter-title-h2" id="uebersichten_abfragetypen">Übersicht Abfrage-Typen</h2>
             <p>Spalten: </p>
             <ul>       
-                <li>ID</li>
-                <li>Name</li>
+                <li class="doc-list">ID</li>
+                <li class="doc-list">Name</li>
             </ul>  
     <h2 class="chapter-title chapter-title-h2" id="uebersichten_abfragen">Übersicht Abfragen</h2>
             <p>Spalten: </p>
             <ul>       
-                <li>ID</li>
-                <li>Name</li>
-                <li>Beschreibung</li>
-                <li>Abfragetyp</li>
+                <li class="doc-list">ID</li>
+                <li class="doc-list">Name</li>
+                <li class="doc-list">Beschreibung</li>
+                <li class="doc-list">Abfragetyp</li>
             </ul>  
             <p>Filter: Abfragetyp </p>
             
@@ -253,24 +258,24 @@ include_once('head.php');
 
         <p>Spalten: </p>
             <ul>       
-                <li>ID</li>
-                <li>Name</li>
+                <li class="doc-list">ID</li>
+                <li class="doc-list">Name</li>
             </ul>  
 
         <p>Zusatzspalten (Option "Berechnungen anzeigen" aktiviert) </p>
           <ul>       
-                <li>Anzahl Sammlungen</li>
-                <li>Anzahl Musikstücke</li>
-                <li>Anzahl Sätze</li>
-                <li>Summe Spieldauer </li>
+                <li class="doc-list">Anzahl Sammlungen</li>
+                <li class="doc-list">Anzahl Musikstücke</li>
+                <li class="doc-list">Anzahl Sätze</li>
+                <li class="doc-list">Summe Spieldauer </li>
             </ul>  
 	
     <h2 class="chapter-title chapter-title-h2" id="uebersichten_standorte">Übersicht Standorte</h2>
 
         <p>Spalten: </p>
             <ul>       
-                <li>ID</li>
-                <li>Name</li>
+                <li class="doc-list">ID</li>
+                <li class="doc-list">Name</li>
             </ul>  
 
 
@@ -278,40 +283,40 @@ include_once('head.php');
 
         <p>Spalten: </p>
             <ul>       
-                <li>ID</li>
-                <li>Name</li>
+                <li class="doc-list">ID</li>
+                <li class="doc-list">Name</li>
             </ul>
             
     <h2 class="chapter-title chapter-title-h2" id="uebersichten_besetzungen">Übersicht Besetzungen</h2>
 
         <p>Spalten: </p>
             <ul>       
-                <li>ID</li>
-                <li>Name</li>
+                <li class="doc-list">ID</li>
+                <li class="doc-list">Name</li>
             </ul>
             
     <h2 class="chapter-title chapter-title-h2" id="uebersichten_gattungen">Übersicht Gattungen</h2>
 
         <p>Spalten: </p>
             <ul>       
-                <li>ID</li>
-                <li>Name</li>
+                <li class="doc-list">ID</li>
+                <li class="doc-list">Name</li>
             </ul>
 
     <h2 class="chapter-title chapter-title-h2" id="uebersichten_epochen">Übersicht Epochen</h2>
 
         <p>Spalten: </p>
             <ul>       
-                <li>ID</li>
-                <li>Name</li>
+                <li class="doc-list">ID</li>
+                <li class="doc-list">Name</li>
             </ul>
             
     <h2 class="chapter-title chapter-title-h2" id="uebersichten_epochen">Übersicht Material-Typen</h2>
 
         <p>Spalten: </p>
             <ul>       
-                <li>ID</li>
-                <li>Name</li>
+                <li class="doc-list">ID</li>
+                <li class="doc-list">Name</li>
             </ul>
             
     <h2 class="chapter-title chapter-title-h2" id="uebersichten_komponisten">Übersicht Komponisten</h2>
@@ -319,54 +324,54 @@ include_once('head.php');
 
         <p>Spalten: </p>
             <ul>       
-                <li>ID</li>
-                <li>Vorname</li>
-                <li>Nachname</li>
-                <li>Geburtsjahr</li>
-                <li>Sterbejahr</li>
-                <li>Bemerkung</li>
+                <li class="doc-list">ID</li>
+                <li class="doc-list">Vorname</li>
+                <li class="doc-list">Nachname</li>
+                <li class="doc-list">Geburtsjahr</li>
+                <li class="doc-list">Sterbejahr</li>
+                <li class="doc-list">Bemerkung</li>
             </ul>
             
                         
        <p>Suche / Filter: </p>
         
             <ul>
-                <li>Suchtext (Suche in Vorname, Nachname, Geburtsjahr, Sterbejahr)</li>
+                <li class="doc-list">Suchtext (Suche in Vorname, Nachname, Geburtsjahr, Sterbejahr)</li>
             </ul> 
     <h2 class="chapter-title chapter-title-h2" id="uebersichten_schwierigkeitsgrade">Übersicht Schwierigkeitsgrade</h2>
 
         <p>Spalten: </p>
             <ul>       
-                <li>ID</li>
-                <li>Name</li>
+                <li class="doc-list">ID</li>
+                <li class="doc-list">Name</li>
             </ul>
                         
     <h2 class="chapter-title chapter-title-h2" id="uebersichten_instrumente">Übersicht Instrumente</h2>
 
         <p>Spalten: </p>
             <ul>       
-                <li>ID</li>
-                <li>Name</li>
+                <li class="doc-list">ID</li>
+                <li class="doc-list">Name</li>
             </ul>
                         
     <h2 class="chapter-title chapter-title-h2" id="uebersichten_erprobt">Übersicht Erprobt</h2>
 
         <p>Spalten: </p>
             <ul>       
-                <li>ID</li>
-                <li>Name</li>
+                <li class="doc-list">ID</li>
+                <li class="doc-list">Name</li>
             </ul>
                         
         
     <h2 class="chapter-title chapter-title-h2" id="uebersichten_kalender">Übersicht Kalender</h2>
             <p>Spalten: </p>
             <ul>       
-                <li>ID</li>
-                <li>Datum</li>
-                <li>Wochentag</li>
-                <li>Kalenderwoche</li>
-                <li>Unterrichtstag geplant (Nein=Leer, Ja = X) </li>
-                <li>Unterrichtstag protokolliert (Nein=Leer, Ja = X) </li>
+                <li class="doc-list">ID</li>
+                <li class="doc-list">Datum</li>
+                <li class="doc-list">Wochentag</li>
+                <li class="doc-list">Kalenderwoche</li>
+                <li class="doc-list">Unterrichtstag geplant (Nein=Leer, Ja = X) </li>
+                <li class="doc-list">Unterrichtstag protokolliert (Nein=Leer, Ja = X) </li>
             </ul>  
 
 
@@ -374,12 +379,12 @@ include_once('head.php');
 
             <p>Spalten: </p>
             <ul>       
-                <li>ID</li>
-                <li>Bezeichnung</li>
-                <li>Datum von</li>
-                <li>Datum bis</li>
-                <li>Ferien (Auflistung) </li>
-                <li>Feiertage (Auflistung) </li>
+                <li class="doc-list">ID</li>
+                <li class="doc-list">Bezeichnung</li>
+                <li class="doc-list">Datum von</li>
+                <li class="doc-list">Datum bis</li>
+                <li class="doc-list">Ferien (Auflistung) </li>
+                <li class="doc-list">Feiertage (Auflistung) </li>
             </ul>  
 
 
@@ -389,19 +394,19 @@ include_once('head.php');
 
           <p>Filter: </p>
             <ul>
-                <li>Schuljahr</li>
-                <li>Schüler</li>
-                <li>Schüler Wochentag (Unterricht Wochentag des Schülers)</li>
+                <li class="doc-list">Schuljahr</li>
+                <li class="doc-list">Schüler</li>
+                <li class="doc-list">Schüler Wochentag (Unterricht Wochentag des Schülers)</li>
             </ul>
 
             <p>Spalten: </p>
             <ul>
-                <li>Schuljahr</li>
-                <li>Tage Plan (Anzahl geplante Übungstage)</li>
-                <li>Stunden Plan (Anzahl geplante Übungstage  x Schüler Unterrichts-Dauer) </li>
-                <li>Tage berechnet (Anzahl protokollierte Übungstage)</li>
-                <li>Stunden berechnet	(Anzahl protokollierte Übungstage x Schüler Unterrichts-Dauer)  </li>
-                <li>Stunden Übung (Summe Stunden aus Übungen) </li>
+                <li class="doc-list">Schuljahr</li>
+                <li class="doc-list">Tage Plan (Anzahl geplante Übungstage)</li>
+                <li class="doc-list">Stunden Plan (Anzahl geplante Übungstage  x Schüler Unterrichts-Dauer) </li>
+                <li class="doc-list">Tage berechnet (Anzahl protokollierte Übungstage)</li>
+                <li class="doc-list">Stunden berechnet	(Anzahl protokollierte Übungstage x Schüler Unterrichts-Dauer)  </li>
+                <li class="doc-list">Stunden Übung (Summe Stunden aus Übungen) </li>
 
             </ul>
 
@@ -410,19 +415,19 @@ include_once('head.php');
             <p>XXXX </p>
           <!-- <p>Filter: </p>
             <ul>
-                <li>Schuljahr</li>
-                <li>Schüler</li>
-                <li>Schüler Wochentag (Unterricht Wochentag des Schülers)</li>
+                <li class="doc-list">Schuljahr</li>
+                <li class="doc-list">Schüler</li>
+                <li class="doc-list">Schüler Wochentag (Unterricht Wochentag des Schülers)</li>
             </ul>
 
             <p>Spalten: </p>
             <ul>
-                <li>Schuljahr</li>
-                <li>Tage Plan (Anzahl geplante Übungstage)</li>
-                <li>Stunden Plan (Anzahl geplante Übungstage  x Schüler Unterrichts-Dauer) </li>
-                <li>Tage berechnet (Anzahl protokollierte Übungstage)</li>
-                <li>Stunden berechnet	(Anzahl protokollierte Übungstage x Schüler Unterrichts-Dauer)  </li>
-                <li>Stunden Übung (Summe Stunden aus Übungen) </li>
+                <li class="doc-list">Schuljahr</li>
+                <li class="doc-list">Tage Plan (Anzahl geplante Übungstage)</li>
+                <li class="doc-list">Stunden Plan (Anzahl geplante Übungstage  x Schüler Unterrichts-Dauer) </li>
+                <li class="doc-list">Tage berechnet (Anzahl protokollierte Übungstage)</li>
+                <li class="doc-list">Stunden berechnet	(Anzahl protokollierte Übungstage x Schüler Unterrichts-Dauer)  </li>
+                <li class="doc-list">Stunden Übung (Summe Stunden aus Übungen) </li>
 
             </ul> -->
 
