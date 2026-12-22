@@ -79,6 +79,8 @@ class Uebung {
 
       // print_r(func_get_args()); // test 
 
+      // XXXX "Dauer" muss noch aus "unterrichtsinfo" übernommen werden 
+
       if(empty($Datum)) {
           $uebungstage = new SchuelerKalender(); 
           $uebungstage->SchuelerID = $SchuelerID; 
@@ -90,20 +92,20 @@ class Uebung {
       $schueler->ID = $SchuelerID; 
       $schueler->load_row(); 
 
-      $Dauer = $schueler->Unterricht_Dauer; 
+      // $Dauer = $schueler->Unterricht_Dauer; 
       $Inhalt = '(Ohne Dokumentation)'; 
 
       $insert = $this->db->prepare("INSERT INTO `uebung` 
                       SET `SchuelerID`= :SchuelerID, 
-                          Datum = :Datum, 
-                          Anzahl = :Dauer, 
+                           Datum = :Datum, 
+                           -- Anzahl = :Dauer, 
                           `Name`= :Inhalt  
                           " 
             );
 
       $insert->bindParam(':SchuelerID', $SchuelerID,PDO::PARAM_INT);
       $insert->bindParam(':Datum', $Datum);    
-      $insert->bindParam(':Dauer', $Dauer, PDO::PARAM_INT);
+      // $insert->bindParam(':Dauer', $Dauer, PDO::PARAM_INT);
       $insert->bindParam(':Inhalt', $Inhalt);
       
       try {

@@ -40,9 +40,7 @@ switch($option) {
           , $_POST["Bemerkung"]
           , $Aktiv
           , $_POST["wochentag_nr"]
-          , $_POST["Unterricht_Reihenfolge"]
-          , $_POST["Unterricht_Dauer"]   
-          , $_POST["Unterricht_Gewichtung"]   
+          , $_POST["Unterricht_Reihenfolge"]   
           , $_POST["Geburtsdatum"]   
           , $_POST["Unterricht_Seit"]   
           );   
@@ -89,6 +87,9 @@ $PageTitle=$SchuelerName!=''?$SchuelerName.' | Schüler bearbeiten':'Schüler be
 include_once('head.php');
 
 $info->print_screen_header('Schüler bearbeiten'); 
+$info->print_link_hilfe_erfassung('schueler'); 
+echo '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'; 
+
 $info->print_link_table2('schueler'); 
 $info->print_link_overview('show_table4.php','ansicht=uebungen2&SchuelerID='.$schueler->ID.'&preset_date=false', 'Übersicht Übungen'); 
 $info->print_link_overview('show_table4.php','ansicht=uebungen_entwuerfe&SchuelerID='.$schueler->ID, 'Übersicht Übungsentwürfe'); 
@@ -146,14 +147,7 @@ echo '
 
     echo '<label><b>Reihenfolge: </b> 
           <input type="text" name="Unterricht_Reihenfolge" value="'.$schueler->Unterricht_Reihenfolge.'" size="3" oninput="changeBackgroundColor(this)">
-          </label>
-
-          <label><b>Dauer (min): </b> 
-          <input type="text" name="Unterricht_Dauer" value="'.$schueler->Unterricht_Dauer.'" size="3" oninput="changeBackgroundColor(this)" readonly>
-          </label>          
-          <label><b>Gewichtung: </b> 
-          <input type="text" name="Unterricht_Gewichtung" value="'.$schueler->Unterricht_Gewichtung.'" size="3" oninput="changeBackgroundColor(this)" readonly>
-          </label>          
+          </label>       
     
           <label><b>Geburtsdatum: </b> 
           <input type="date" name="Geburtsdatum" value="'.$schueler->Geburtsdatum.'" size="5" oninput="changeBackgroundColor(this)">

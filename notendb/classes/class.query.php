@@ -57,8 +57,6 @@ class Query {
               , v_schueler_instrumente.Instrumente
               , IF(schueler.Unterricht_Wochentag=0, '', wochentage.wochentag_name) as   `Unterricht Wochentag` 
               , IF(schueler.Unterricht_Reihenfolge=0, '', schueler.Unterricht_Reihenfolge) as `Unterricht Tag Reihenfolge` 
-              -- , IF(schueler.Unterricht_Dauer=0, '', schueler.Unterricht_Dauer) as `Unterricht Dauer` 
-              -- , IF(schueler.Unterricht_Gewichtung=0, '', schueler.Unterricht_Gewichtung) as `Unterricht Gewichtung` 
               , schueler_unterichtsinfos.InfoList as `Unterricht Info`   
               , schueler.Unterricht_Seit  as `Datum Unterricht Seit`  
               , TIMESTAMPDIFF(YEAR, schueler.Unterricht_Seit, CURDATE()) as `Unterricht seit Jahre`           
@@ -211,119 +209,6 @@ class Query {
                   
     $query.="GROUP BY schueler.ID, schueler_kalender.Datum  
              ORDER BY schueler_kalender.Datum DESC, schueler.Unterricht_Reihenfolge, uebung.Name            
-          "; 
-
-    // echo '<pre>'.$query.'</pre>'; // test 
-
-    $stmt = $this->db->prepare($query); 
-
-    if($this->SchuelerID!=''){
-      $stmt->bindParam(':SchuelerID', $this->SchuelerID, PDO::PARAM_INT); 
-    } 
-
-    if($this->SchuljahrID!=''){
-      $stmt->bindParam(':SchuljahrID', $this->SchuljahrID, PDO::PARAM_INT); 
-    } 
-
-    $this->show_ID=false; 
-    $this->print_table($stmt); 
-    
-  }
-
-  public function print_schueler_uebungstage_obsolete($is_overview=false) {
-
-    if($this->SchuelerID=='') {
-        $this->groupcol='Datum'; 
-    } 
- 
-    $query="SELECT "; 
-
-    if($is_overview) {
-      $query.="schueler.Name AS `Schüler`, 
-              schueler.Bemerkung `Schueler Bemerkung`,  "; 
-    }
-
-    $query.="schueler_kalender.Datum     
-          , kalender.Wochentag_Name as Wochentag     
-          , schueler.Unterricht_Reihenfolge as Reihenfolge  
-          , schueler_kalender.Bemerkung `Übungstag Bemerkung`             
-          , TIME_FORMAT(SEC_TO_TIME( 
-              ( 
-                CASE 
-                WHEN schueler_kalender.Berechnen = 1 AND kalender.Unterricht_Protokolliert = 1 
-                  THEN  
-                      schueler.Unterricht_Dauer
-                  ELSE 
-                    0 
-                END
-                ) 
-                 * 60  * schueler.Unterricht_Gewichtung 
-                ), '%H:%i') AS `Übungstag Stunden`          
-          , COUNT(distinct uebung.ID) as `Übungen Anzahl` 
-          , TIME_FORMAT(SEC_TO_TIME( SUM(uebung.Anzahl) * 60), '%H:%i')  as `Übungen Stunden`  
-          , TIME_FORMAT(SEC_TO_TIME( (SUM(uebung.Anzahl ) - schueler.Unterricht_Dauer ) * 60), '%H:%i')  as `Abweichung Stunden Übungstag / Übung`         
-          , GROUP_CONCAT(uebung.Reihenfolge, '. ', uebung.Name, ' (', coalesce(uebungtyp.Name, ''), ')'  order by uebung.Reihenfolge separator '<br>') `Übungen Inhalte`  
-          , ferien.Bezeichnung AS Ferientag 
-          , feiertag.Bezeichnung AS Feiertag 
-          , schuljahr.Bezeichnung AS Schuljahr
-          , IF(kalender.Unterricht_Geplant=1, 'X' , '') as `Unterricht geplant`   
-          , IF(kalender.Unterricht_Protokolliert=1, 'X' , '') as `Unterricht protokolliert`  
-          , IF(schueler_kalender.Berechnen=1, 'X' , '') as `Berechnen`                     
-          , schueler_kalender.ID                           
-      FROM 
-        schueler_kalender
-    		INNER JOIN kalender ON schueler_kalender.Datum = kalender.Datum         
-        INNER JOIN schueler ON schueler.ID= schueler_kalender.SchuelerID 
-        LEFT JOIN schuljahr ON kalender.Datum  BETWEEN schuljahr.Datum_Start AND schuljahr.Datum_Ende 
-        LEFT JOIN ferien ON kalender.Datum BETWEEN ferien.Datum_Start AND ferien.Datum_Ende 
-        LEFT JOIN feiertag ON kalender.Datum = feiertag.Datum             
-        LEFT JOIN uebung ON schueler.ID = uebung.SchuelerID 
-            AND schueler_kalender.Datum = uebung.Datum                  
-        LEFT join uebungtyp ON uebung.UebungtypID=uebungtyp.ID 
-      WHERE schueler.Aktiv=1 "; 
- 
-    if($this->SchuljahrID!='') {
-      $query.="AND schuljahr.ID = :SchuljahrID ";      
-    }      
-      
-    if($this->SchuelerID!='') {
-      $query.="AND schueler.ID = :SchuelerID " ;       
-    }
-    
-    if($this->wochentag_nr!='') {
-      $query.="AND kalender.Wochentag_Nr=".$this->wochentag_nr." ".PHP_EOL;   
-    }
-
-    if ($this->Unterricht_Geplant!='') {
-      $query.="AND kalender.Unterricht_Geplant=".$this->Unterricht_Geplant." ".PHP_EOL;  
-    }   
-
-    if ($this->Unterricht_Protokolliert!='') {
-      $query.="AND kalender.Unterricht_Protokolliert=".$this->Unterricht_Protokolliert." ".PHP_EOL; 
-    }       
-    if ($this->Berechnen!='') {
-      $query.="AND schueler_kalender.Berechnen=".$this->Berechnen." ".PHP_EOL; 
-    }       
-
-    if($this->Suchtext!='') {
-      $query.="AND ( schueler.Bemerkung LIKE '%".$this->Suchtext."%' 
-                  OR schueler_kalender.Bemerkung LIKE '%".$this->Suchtext."%' 
-                  ) "; 
-    }  
-
-    if (!empty($this->Datum) & empty($this->Datum_bis)) {
-      $query.="AND schueler_kalender.Datum='".$this->Datum."' ".PHP_EOL;  
-    }
-    if (!empty($this->Datum) & !empty($this->Datum_bis)) {
-      $query.="AND schueler_kalender.Datum BETWEEN '".$this->Datum."' AND '".$this->Datum_bis."' ".PHP_EOL; 
-    }
-    if (empty($this->Datum) & !empty($this->Datum_bis)) {
-      $query.="AND schueler_kalender.Datum <= '".$this->Datum_bis."' ".PHP_EOL;
-    }
-
-                  
-    $query.="GROUP BY schueler.ID, schueler_kalender.Datum  
-            ORDER BY schueler_kalender.Datum DESC, schueler.Unterricht_Reihenfolge, uebung.Name            
           "; 
 
     // echo '<pre>'.$query.'</pre>'; // test 

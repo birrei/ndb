@@ -6,7 +6,7 @@ echo '<div style="display: grid; grid-template-columns: auto auto;">';
 
 $schueler=new Schueler();
 $schueler->ID=$_GET["SchuelerID"]; 
-$schueler->print_table_auswertung_uebungstage(''); // XXXX 
+$schueler->print_table_auswertung_uebungstage(''); 
 
 echo '</div>'; 
     

@@ -382,126 +382,7 @@ switch ($ansicht)  // setzen: $PageTitle, $table_edit, $show_help_link
 
     break;    
 
-  case 'schueler_alt':  // XXXX obsolete, löschen 
-    include_once("classes/class.status.php");
-    include_once("classes/class.lookup.php");
-
-    $StatusID=(isset($_REQUEST["StatusID"])?$_REQUEST["StatusID"]:'');
-    $LookupID=(isset($_REQUEST["LookupID"])?$_REQUEST["LookupID"]:'');
-    $Status_Umkehr=(isset($_REQUEST["Status_Umkehr"])?true:false);    
-    $Datum=(isset($_REQUEST["Datum"])?$_REQUEST["Datum"]:'');
-    $Unterricht_Wochentag =(isset($_REQUEST["wochentag_nr"])?$_REQUEST["wochentag_nr"]:0);
-
-    $Aktiv=1; 
-    if(isset($_REQUEST["Filter"])) {
-      $Aktiv=(isset($_REQUEST["Aktiv"])?1:0); 
-    }
-
-    echo '<form action="" method="get">'.PHP_EOL;  
-    echo '<label><input type="checkbox" name="Aktiv" onchange="this.form.submit()" '.($Aktiv==1?'checked':'').'>Aktiv</label>'; 
-    echo ' &#9475;';
-
-    $status = new Status(); 
-    echo 'Status Satz Verknüpfung: '.PHP_EOL; 
-    $status->print_preselect($StatusID); 
-
-    echo '<label><input type="checkbox" name="Status_Umkehr" onchange="this.form.submit()" '.($Status_Umkehr?'checked':'').'>Umkehrsuche</label>'; 
-    
-    echo ' &#9475;'; 
-    echo 'Datum: <input type="date" name="Datum" value="'.$Datum.'" onchange="this.form.submit()">'; 
-    
-    echo ' &#9475; Unterricht Wochentag: '; 
-    $wochentage = new Wochentage(); 
-    $wochentage->print_preselect($Unterricht_Wochentag); 
-
-
-    $lookups=new Lookup(); 
-    $lookups->LookupTypeRelation='schueler';
-    echo ' &#9475; Besonderheit: ';    
-    $lookups->print_preselect($LookupID); 
-
-        
-    echo '<input type="hidden" name="ansicht" value="'.$ansicht.'">'; 
-    echo '<input type="hidden" name="Filter" value="gesetzt">'; // Nur beim Erstaufruf der Seite nicht gesetzt 
-    echo '</form>';           
-
-    $sqlpart = new SQLPart(); 
-
-    $query="SELECT schueler.ID 
-          , schueler.Name
-          , schueler.Bemerkung       
-          , v_schueler_instrumente.Instrumente
-          , IF(schueler.Unterricht_Wochentag=0, '', wochentage.wochentag_name) as   `Unterricht Wochentag` 
-          , IF(schueler.Unterricht_Reihenfolge=0, '', schueler.Unterricht_Reihenfolge) as `Unterricht Tag Reihenfolge` 
-          , IF(schueler.Unterricht_Dauer=0, '', schueler.Unterricht_Dauer) as `Unterricht Dauer` 
-          , IF(schueler.Unterricht_Gewichtung=0, '', schueler.Unterricht_Gewichtung) as `Unterricht Gewichtung`  
-          , schueler.Unterricht_Seit  as `Datum Unterricht Seit`  
-          , TIMESTAMPDIFF(YEAR, schueler.Unterricht_Seit, CURDATE()) as `Unterricht seit Jahre`           
-          , schueler.Geburtsdatum 
-          , TIMESTAMPDIFF(YEAR, schueler.Geburtsdatum, CURDATE()) as `Alter` 
-          , schueler_lookuptypes.LookupList as Besonderheiten 
-          " 
-          ; 
-
-    if ($StatusID!='' & !$Status_Umkehr) {
-        $query.=', '.$sqlpart->getSQL_COL_CONCAT_Noten(200); 
-    }
-
-    $query.=", IF(COUNT(distinct uebung.Datum) > 0, COUNT(distinct uebung.Datum), NULL) as `Übung Anzahl Tage`  
-          , MAX(uebung.Datum) as `Datum letzte Übung`           
-          "; 
-     
-    $query.="
-        FROM schueler 
-          LEFT JOIN  v_schueler_instrumente ON v_schueler_instrumente.SchuelerID = schueler.ID 
-          LEFT JOIN uebung ON schueler.ID = uebung.SchuelerID
-          LEFT JOIN schueler_satz on  schueler_satz.SchuelerID= schueler.ID 
-          LEFT JOIN wochentage ON wochentage.wochentag_nr = schueler.Unterricht_Wochentag 
-          LEFT JOIN (".$sqlpart->getSQL_schueler_lookuptypes($LookupID).") schueler_lookuptypes ON schueler_lookuptypes.SchuelerID = schueler.ID  
-      ";
-
-
-    $query.="
-
-          LEFT JOIN status on schueler_satz.StatusID= status.ID             
-          LEFT join satz on satz.ID = schueler_satz.SatzID 
-          LEFT join musikstueck on musikstueck.ID = satz.MusikstueckID 
-          LEFT JOIN sammlung on sammlung.ID = musikstueck.SammlungID 
-          
-      WHERE 1=1 
-      ";
-
-      // $query.=($StatusID!=''?'AND schueler.ID IN (SELECT SchuelerID FROM schueler_satz WHERE StatusID='.$StatusID.')  '.PHP_EOL:' ');
-
-      if ($Status_Umkehr) {
-        $query.=($StatusID!=''?'AND schueler.ID NOT IN (SELECT SchuelerID FROM schueler_satz WHERE StatusID='.$StatusID.')  '.PHP_EOL:' ');
-      } else {
-        $query.=($StatusID!=''?'AND schueler.ID IN (SELECT SchuelerID FROM schueler_satz WHERE StatusID='.$StatusID.')  '.PHP_EOL:' ');
-      }
-    
-    $query.=($Aktiv==1?"AND schueler.Aktiv=1 ".PHP_EOL:"AND schueler.Aktiv=0 "); 
-
-    if ($Status_Umkehr) {
-      $query.=($StatusID!=''?'AND schueler_satz.StatusID!='.$StatusID.' '.PHP_EOL:' ');
-    } else {
-      $query.=($StatusID!=''?'AND schueler_satz.StatusID='.$StatusID.' '.PHP_EOL:' ');      
-    }
-
-    if ($Unterricht_Wochentag > 0 ) {
-      $query.="AND schueler.Unterricht_Wochentag=".$Unterricht_Wochentag." ";  
-    }
-
-    if (!empty($Datum)) {
-      $query.="AND uebung.Datum='".$Datum."' ";  
-    }
-
-    $query.=($LookupID!=''?'AND schueler.ID IN (SELECT SchuelerID FROM schueler_lookup WHERE LookupID='.$LookupID.') '.PHP_EOL:''); 
-
-    $query.="GROUP By schueler.ID 
-             ORDER BY schueler.Unterricht_Wochentag, schueler.Unterricht_Reihenfolge 
-            "; 
-
-    echo '<p><a href="edit_'.$table_edit.'.php?option=insert" target="_blank">Neu erfassen</a></p>';
+ 
 
   case 'schueler':  
     include_once("classes/class.status.php");
@@ -1563,7 +1444,6 @@ switch ($ansicht)  // setzen: $PageTitle, $table_edit, $show_help_link
     $SchuljahrID_akt= $schuljahr->getCurrentID(); 
     $SchuljahrID=(isset($_REQUEST["SchuljahrID"])?$_REQUEST["SchuljahrID"]:$SchuljahrID_akt);    
     $Kalenderwoche =(isset($_REQUEST["Kalenderwoche"])?$_REQUEST["Kalenderwoche"]:''); 
-
     
     $NurWochentage=True; 
     if (isset($_REQUEST["Filter"])) {

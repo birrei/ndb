@@ -8,7 +8,7 @@ td, th {
     vertical-align: top; 
 }
 
-p.draft {
+.draft {
     font-style: italic ;
     color: darkgrey;
 }
@@ -203,9 +203,8 @@ h3.header-with-help-link {
         font-style:italic; 
     }
 
-
     li.doc-list {
-    margin-bottom: 10px; /* Abstand nach unten */
+        margin-bottom: 10px; /* Abstand nach unten */
     }
 
 

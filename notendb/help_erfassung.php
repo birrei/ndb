@@ -179,19 +179,46 @@ include_once('head.php');
         <h3 class="chapter-title chapter-title-h3" id="erfassung_schueler_reihenfolge">Schüler: Unterricht Reihenfolge</h3>
                     <p> Unterricht Reihenfolge: Übliche Reihenfolge am Tag (wirkt sich auf die auf die Anzeigereihenfolge Tagesübersicht aus) </p>    
 
-        <h3 class="chapter-title chapter-title-h3" id="erfassung_schueler_dauer">Schüler: Unterricht Dauer</h3>
-            <p> Unterricht Dauer: Übliche Unterrichtsdauer in Minuten  </p>    
-        <h3 class="chapter-title chapter-title-h3" id="erfassung_schueler_dauer">Schüler: Unterricht Gewichtung</h3>
-            <p> Dieser Wert ermöglicht die Aufteilung der Unterrichts-Dauer auf mehrere Schüler.  </p>
-            <p> Der Standard-Wert ist 1, der Wert ist passend für Schüler mit Einzelunterricht. 
-                Bei Schülern mit Gruppenunterricht muss der Wert angepasst werden. Wird ein Schüler z.B. in einer Zweitergruppe 
-                unterrichtet, muss der Wert 0.5 eingetragen werden. 
-            </p>    
-
         <h3 class="chapter-title chapter-title-h3" id="erfassung_schueler_geburtsdatum">Schüler: Geburtsdatum</h3>
             <p>Geburtdatum (Hintergrund: Altersklasse Wettbewerbe) </p>    
 
+
             <!-- Unterformulare  "Daten erfassen und ansehen  -->
+        <h3 class="chapter-title chapter-title-h3" id="erfassung_schueler_dauer_gewichtung">Schüler: Unterricht Info (Dauer, Gewichtung) </h3>
+            <p> <b>Unterricht Dauer:</b> Übliche Unterrichtsdauer in Minuten pro Woche  </p>    
+            <p> <b>Unterricht Gewichtung:</b> Dieser Wert ermöglicht die Aufteilung der Unterrichts-Dauer auf mehrere Schüler. 
+                Der Standard-Wert ist 1, der Wert ist passend für Schüler mit Einzelunterricht. 
+                Bei Schülern mit Gruppenunterricht muss der Wert angepasst werden. 
+                Wird ein Schüler z.B. in einer Zweitergruppe unterrichtet, muss der Wert 0.5 eingetragen werden.         
+            </p>
+            <p>
+               <b>Datum von / Datum bis:</b> Diese Felder können leergelassen werden, 
+                falls die o.a. Eigenschaften einmal eingetragen werden und sich nicht wieder ändern. 
+                Falls sich die Werte im Verlauf der Zeit ändern, müssen die Daten ergänzt angepasst werden.  
+            </p>
+
+             <p>Beispiel: </p>
+
+             <p>Ein Schüler bekommt bisher 30 Stunden Einzelunterricht pro Woche.
+                Unter "Unterricht Info" ist erfasst: 
+                <br>Unterricht Dauer:  30 Minuten, Unterricht Gewichtung: 1.0, Datum von: (leer), Datum bis: (leer). 
+                <br>Ab 01.01.2026 soll der Schüler 45 Minuten (statt wie bisher 30 Minuten) Einzelunterricht erhalten. 
+                In der Information unter "Untericht Info" muss folgendes angepasst werden: 
+                <br>1. Änderung bisheriger Eintrag: "Datum bis" -> "31.12.2025"
+                <br>2. Neuer Eintrag: Unterricht Dauer:  45 Minuten, Unterricht Gewichtung: 1.0, Datum von: 01.01.2026, Datum bis: (leer). 
+            
+            </p>
+<!-- 
+                              AND (2 = 1  
+                  OR ( schueler_unterrichtinfo.Datum_von IS NULL AND schueler_unterrichtinfo.Datum_bis IS NULL )  
+                  OR ( schueler_unterrichtinfo.Datum_von IS NULL AND schueler_kalender.Datum <=  schueler_unterrichtinfo.Datum_bis )   
+                  OR ( schueler_kalender.Datum >= schueler_unterrichtinfo.Datum_von AND schueler_unterrichtinfo.Datum_bis IS NULL  ) 
+                  OR ( schueler_kalender.Datum BETWEEN schueler_unterrichtinfo.Datum_von AND schueler_unterrichtinfo.Datum_bis) 		 	 
+                ) 
+                 -->
+
+            <span class="draft">Noch: XXXX Umgang mit Schülern, die 14- tg. Unterricht haben </span>
+                 
         <h3 class="chapter-title chapter-title-h3" id="erfassung_schueler_uebungen">Schüler: Übungen</h3>
             <p>XXX </p>
             <p>Aufbau wie "Übersicht Übungen" </p>

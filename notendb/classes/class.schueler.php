@@ -15,7 +15,6 @@ class Schueler {
   public int $Aktiv=1; // Aktiv=0 für abgemeldete Schüler. //   true/false, tinyint 1/0 for mysql 
   public ?int $Unterricht_Wochentag=0; // 1 - 7 (Montag - Sonntag)
   public ?int $Unterricht_Reihenfolge=0; // Reihenfolge im Ablauf eines Unterrichtstages 
-  public ?int $Unterricht_Dauer=0; // Wie lange (in Minuten) hat Schüler normalerweise Unterricht 
   public string $Geburtsdatum; // Ermöglicht Altersberechnung für Wettbewerbe 
   public $Unterricht_Seit; // Seit wann ist die Person Schüler bei der Musikschule  
 
@@ -141,8 +140,6 @@ class Schueler {
             , $Aktiv
             , $Unterricht_Wochentag
             , $Unterricht_Reihenfolge
-            , $Unterricht_Dauer
-            , $Unterricht_Gewichtung 
             , $Geburtsdatum
             , $Unterricht_Seit
             ) {
@@ -157,8 +154,6 @@ class Schueler {
                               Aktiv = :Aktiv, 
                               Unterricht_Wochentag = :Unterricht_Wochentag, 
                               Unterricht_Reihenfolge = :Unterricht_Reihenfolge, 
-                              Unterricht_Dauer = :Unterricht_Dauer, 
-                              Unterricht_Gewichtung = :Unterricht_Gewichtung, 
                               Geburtsdatum = :Geburtsdatum, 
                               Unterricht_Seit = :Unterricht_Seit 
                             WHERE `ID` = :ID"); 
@@ -168,9 +163,7 @@ class Schueler {
     $update->bindParam(':Bemerkung', $Bemerkung);    
     $update->bindParam(':Aktiv', $Aktiv);   
     $update->bindParam(':Unterricht_Wochentag', $Unterricht_Wochentag, PDO::PARAM_INT);    
-    $update->bindParam(':Unterricht_Reihenfolge', $Unterricht_Reihenfolge, PDO::PARAM_INT);    
-    $update->bindParam(':Unterricht_Dauer', $Unterricht_Dauer);    
-    $update->bindParam(':Unterricht_Gewichtung', $Unterricht_Gewichtung);    
+    $update->bindParam(':Unterricht_Reihenfolge', $Unterricht_Reihenfolge, PDO::PARAM_INT);      
     $update->bindParam(':Geburtsdatum', $Geburtsdatum, (empty($Geburtsdatum)? PDO::PARAM_NULL : PDO::PARAM_STR));
     $update->bindParam(':Unterricht_Seit', $Unterricht_Seit, (empty($Unterricht_Seit)? PDO::PARAM_NULL : PDO::PARAM_STR));
 
@@ -191,9 +184,7 @@ class Schueler {
                           , COALESCE(Bemerkung, '') as Bemerkung
                           , Aktiv  
                           , Unterricht_Wochentag  
-                          , Unterricht_Reihenfolge  
-                          , Unterricht_Dauer  
-                          , Unterricht_Gewichtung   
+                          , Unterricht_Reihenfolge   
                           , COALESCE(Geburtsdatum, '')   Geburtsdatum
                           , Unterricht_Seit   
                           FROM `schueler`
@@ -207,9 +198,7 @@ class Schueler {
       $this->Bemerkung=$row_data["Bemerkung"];       
       $this->Aktiv=$row_data["Aktiv"];             
       $this->Unterricht_Wochentag=$row_data["Unterricht_Wochentag"];             
-      $this->Unterricht_Reihenfolge=$row_data["Unterricht_Reihenfolge"];             
-      $this->Unterricht_Gewichtung=$row_data["Unterricht_Gewichtung"];             
-      $this->Unterricht_Dauer=$row_data["Unterricht_Dauer"];             
+      $this->Unterricht_Reihenfolge=$row_data["Unterricht_Reihenfolge"];                       
       $this->Geburtsdatum=$row_data["Geburtsdatum"];             
       $this->Unterricht_Seit=$row_data["Unterricht_Seit"];             
       return true; 
@@ -653,16 +642,12 @@ class Schueler {
     $sql="INSERT INTO schueler (Name
                               , Bemerkung
                               , Unterricht_Wochentag
-                              , Unterricht_Reihenfolge
-                              , Unterricht_Dauer
                               , Geburtsdatum 
                               , Unterricht_Seit 
                               )
           SELECT CONCAT(Name, ' (Kopie)') as Name 
                               , Bemerkung
                               , Unterricht_Wochentag
-                              , Unterricht_Reihenfolge 
-                              , Unterricht_Dauer
                               , Geburtsdatum   
                               , Unterricht_Seit                                                            
           FROM schueler 
@@ -1201,7 +1186,9 @@ class Schueler {
     $query->SchuelerID=$this->ID; 
     // $query->SchuljahrID=$SchuljahrID; 
     $query->add_link_edit=false; 
-    $query->print_auswertung_uebungstage(); 
+    // $query->print_auswertung_uebungstage(); 
+    $query->print_auswertung_uebungstage_schuljahr_schueler(); 
+    
 
 
   }    

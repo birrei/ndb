@@ -115,7 +115,7 @@ class Unterrichtsinfo {
     return true; 
 ;
     // XXXX Bedingungen für löschbarkeit müssen noch definiert werden  
-    // 1. mind. Eintrag muss vorhanden sein. 
+    // mind. 1 Eintrag muss vorhanden sein. 
 
   }
 

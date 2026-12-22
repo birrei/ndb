@@ -238,8 +238,7 @@ class Suchabfrage {
         , schueler.Name as `Schueler Name`        
         , schueler.Bemerkung      
         , IF(schueler.Unterricht_Wochentag=0, '', wochentage.wochentag_name) as   `Unterricht Wochentag` 
-        , IF(schueler.Unterricht_Reihenfolge=0, '', schueler.Unterricht_Reihenfolge) as `Unterricht Tag Reihenfolge` 
-        , IF(schueler.Unterricht_Dauer=0, '', schueler.Unterricht_Dauer) as `Unterricht Dauer`                
+        , IF(schueler.Unterricht_Reihenfolge=0, '', schueler.Unterricht_Reihenfolge) as `Unterricht Tag Reihenfolge`              
         , schueler.Unterricht_Seit  as `Datum Unterricht Seit`       
         , schueler.Geburtsdatum           
         , v_schueler_instrumente.Instrumente as `Instrumente / Schwierigkeitsgrade`
