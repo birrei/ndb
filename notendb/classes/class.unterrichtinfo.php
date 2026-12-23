@@ -16,8 +16,6 @@ class Unterrichtsinfo {
   public $Unterricht_Dauer='' ; 
   public $Unterricht_Gewichtung='' ; 
 
-
-
   public $titles_selected_list; 
   public $Title='Unterichtsinfo';
   public $Titles='Unterichtsinfos';  
@@ -79,6 +77,47 @@ class Unterrichtsinfo {
       return false; 
     }  
   }  
+
+  function load_row_akt($SchuelerID) {
+
+    $Datum_Heute=date('Y-m-d');     
+
+    $sql = "SELECT ID
+                  , SchuelerID
+                  , Datum_von
+                  , Datum_bis
+                  , Unterricht_Dauer
+                  , Unterricht_Gewichtung 
+                FROM `schueler_unterrichtinfo` 
+                WHERE SchuelerID = :SchuelerID 
+                    AND ( 
+                    2=1 
+                      OR ( Datum_von IS NULL AND Datum_bis IS NULL ) 
+                      OR ( Datum_von IS NULL AND :Datum <= Datum_bis )   
+                      OR ( :Datum >= Datum_von AND Datum_bis IS NULL  ) 
+                      OR ( :Datum BETWEEN Datum_von AND Datum_bis) 		                                       
+                    ) "; 
+    $select = $this->db->prepare($sql);
+
+    $select->bindParam(':Datum', $Datum_Heute);
+    $select->bindParam(':SchuelerID', $SchuelerID);
+
+    $select->execute(); 
+
+    if ($select->rowCount()==1) {
+      $row_data=$select->fetch();
+      $this->SchuelerID=$row_data["SchuelerID"];     
+      $this->Datum_von=$row_data["Datum_von"];
+      $this->Datum_bis=$row_data["Datum_bis"];     
+      $this->Unterricht_Dauer=$row_data["Unterricht_Dauer"];                    
+      $this->Unterricht_Gewichtung=$row_data["Unterricht_Gewichtung"];                    
+      return true; 
+    } 
+    else {
+      return false; 
+    }  
+  }  
+
 
   function delete(){
 

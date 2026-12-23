@@ -6,6 +6,7 @@ include_once("class.htmlselect.php");
 include_once("class.kalender.php"); 
 include_once("class.kalendertag.php"); 
 include_once("class.schueler.php"); 
+include_once("class.unterrichtinfo.php"); 
 
 class Uebung {
 
@@ -78,9 +79,7 @@ class Uebung {
   function insert_row_default (int $SchuelerID, string $Datum) {
 
       // print_r(func_get_args()); // test 
-
-      // XXXX "Dauer" muss noch aus "unterrichtsinfo" übernommen werden 
-
+      
       if(empty($Datum)) {
           $uebungstage = new SchuelerKalender(); 
           $uebungstage->SchuelerID = $SchuelerID; 
@@ -88,24 +87,23 @@ class Uebung {
           $this->Infotext.= 'Es wurde kein Datum übergeben. Das Datum wird auf den letzten Übungstag des Schülers gesetzt. '; 
       }
 
-      $schueler = new Schueler(); 
-      $schueler->ID = $SchuelerID; 
-      $schueler->load_row(); 
+      $unterrichtinfo = new Unterrichtsinfo();
+      $unterrichtinfo->load_row_akt($SchuelerID);  
+      $Dauer = $unterrichtinfo->Unterricht_Dauer; 
 
-      // $Dauer = $schueler->Unterricht_Dauer; 
       $Inhalt = '(Ohne Dokumentation)'; 
 
       $insert = $this->db->prepare("INSERT INTO `uebung` 
                       SET `SchuelerID`= :SchuelerID, 
                            Datum = :Datum, 
-                           -- Anzahl = :Dauer, 
+                           Anzahl = :Dauer, 
                           `Name`= :Inhalt  
                           " 
             );
 
       $insert->bindParam(':SchuelerID', $SchuelerID,PDO::PARAM_INT);
       $insert->bindParam(':Datum', $Datum);    
-      // $insert->bindParam(':Dauer', $Dauer, PDO::PARAM_INT);
+      $insert->bindParam(':Dauer', $Dauer, PDO::PARAM_INT);
       $insert->bindParam(':Inhalt', $Inhalt);
       
       try {
