@@ -40,6 +40,7 @@ class Query {
   public bool $show_ID=true; 
 
   public bool $add_link_edit=true; 
+  public bool $edit_link_open_newpage=true; 
 
   public function __construct(){
     $conn=new DBConnection(); 
@@ -114,6 +115,52 @@ class Query {
     $this->print_table($stmt); 
 
   }
+
+
+  function print_schueler_saetze(){
+      $sql = new SQLPart(); 
+      $query="SELECT schueler_satz.ID
+            , v_sammlung_standorte.Standorte   "; 
+      // $query.=$sql->select_concat_noten_namen; 
+      $query.=", ".$sql->getSQL_COL_CONCAT_Noten(100);       
+      $query.="
+          , status.Name as `Status`
+          -- , schueler_satz.DatumVon as `Datum von` 
+          -- , schueler_satz.DatumBis as `Datum bis` 
+          , schueler_satz.Bemerkung as `Status Bemerkung` 
+    FROM schueler_satz
+    LEFT JOIN satz ON satz.ID = schueler_satz.SatzID  
+    LEFT JOIN musikstueck ON musikstueck.ID = satz.MusikstueckID
+    LEFT JOIN sammlung ON sammlung.ID = musikstueck.SammlungID 
+    LEFT JOIN v_sammlung_standorte ON v_sammlung_standorte.SammlungID=sammlung.ID 
+    LEFT JOIN status ON status.ID = schueler_satz.StatusID                                
+    WHERE 1=1 "; 
+
+    if ($this->SchuelerID!='') {
+      $query.="AND schueler_satz.SchuelerID = :SchuelerID  ";  
+    }
+
+    if ($this->Suchtext!='') {
+      $query.="AND (
+                 schueler_satz.Bemerkung LIKE '%".$this->Suchtext."%'  OR 
+                 sammlung.Name LIKE '%".$this->Suchtext."%'  OR 
+                 musikstueck.Name LIKE '%".$this->Suchtext."%'  OR 
+                 satz.Name LIKE '%".$this->Suchtext."%' 
+                )   ";  
+    }    
+
+    $query.="ORDER BY status.Name, sammlung.Name,  musikstueck.Nummer, satz.Nr "; 
+
+    $stmt = $this->db->prepare($query); 
+
+    if ($this->SchuelerID!='') {
+      $stmt->bindParam(':SchuelerID', $this->SchuelerID, PDO::PARAM_INT); 
+    }
+
+    // $this->show_ID=false; 
+    $this->print_table($stmt); 
+
+  }    
 
   public function print_schueler_uebungstage($is_overview=false) {
 
@@ -618,7 +665,7 @@ class Query {
 
   /***** XXXX ***/  
 
-    private function getBerechnung($colname) {
+  private function getBerechnung($colname) {
 
     $strSQL=""; 
 
@@ -664,7 +711,6 @@ class Query {
     }
     return $strSQL; 
   }
-
 
   public function print_auswertung_uebungstage_schuljahr_schueler($is_overview=false) {
 
@@ -1342,7 +1388,7 @@ class Query {
       $html = new HTML_Table($stmt); 
       $html->add_link_edit=$this->add_link_edit;      
       $html->edit_link_table=$this->table_edit; 
-      $html->edit_link_open_newpage=true; 
+      $html->edit_link_open_newpage=$this->edit_link_open_newpage; 
       $html->show_missing_data_message=false;      
       $html->group_col=$this->groupcol; 
       // $html->show_row_count=true; 

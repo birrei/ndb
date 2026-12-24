@@ -38,7 +38,6 @@ $schuljahr->print_preselect($SchuljahrID, '', false);
 echo '<input type="hidden" name="SchuelerID" value="'.$SchuelerID.'">'; 
 echo 'Übung Datum: <input type="date" name="Datum" value="'.$Datum.'" onchange="this.form.submit()">';  
 echo 'Datum bis <input type="date" name="Datum_bis" value="'.$Datum_bis.'" onchange="this.form.submit()">';   
-
 echo '</form><br>'; 
 
 $schueler=new Schueler();

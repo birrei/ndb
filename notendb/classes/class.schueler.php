@@ -338,60 +338,14 @@ class Schueler {
     }  
   }
   
-  function print_table_saetze(){
-      $sql = new SQLPart(); 
-      $query="SELECT schueler_satz.ID
-      , v_sammlung_standorte.Standorte   "; 
-      // $query.=$sql->select_concat_noten_namen; 
-      $query.=", ".$sql->getSQL_COL_CONCAT_Noten(100);       
-      $query.="
-      , status.Name as `Status`
-      -- , schueler_satz.DatumVon as `Datum von` 
-      -- , schueler_satz.DatumBis as `Datum bis` 
-      , schueler_satz.Bemerkung as `Status Bemerkung` 
-    FROM schueler_satz
-    LEFT JOIN satz ON satz.ID = schueler_satz.SatzID  
-    LEFT JOIN musikstueck ON musikstueck.ID = satz.MusikstueckID
-    LEFT JOIN sammlung ON sammlung.ID = musikstueck.SammlungID 
-    LEFT JOIN v_sammlung_standorte ON v_sammlung_standorte.SammlungID=sammlung.ID 
-    LEFT JOIN status ON status.ID = schueler_satz.StatusID                                
-    WHERE schueler_satz.SchuelerID = :ID 
-    order by status.Name, sammlung.Name,  musikstueck.Nummer, satz.Nr 
-    "; 
-
-    $stmt = $this->db->prepare($query); 
-    $stmt->bindParam(':ID', $this->ID, PDO::PARAM_INT); 
-
-    try {
-      $stmt->execute(); 
-            
-      $html = new HTML_Table($stmt); 
-      $html->add_link_edit=true;   
-      $html->edit_link_table='schueler_satz'; 
-      $html->edit_link_title='Schueler'; 
-      $html->edit_link_open_newpage=false; 
-      $html->show_missing_data_message=false; 
-
-      // $html->add_link_delete=true; // XXX 
-      // $html->del_link_filename='edit_schueler_satz.php'; 
-      // $html->del_link_parent_key='SchuelerID'; 
-      // $html->del_link_parent_id= $this->ID;             
-      
-      // // Link zu Satz-Formular 
-      // $html->add_link_edit2=true; 
-      // $html->edit2_link_colname='SatzID'; 
-      // $html->edit2_link_filename='edit_satz.php'; 
-      // $html->edit2_link_title='Satz';       
-
-      
-      $html->print_table2(); 
-
-    }
-    catch (PDOException $e) {
-      $this->info->print_user_error(); 
-      $this->info->print_error($stmt, $e); 
-    }
-  }    
+  // function print_table_saetze(){
+  
+    //   $query = new Query();
+    //   $query->table_edit='schueler_satz'; 
+    //   $query->SchuelerID=$this->ID; 
+    //   $query->edit_link_open_newpage=false; 
+    //   $query->print_schueler_saetze(); 
+  // }    
   
   function print_table_saetze_lookups(){
     
