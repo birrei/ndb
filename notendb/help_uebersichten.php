@@ -126,13 +126,10 @@ include_once('head.php');
                 </p>
 	
 	<h2 class="chapter-title chapter-title-h2" id="uebersichten_uebungen2">Übersicht Übungen</h2>
-        <p>Ausgabe auf Übungstag-Ebene (eine Zeile pro Übungstag), bei vorhandenen Übungen auf Übungs-Ebene (eine Zeile pro Übung) </p>  
-        <p> Entspricht im Aufbau "<a href="#uebersichten_uebungen">Übersicht Übungen</a>" - Unterschiede: 
-            <br> - Zusätzliche Spalte "Übungstag Bemerkung". 
-            <br> - Übungsentwürfe können nicht angezeigt werden, Filter "Entwurf" nicht verfügbar. 
-            <br> - Tabelle "Aktion", Bearbeiten-Link: Öffnet Übung, falls vorhanden. Öffnet Übungstag, falls keine Übung vorhanden. 
-        </p>
-        <!-- XXXX Inhalte aus "Übungen" übernehmen und anpassen  -->
+        <p>Ausgabe auf Übungstag-Ebene (eine Zeile pro Übungstag), bei vorhandenen Übungen auf Übungs-Ebene (eine Zeile pro Übung). 
+             Über den "Bearbeiten"-Link öffnet sich entweder die Übung (falls diese vorhanden ist) oder der  Übungstag (falls keine Übung vorhanden ist).
+            </p>  
+
 	<h2 class="chapter-title chapter-title-h2" id="uebersichten_uebungen_entwuerfe">Übersicht Übungsentwürfe</h2>
         <p>XXXX </p>
 
