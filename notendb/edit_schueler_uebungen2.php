@@ -8,23 +8,10 @@ echo '<div style="display: grid; grid-template-columns: auto auto;">';
 
 $SchuelerID=$_REQUEST["SchuelerID"]; 
 
-// $Datum=(isset($_REQUEST["Datum"])?$_REQUEST["Datum"]:date('Y-m-d')); 
-// $Datum=(isset($_REQUEST["Datum"])?$_REQUEST["Datum"]:''); 
 $Datum_Heute=date('Y-m-d');     
 
 $Datum=(isset($_REQUEST["Datum"])?$_REQUEST["Datum"]:''); 
 $Datum_bis=(isset($_REQUEST["Datum_bis"])?$_REQUEST["Datum_bis"]:$Datum_Heute);   
-
-
-// if ($preset_date) {
-//     $Datum=(isset($_REQUEST["Datum"])?$_REQUEST["Datum"]:$Datum_Heute); 
-//     $Datum_bis=(isset($_REQUEST["Datum_bis"])?$_REQUEST["Datum_bis"]:'');         
-// } else {
-//     $Datum=(isset($_REQUEST["Datum"])?$_REQUEST["Datum"]:''); 
-//     $Datum_bis=(isset($_REQUEST["Datum_bis"])?$_REQUEST["Datum_bis"]:$Datum_Heute);   
-// }
-
-
 
 $schuljahr = new Schuljahr(); 
 $SchuljahrID_akt= $schuljahr->getCurrentID(); 

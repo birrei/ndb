@@ -75,7 +75,14 @@ include_once('head.php');
                 <li class="doc-list">Unterricht Wochentag</li>
             </ul> 
 
-	<h2 class="chapter-title chapter-title-h2" id="uebersichten_uebungen">Übersicht Übungen (ALT)</h2>
+	<!-- <h2 class="chapter-title chapter-title-h2" id="uebersichten_uebungen">Übersicht Übungen (ALT)</h2> -->
+
+	
+	<h2 class="chapter-title chapter-title-h2" id="uebersichten_uebungen2">Übersicht Übungen</h2>
+        <p>Ausgabe auf Übungstag-Ebene (eine Zeile pro Übungstag), bei vorhandenen Übungen auf Übungs-Ebene (eine Zeile pro Übung). 
+             Über den "Bearbeiten"-Link öffnet sich entweder die Übung (falls diese vorhanden ist) oder der  Übungstag (falls keine Übung vorhanden ist).
+            </p>  
+
 
         <p> Einschränkungen: Es werden nur die Übungen aktiver Schüler angezeigt. </p> 
                 <p> Hinweis: Je nach Filtereinstellung werden verstärkte Zeilenrahmen angezeigt, 
@@ -83,19 +90,19 @@ include_once('head.php');
                     eine verstärkte Linie über der ersten Übung eines Schülers). 
                 </p> 
         <p>Spalten: </p>
+
             <ul>
-                <li class="doc-list">Schueler Name</li>
-                <li class="doc-list">Übungstag Datum (bei Filter "Entwurf" = "ja" nicht sichtbar) </li>
+                <li class="doc-list">Schueler</li>
+                <li class="doc-list">Übungstag Datum</li>
                 <li class="doc-list">Schüler Reihenfolge </li>
-                <li class="doc-list">Übung Reihenfolge (bei Filter "Entwurf" = "ja" nicht sichtbar) </li>
+                <li class="doc-list">Übung Reihenfolge  </li>
                 <li class="doc-list">Uebung Inhalt</li>
-                <li class="doc-list">Noten (Sammlung / Musikstück / Satz Name)</li>
-                <li class="doc-list">Noten Bemerkung (Inhalte aus Musikstück / Satz Bemerkung) </li>
-                <li class="doc-list">Besonderheiten (mit Übung verknüpfte Besonderheiten)</li>
+                <li class="doc-list">Übung Noten (Sammlung / Musikstück / Satz Name)</li>
+                <li class="doc-list">Übung Besonderheiten</li>
                 <li class="doc-list">Übung Bemerkung</li>
                 <li class="doc-list">Übung Dauer</li>
                 <li class="doc-list">Uebung Typ</li>
-                <li class="doc-list">Bewertung (bei Filter "Entwurf" = "ja" nicht sichtbar) </li>
+                <li class="doc-list">Übung Bewertung</li>
                 <li class="doc-list">Aktion</li>
 
              
@@ -105,7 +112,7 @@ include_once('head.php');
 
             <ul>
                 <li class="doc-list">Datum (Standard-Einstellung: Heutiges Datum). 
-                    <br>Hinweis: über den Beschriftungslink kann das Datum geöffnet werden)
+                    <br>Hinweis: über den Beschriftungslink kann das Datum geöffnet werden
                     (ohne Wirkung, falls "Entwurf" = "ja" ausgewählt ist)  </li>
                 <li class="doc-list">Datum bis (ohne Wirkung, falls "Entwurf" = "ja" ausgewählt ist) </li>
                 <li class="doc-list">Schuljahr (ohne Wirkung, falls "Entwurf" = "ja" ausgewählt ist) </li>
@@ -124,11 +131,6 @@ include_once('head.php');
             <br> Einfügen einer neuen Übung für den im Filter ausgewählten Schüler.
             <br> Falls im Filter ein Datum ausgewählt ist, wird dieses Datum als Vorgabe für die neue Übung übernommen. 
                 </p>
-	
-	<h2 class="chapter-title chapter-title-h2" id="uebersichten_uebungen2">Übersicht Übungen</h2>
-        <p>Ausgabe auf Übungstag-Ebene (eine Zeile pro Übungstag), bei vorhandenen Übungen auf Übungs-Ebene (eine Zeile pro Übung). 
-             Über den "Bearbeiten"-Link öffnet sich entweder die Übung (falls diese vorhanden ist) oder der  Übungstag (falls keine Übung vorhanden ist).
-            </p>  
 
 	<h2 class="chapter-title chapter-title-h2" id="uebersichten_uebungen_entwuerfe">Übersicht Übungsentwürfe</h2>
         <p>XXXX </p>

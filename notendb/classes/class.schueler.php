@@ -337,16 +337,7 @@ class Schueler {
       $this->info->print_error($delete, $e);  
     }  
   }
-  
-  // function print_table_saetze(){
-  
-    //   $query = new Query();
-    //   $query->table_edit='schueler_satz'; 
-    //   $query->SchuelerID=$this->ID; 
-    //   $query->edit_link_open_newpage=false; 
-    //   $query->print_schueler_saetze(); 
-  // }    
-  
+
   function print_table_saetze_lookups(){
     
       $sql = new SQLPart(); 
@@ -812,13 +803,15 @@ class Schueler {
 
   }    
 
-  function print_schueler_uebungstage($SchuljahrID, $is_overview=false) {
+  function print_schueler_uebungstage($SchuljahrID, $Datum, $Datum_Bis) {
     // Übungstage 
     $query = new Query();
     $query->table_edit='schueler_kalender'; 
     $query->SchuelerID=$this->ID; 
     $query->SchuljahrID=$SchuljahrID; 
-    $query->print_schueler_uebungstage($is_overview); 
+    $query->Datum = $Datum; 
+    $query->Datum_bis = $Datum_Bis;     
+    $query->print_schueler_uebungstage(false); 
 
   }    
 
@@ -1223,5 +1216,16 @@ class Schueler {
 
 }
 
+
+  // XXXX löschen 
+  // function print_table_saetze(){
+  
+    //   $query = new Query();
+    //   $query->table_edit='schueler_satz'; 
+    //   $query->SchuelerID=$this->ID; 
+    //   $query->edit_link_open_newpage=false; 
+    //   $query->print_schueler_saetze(); 
+  // }    
+  
 
 ?>
