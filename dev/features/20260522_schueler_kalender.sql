@@ -179,3 +179,7 @@ UPDATE schueler_kalender SET Datum = NULL WHERE Datum='0000-00-00';
 
 
 */
+
+
+ALTER TABLE schueler_kalender  DROP COLUMN AbsageID 
+
