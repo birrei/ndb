@@ -162,6 +162,11 @@ switch ($ansicht) // $PageTitle, $table_edit
     $PageTitle='Sätze ohne Schwierigkeitsgrad';   
     $show_help_link=false; 
     break; 
+  case 'test-schueler-unterrichtsinfo-falsch'; 
+    $PageTitle='Schüler Unterrichtsinfo falsch';   
+    $show_help_link=false; 
+    break; 
+
   case 'abfragetypen'; 
     $PageTitle='Übersicht Abfragetypen';  
     break; 
@@ -1647,9 +1652,78 @@ switch ($ansicht)  // setzen: $PageTitle, $table_edit, $show_help_link
     break;        
 
 
+  case 'test-schueler-unterrichtsinfo-falsch': 
+
+
+    $add_link_edit=true; 
+    $table_edit='schueler';   
+
+    $query="
+    -- 1. ÜBERSCHNEIDUNGEN finden
+      SELECT 
+          a.SchuelerID as ID,
+          'UEBERSCHNEIDUNG' AS Fehlerart,
+          a.ID AS ID_1,
+          a.Datum_von AS Von_1,
+          a.Datum_Bis AS Bis_1,
+          b.ID AS ID_2,
+          b.Datum_von AS Von_2,
+          b.Datum_Bis AS Bis_2
+      FROM schueler_unterrichtinfo a
+      JOIN schueler_unterrichtinfo b 
+        ON a.SchuelerID = b.SchuelerID 
+      AND a.ID < b.ID
+      WHERE 
+          -- Intervall-Überschneidungslogik (inkl. NULL-Behandlung als unendlich)
+          COALESCE(a.Datum_von, '0000-01-01') <= COALESCE(b.Datum_Bis, '9999-12-31')
+          AND COALESCE(b.Datum_von, '0000-01-01') <= COALESCE(a.Datum_Bis, '9999-12-31')
+      UNION ALL
+      -- 2. LÜCKEN finden
+      SELECT 
+          a.SchuelerID,
+          'LUECKE' AS Fehlerart,
+          a.ID AS ID_1,
+          a.Datum_von AS Von_1,
+          a.Datum_Bis AS Bis_1,
+          b.ID AS ID_2,
+          b.Datum_von AS Von_2,
+          b.Datum_Bis AS Bis_2
+      FROM (
+          -- Vorheriger Zeitraum
+          SELECT * FROM schueler_unterrichtinfo WHERE Datum_Bis IS NOT NULL
+      ) a
+      JOIN (
+          -- Nächster Zeitraum (der direkt nach a.Datum_Bis folgt)
+          SELECT * FROM schueler_unterrichtinfo WHERE Datum_von IS NOT NULL
+      ) b 
+        ON a.SchuelerID = b.SchuelerID
+      AND b.Datum_von = (
+          SELECT MIN(c.Datum_von)
+          FROM schueler_unterrichtinfo c
+          WHERE c.SchuelerID = a.SchuelerID
+            AND c.Datum_von > a.Datum_Bis
+      )
+      WHERE 
+          -- Lücke liegt vor, wenn der nächste Start nicht genau 1 Tag nach dem vorherigen Ende liegt
+          b.Datum_von > DATE_ADD(a.Datum_Bis, INTERVAL 1 DAY)
+          -- Sicherstellen, dass kein dritter Zeitraum die Lücke abdeckt (z. B. durch Überlappung)
+          AND NOT EXISTS (
+              SELECT 1 
+              FROM schueler_unterrichtinfo d
+              WHERE d.SchuelerID = a.SchuelerID
+                AND COALESCE(d.Datum_von, '0000-01-01') <= DATE_ADD(a.Datum_Bis, INTERVAL 1 DAY)
+                AND COALESCE(d.Datum_Bis, '9999-12-31') >= DATE_ADD(a.Datum_Bis, INTERVAL 1 DAY)
+          )
+      ORDER BY ID, Fehlerart, ID_1;
+
+      
+          "; 
+
+    break;        
 
 
 }
+
 
 /******************************* */
 // echo '<pre>'.$query.'</pre>'; // Test 

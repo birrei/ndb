@@ -110,6 +110,11 @@ a:hover {
     <a href="show_table4.php?ansicht=test-musikstuecke-ohne-satz">Musikstücke ohne Satz</a> <br>
     <a href="show_table4.php?ansicht=test-musikstuecke-ohne-besetzung">Musikstücke ohne Besetzung</a> <br>
     <a href="show_table4.php?ansicht=test-saetze-ohne-schwierigkeitsgrad">Sätze ohne Schwierigkeitsgrad</a> <br>
+    <a href="show_table4.php?ansicht=test-schueler-unterrichtsinfo-falsch">Schüler Unterrichtinfo falsch</a> <br>
+
+
+    
+
 
   </td>
 </tr>

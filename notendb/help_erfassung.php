@@ -200,24 +200,16 @@ include_once('head.php');
              <p>Beispiel: </p>
 
              <p>Ein Schüler bekommt bisher 30 Stunden Einzelunterricht pro Woche.
-                Unter "Unterricht Info" ist erfasst: 
+                Unter "Unterricht Info" ist bisher erfasst: 
                 <br>Unterricht Dauer:  30 Minuten, Unterricht Gewichtung: 1.0, Datum von: (leer), Datum bis: (leer). 
                 <br>Ab 01.01.2026 soll der Schüler 45 Minuten (statt wie bisher 30 Minuten) Einzelunterricht erhalten. 
-                In der Information unter "Untericht Info" muss folgendes angepasst werden: 
-                <br>1. Änderung bisheriger Eintrag: "Datum bis" -> "31.12.2025"
+                <br> Folgende Anpassung ist erforderlich: 
+                <br>1. Änderung bisheriger Eintrag: "Datum bis" -> "31.12.2025" ("Datum von" bleibt leer)
                 <br>2. Neuer Eintrag: Unterricht Dauer:  45 Minuten, Unterricht Gewichtung: 1.0, Datum von: 01.01.2026, Datum bis: (leer). 
             
             </p>
-<!-- 
-                              AND (2 = 1  
-                  OR ( schueler_unterrichtinfo.Datum_von IS NULL AND schueler_unterrichtinfo.Datum_bis IS NULL )  
-                  OR ( schueler_unterrichtinfo.Datum_von IS NULL AND schueler_kalender.Datum <=  schueler_unterrichtinfo.Datum_bis )   
-                  OR ( schueler_kalender.Datum >= schueler_unterrichtinfo.Datum_von AND schueler_unterrichtinfo.Datum_bis IS NULL  ) 
-                  OR ( schueler_kalender.Datum BETWEEN schueler_unterrichtinfo.Datum_von AND schueler_unterrichtinfo.Datum_bis) 		 	 
-                ) 
-                 -->
 
-            <span class="draft">Noch: XXXX Umgang mit Schülern, die 14- tg. Unterricht haben </span>
+            <!-- <span class="draft">Noch: XXXX Umgang mit Schülern, die 14- tg. Unterricht haben </span> -->
                  
         <h3 class="chapter-title chapter-title-h3" id="erfassung_schueler_uebungen">Schüler: Übungen</h3>
             <p>XXX </p>

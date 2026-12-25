@@ -112,14 +112,12 @@ include_once('head.php');
 
             <ul>
                 <li class="doc-list">Datum (Standard-Einstellung: Heutiges Datum). 
-                    <br>Hinweis: über den Beschriftungslink kann das Datum geöffnet werden
-                    (ohne Wirkung, falls "Entwurf" = "ja" ausgewählt ist)  </li>
-                <li class="doc-list">Datum bis (ohne Wirkung, falls "Entwurf" = "ja" ausgewählt ist) </li>
-                <li class="doc-list">Schuljahr (ohne Wirkung, falls "Entwurf" = "ja" ausgewählt ist) </li>
+                    <br>Hinweis: über den Beschriftungslink kann das Datum geöffnet werden  </li>
+                <li class="doc-list">Datum bis </li>
+                <li class="doc-list">Schuljahr</li>
                 <li class="doc-list">Schüler</li>
                 <li class="doc-list">Übung Typ</li>
                 <li class="doc-list">Bewertung</li>
-                <li class="doc-list">Entwurf (Mögliche Auswahl: "Ja" oder "Nein". Standard-Einstellung: "Nein")</li>
                 <li class="doc-list">Suchtext. Durchsucht werden folgende Felder: 
                         Übung Name, Übung Bemerkung, Übung Typ Name, Sammlung Name / Bemerkung, 
                         Musikstück Name / Bemerkung, Satz Name / Bemerkung

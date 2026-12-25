@@ -171,8 +171,7 @@ class Query {
     $query="SELECT "; 
 
     if($is_overview) {
-      $query.="schueler.Name AS `Schüler`, 
-               schueler.Bemerkung `Schüler Bemerkung`,  "; 
+      $query.="schueler.Name AS `Schüler`, "; 
     }
 
     $query.="schueler_kalender.Datum     
