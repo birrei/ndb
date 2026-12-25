@@ -201,11 +201,7 @@ if (!$show_data) {goto pagefoot;}
 
 </form>
 
-<?php 
 
-if(!empty($Datum)) {
-  // XXXX ändern. 
-  ?>
 <tr> 
   <td class="form-edit form-edit-col1">
     <a href="edit_schueler_kalender_uebungen.php?SchuelerID=<?php echo $uebungstag->SchuelerID.'&Datum='.$Datum; ?>" target="iframe_Uebungen">Übungen: </a>
@@ -230,15 +226,6 @@ if(!empty($Datum)) {
 
   </td>
   </tr> 
-
-
-  <?php 
-
-
-}
-
-?>
-
 
 
 
